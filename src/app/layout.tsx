@@ -1,52 +1,75 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Funnel_Display,
+  JetBrains_Mono,
+  Orbitron,
+  Space_Grotesk,
+} from "next/font/google";
 import { Toaster } from "sonner";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { FloatingContactMenu } from "@/components/shared/FloatingContactMenu";
+import { ScrollIndicator } from "@/components/shared/ScrollIndicator";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const funnelDisplay = Funnel_Display({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-funnel-display",
+  display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const orbitron = Orbitron({
   subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-orbitron",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-space-grotesk",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "EWU Innovators — Student Engineering & Programming Collective",
+  title: "EWU Innovators",
   description:
-    "East West University Student Engineering & Programming Team specializing in Web, App, Cyber Security, and Robotics.",
+    "East West University’s student team for web apps, mobile apps, cyber security and robotics.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${funnelDisplay.variable} ${orbitron.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#09090B] text-[#FAFAFA]">
+      <body>
         <QueryProvider>
-          <LenisProvider>{children}</LenisProvider>
+          <LenisProvider>
+            {children}
+            <ScrollIndicator />
+            <FloatingContactMenu />
+          </LenisProvider>
         </QueryProvider>
         <Toaster
           theme="dark"
-          position="bottom-right"
+          position="bottom-left"
           toastOptions={{
             style: {
-              borderRadius: "0px",
-              background: "#111114",
-              border: "1px solid #222226",
-              color: "#FAFAFA",
-              fontFamily: "var(--font-jetbrains-mono)",
+              background: "#06101a",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
+              color: "#edf4ff",
+              fontFamily: "var(--mo)",
+              fontSize: "0.75rem",
             },
           }}
         />

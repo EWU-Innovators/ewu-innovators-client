@@ -42,3 +42,6 @@ next-env.d.ts
 
 #MD files 
 design.md
+
+#Json 
+postman.json
