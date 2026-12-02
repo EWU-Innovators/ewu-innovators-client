@@ -40,7 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+#MD files 
+design.md
 
-API_DOCS.md
-design.md 
-instruction.md
+#Json 
+postman.json
