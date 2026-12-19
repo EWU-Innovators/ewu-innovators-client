@@ -65,7 +65,7 @@ function EmptyState({
   );
 }
 
-export function ProfileTabsSection({
+export function ProfileTab({
   projects,
   posts,
   authorName,

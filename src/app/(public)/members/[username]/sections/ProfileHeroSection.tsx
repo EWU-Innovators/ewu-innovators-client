@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Globe, X } from "lucide-react";
-import { ProfileContactModal } from "@/app/(public)/members/[username]/sections/ProfileContactModal";
+import { ProfileContactModal } from "@/app/(public)/members/[username]/sections/components/ProfileContactModal";
 import type { PublicProfile } from "@/types/profile.types";
 
 interface ProfileHeroSectionProps {
@@ -77,13 +77,7 @@ export function ProfileHeroSection({ profile }: ProfileHeroSectionProps) {
             />
           )}
 
-          <Link
-            href="/#team"
-            className="absolute top-4 left-4 z-2 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3.5 py-1.5 font-mo text-xs text-tx backdrop-blur-md transition-colors duration-200 hover:border-cy hover:text-cy"
-          >
-            <ArrowLeft size={13} aria-hidden="true" />
-            Back to team
-          </Link>
+        
         </div>
 
         {/* Profile Header Body */}

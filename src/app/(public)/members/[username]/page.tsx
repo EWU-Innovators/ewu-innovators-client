@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProfileHeroSection } from "@/app/(public)/members/[username]/sections/ProfileHeroSection";
 import { ProfileSkillsSection } from "@/app/(public)/members/[username]/sections/ProfileSkillsSection";
-import { ProfileTabsSection } from "@/app/(public)/members/[username]/sections/ProfileTabsSection";
+import { ProfileTab } from "@/app/(public)/members/[username]/sections/components/ProfileTab";
 import { getPublicProfileByUsername } from "@/services/profile.server";
 
 interface MemberProfilePageProps {
@@ -68,7 +68,7 @@ async function ProfileContent({ params }: MemberProfilePageProps) {
     <div className="flex flex-col gap-12 pt-16 pb-20 sm:pt-20">
       <ProfileHeroSection profile={profile} />
       <ProfileSkillsSection skills={profile?.skills ?? []} />
-      <ProfileTabsSection
+      <ProfileTab
         projects={profile.user.memberProjects}
         posts={profile.user.posts}
         achievements={profile.user.achievements ?? []}
