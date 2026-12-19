@@ -212,3 +212,9 @@ Every single page across both `(public)` and `(dashboard)` routes MUST be built 
    - Always scope GSAP animations with `useGSAP(() => { ... }, { scope: containerRef })` for automatic cleanup.
 4. **Zero `any` Policy:** Never use `any` or `@ts-ignore`. Every prop, hook return, role permission, and API payload must be strictly typed.
 5. **Latest Next.js Caching & Current Docs Only:** Use Next.js 16 caching APIs (`use cache`, `cacheLife`, `cacheTag`, `revalidateTag`, etc.) according to the latest Next.js documentation wherever server-side caching is needed. Always use the latest stable APIs for every library in the stack (Next.js 16, React 19, Tailwind CSS v4, TanStack Query v5, Zod v4, GSAP, Motion, Lenis, Sonner, Better Auth) — never use deprecated APIs or outdated patterns.
+
+---
+
+## 8. Styling Rules (Tailwind CSS Only)
+- **Always Use Tailwind CSS:** Use Tailwind CSS utility classes directly in JSX for all styling, layout, typography, spacing, colors, and responsive states everywhere across the project.
+- **No Custom CSS Classes:** Do NOT write new custom CSS classes in `src/app/globals.css` (such as `.mc`, `.pc`, `.sh`, etc.). Keep `globals.css` strictly for Tailwind imports, theme tokens (`@theme`), and base resets only.

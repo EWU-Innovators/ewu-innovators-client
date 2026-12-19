@@ -13,8 +13,10 @@ import { ProjectsSection } from "@/app/(public)/sections/ProjectsSection";
 import { SecurityTerminalSection } from "@/app/(public)/sections/SecurityTerminalSection";
 import { TeamSection } from "@/app/(public)/sections/TeamSection";
 import { ScrollFocusObserver } from "@/components/shared/ScrollFocusObserver";
+import { getTeamShowcase } from "@/services/team.server";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const teamMembers = await getTeamShowcase();
   return (
     <>
       <ScrollFocusObserver />
@@ -28,7 +30,7 @@ export default function HomePage() {
       <ProjectsSection />
       <AchievementsSection />
       <TechStackSection />
-      <TeamSection />
+      <TeamSection members={teamMembers} />
       <PostsSection />
       <FaqSection />
       <ContactSection />
