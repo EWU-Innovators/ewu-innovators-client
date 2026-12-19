@@ -1,0 +1,66 @@
+import { FolderGit2 } from "lucide-react";
+import type { ProfileProjectItem } from "@/types/profile.types";
+
+interface ProfileProjectsSectionProps {
+  projects: ProfileProjectItem[];
+}
+
+export function ProfileProjectsSection({
+  projects,
+}: ProfileProjectsSectionProps) {
+  return (
+    <section className="py-8 px-[var(--pad)]">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-5 flex items-center justify-between border-b border-white/8 pb-3">
+          <h2 className="font-d text-xl font-bold tracking-tight text-tx sm:text-2xl">
+            Projects
+          </h2>
+          <span className="font-mo text-xs text-mut">
+            {projects.length} total
+          </span>
+        </div>
+
+        {projects.length === 0 ? (
+          <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-[#06101a]/60 px-5 py-6 text-sm text-mut">
+            <FolderGit2
+              size={18}
+              className="text-cy shrink-0"
+              aria-hidden="true"
+            />
+            <span>No projects published yet.</span>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {projects.map((project) => (
+              <article
+                key={project.id}
+                className="rounded-2xl border border-white/10 bg-[#06101a] p-5 transition-colors duration-300 hover:border-cl"
+              >
+                <h3 className="font-d text-lg font-bold text-tx">
+                  {project.title ?? project.name ?? "Untitled Project"}
+                </h3>
+                {project.description ? (
+                  <p className="mt-2 text-sm leading-relaxed text-[#9cb3cb]">
+                    {project.description}
+                  </p>
+                ) : null}
+                {project.tags && project.tags.length > 0 ? (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-cl px-2.5 py-0.5 font-mo text-[0.7rem] text-cy"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

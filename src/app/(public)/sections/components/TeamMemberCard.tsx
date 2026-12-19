@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CssVars, TeamShowcaseMember } from "@/types/home.types";
 
 const ANGLES = ["-4deg", "3deg", "-5deg", "4deg", "-3deg", "5deg"];
@@ -40,14 +41,20 @@ export function TeamMemberCard({ member, index }: TeamMemberCardProps) {
         className="absolute bottom-2 left-1/2 -translate-x-1/2 h-[86%] w-auto max-w-[94%] object-contain object-top brightness-[0.92] drop-shadow-[0_0_0_rgba(var(--cy-rgb),0)] transition-[filter] duration-600 group-hover:brightness-[1.06] group-hover:drop-shadow-[0_0_28px_rgba(var(--cy-rgb),0.45)] group-focus-visible:brightness-[1.06] group-focus-visible:drop-shadow-[0_0_28px_rgba(var(--cy-rgb),0.45)] group-[.in-view]:brightness-[1.06] group-[.in-view]:drop-shadow-[0_0_28px_rgba(var(--cy-rgb),0.45)]"
       />
 
-      <div className="absolute inset-x-0 bottom-0 z-2 px-4 pt-[54px] pb-4 bg-linear-to-b from-transparent to-black to-72%">
-        <h4 className="font-bold text-[0.94rem] font-d tracking-[-0.02em]">
+      <Link
+        href={`/members/${member.profile.username}`}
+        aria-label={`View ${member.profile.fullName}'s profile`}
+        className="absolute inset-0 z-1"
+      />
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 px-4 pt-[54px] pb-4 bg-linear-to-b from-transparent to-black to-72%">
+        <h4 className="font-bold text-[0.94rem] font-d tracking-[-0.02em] group-hover:text-cy transition-colors duration-200">
           {member.profile.fullName}
         </h4>
         <p className="mt-[3px] text-[0.82rem] text-mut transition-colors duration-500 group-hover:text-cy group-focus-visible:text-cy group-[.in-view]:text-cy">
           {member.profile.designation}
         </p>
-        <div className="mt-2.5 flex gap-1.5">
+        <div className="pointer-events-auto relative z-3 mt-2.5 flex gap-1.5">
           <a
             href={github}
             target="_blank"
