@@ -436,7 +436,6 @@ function ProjectFormModalContent({
               </label>
               <SkillsTagInput
                 skills={form.tags}
-                error={Boolean(errors.tags)}
                 onChange={(tags) => {
                   setForm((prev) => ({ ...prev, tags }));
                   clearFieldError("tags");

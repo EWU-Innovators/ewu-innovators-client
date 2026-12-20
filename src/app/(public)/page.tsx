@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { AchievementsSection } from "@/app/(public)/sections/AchievementsSection";
 import { CinematicIntro } from "@/app/(public)/sections/CinematicIntro";
 import { ContactSection } from "@/app/(public)/sections/ContactSection";
@@ -15,8 +16,12 @@ import { TeamSection } from "@/app/(public)/sections/TeamSection";
 import { ScrollFocusObserver } from "@/components/shared/ScrollFocusObserver";
 import { getTeamShowcase } from "@/services/team.server";
 
-export default async function HomePage() {
+async function TeamSectionLoader() {
   const teamMembers = await getTeamShowcase();
+  return <TeamSection members={teamMembers} />;
+}
+
+export default function HomePage() {
   return (
     <>
       <ScrollFocusObserver />
@@ -30,7 +35,9 @@ export default async function HomePage() {
       <ProjectsSection />
       <AchievementsSection />
       <TechStackSection />
-      <TeamSection members={teamMembers} />
+      <Suspense fallback={null}>
+        <TeamSectionLoader />
+      </Suspense>
       <PostsSection />
       <FaqSection />
       <ContactSection />

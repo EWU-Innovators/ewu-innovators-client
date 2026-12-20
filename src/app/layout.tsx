@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import {
   Funnel_Display,
@@ -57,7 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <LenisProvider>
             {children}
             <ScrollIndicator />
-            <FloatingContactMenu />
+            <Suspense fallback={null}>
+              <FloatingContactMenu />
+            </Suspense>
           </LenisProvider>
         </QueryProvider>
         <Toaster
