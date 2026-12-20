@@ -111,8 +111,9 @@ export function useToggleProjectFeature() {
     },
     onMutate: async (id) => {
       await queryClient.cancelQueries({ queryKey: MY_PROJECTS_QUERY_KEY });
-      const previous =
-        queryClient.getQueryData<MemberProject[]>(MY_PROJECTS_QUERY_KEY);
+      const previous = queryClient.getQueryData<MemberProject[]>(
+        MY_PROJECTS_QUERY_KEY,
+      );
 
       queryClient.setQueryData<MemberProject[]>(MY_PROJECTS_QUERY_KEY, (old) =>
         old?.map((project) =>
@@ -175,7 +176,7 @@ export function useUploadProjectImage() {
       const formData = new FormData();
       formData.append("file", file);
       const response = await axiosSecure.post<{ data: { url: string } }>(
-        "/upload/project-image",
+        "/upload/member-project-image",
         formData,
       );
       return response.data.data.url;

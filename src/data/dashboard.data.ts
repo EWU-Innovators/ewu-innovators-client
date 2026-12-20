@@ -50,13 +50,6 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     allowedRoles: ["SUPER_ADMIN", "ADMIN"],
   },
   {
-    label: "Pending posts",
-    href: "/dashboard/my-posts/pending",
-    icon: "clock",
-    group: "Content",
-    allowedRoles: ["MEMBER"],
-  },
-  {
     label: "Achievements",
     href: "/dashboard/achievements",
     icon: "medal",
