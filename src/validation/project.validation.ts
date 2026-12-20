@@ -3,31 +3,40 @@ import z from "zod";
 export const createProjectSchema = z
   .object({
     title: z
-      .string({ error: "Project title is required" })
+      .string({ error: "Title is required" })
       .trim()
-      .min(1, { error: "Project title is required" })
+      .min(1, { error: "Title is required" })
       .max(100, { error: "Title cannot exceed 100 characters" }),
-    description: z.string().trim().optional(),
-    coverImage: z.url({ error: "Give a valid image URL" }).optional(),
-    liveUrl: z.url({ error: "Give a valid live URL" }).optional(),
+    description: z
+      .string({ error: "Description is required" })
+      .trim()
+      .min(1, { error: "Description is required" }),
+    coverImage: z
+      .string({ error: "Cover image is required" })
+      .trim()
+      .min(1, { error: "Cover image is required" })
+      .pipe(z.url({ error: "Please upload a valid cover image" })),
+    liveUrl: z
+      .url({
+        error: "Please enter a valid live URL (e.g. https://example.com)",
+      })
+      .optional(),
     githubClientUrl: z
-      .url({ error: "Give a valid GitHub client URL" })
+      .url({ error: "Please enter a valid GitHub client repository URL" })
       .optional(),
     githubServerUrl: z
-      .url({ error: "Give a valid GitHub server URL" })
+      .url({ error: "Please enter a valid GitHub server repository URL" })
       .optional(),
     tags: z
       .array(z.string().trim().min(1, { error: "Tag cannot be empty" }))
-      .default([]),
+      .min(1, { error: "At least one tag is required" }),
     isFeatured: z.boolean().optional().default(false),
   })
   .strict();
 
-export const updateProjectSchema = createProjectSchema
-  .omit({
-    isFeatured: true,
-  })
-  .partial();
+export const updateProjectSchema = createProjectSchema.omit({
+  isFeatured: true,
+});
 
 export type CreateProjectInput = z.infer<typeof createProjectSchema>;
 export type UpdateProjectInput = z.infer<typeof updateProjectSchema>;

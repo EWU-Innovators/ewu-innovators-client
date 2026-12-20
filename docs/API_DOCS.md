@@ -75,6 +75,7 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | :--- | :--- | :--- | :--- |
 | `GET` | `/member-projects/me` | Authenticated | Returns own projects (`id`, `title`, `description`, `coverImage`, `liveUrl`, `githubClientUrl`, `githubServerUrl`, `tags`, `isFeatured`, `userId`, `createdAt`, `updatedAt`) |
 | `GET` | `/member-projects/featured` | Public | Returns all featured projects |
+| `GET` | `/member-projects/featured/:userId` | Public | Returns featured projects for a specific user |
 | `GET` | `/member-projects/:id` | Public (optional auth) | Returns single project by ID |
 | `POST` | `/member-projects` | Authenticated | Body: `{ "title", "description"?, "coverImage"?, "liveUrl"?, "githubClientUrl"?, "githubServerUrl"?, "tags"?: string[], "isFeatured"?: boolean }` |
 | `PATCH` | `/member-projects/:id` | Authenticated (Owner) | Body (partial, no `isFeatured`): `{ "title"?, "description"?, "coverImage"?, "liveUrl"?, "githubClientUrl"?, "githubServerUrl"?, "tags"? }` |

@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${funnelDisplay.variable} ${orbitron.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark antialiased`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <QueryProvider>
           <LenisProvider>
             {children}
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </QueryProvider>
         <Toaster
           theme="dark"
-          position="bottom-left"
+          position="top-right"
           toastOptions={{
             style: {
               background: "#06101a",

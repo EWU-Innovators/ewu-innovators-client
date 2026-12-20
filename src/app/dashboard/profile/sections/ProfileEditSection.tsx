@@ -204,9 +204,13 @@ function ProfileFormContent({ profile }: { profile: PublicProfile }) {
           </div>
           <textarea
             rows={3}
+            maxLength={300}
             value={form.bio}
             onChange={(e) => {
-              setForm((prev) => ({ ...prev, bio: e.target.value }));
+              setForm((prev) => ({
+                ...prev,
+                bio: e.target.value.slice(0, 300),
+              }));
               clearFieldError("bio");
             }}
             placeholder="Write a short bio about yourself..."

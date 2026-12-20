@@ -218,3 +218,17 @@ Every single page across both `(public)` and `(dashboard)` routes MUST be built 
 ## 8. Styling Rules (Tailwind CSS Only)
 - **Always Use Tailwind CSS:** Use Tailwind CSS utility classes directly in JSX for all styling, layout, typography, spacing, colors, and responsive states everywhere across the project.
 - **No Custom CSS Classes:** Do NOT write new custom CSS classes in `src/app/globals.css` (such as `.mc`, `.pc`, `.sh`, etc.). Keep `globals.css` strictly for Tailwind imports, theme tokens (`@theme`), and base resets only.
+
+## Dashboard UI, Modals & Form Conventions
+- **Modals:**
+  - Always close modals when clicking outside on the backdrop (`if (event.target === event.currentTarget) onClose()`).
+  - Hide scrollbars inside modals (`[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`) while preserving scrolling.
+- **Forms & Validation:**
+  - Clear field-level Zod validation errors and red input borders immediately on `onChange` when the user starts typing or editing.
+  - Tag/chip inputs (`SkillsTagInput`) must accept an `error` prop and render a red border (`border-red-500`) on validation errors.
+  - Image fields should support file upload with live preview, change/remove actions, and `unoptimized` on `next/image` for external URLs.
+- **Dashboard UX:**
+  - Toast notifications (`<Toaster />`) are positioned at `top-right`.
+  - `FloatingContactMenu` is hidden on `/dashboard` routes.
+  - Loading skeletons should match the exact dimensions and layout of the actual cards or sidebar items.
+  - Use optimistic updates (`onMutate` + `onError` rollback) for instant UI feedback on toggle actions (e.g. featuring a project).

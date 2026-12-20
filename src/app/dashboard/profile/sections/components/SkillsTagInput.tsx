@@ -7,9 +7,14 @@ import { X } from "lucide-react";
 interface SkillsTagInputProps {
   skills: string[];
   onChange: (nextSkills: string[]) => void;
+  error?: boolean;
 }
 
-export function SkillsTagInput({ skills, onChange }: SkillsTagInputProps) {
+export function SkillsTagInput({
+  skills,
+  onChange,
+  error = false,
+}: SkillsTagInputProps) {
   const [inputValue, setInputValue] = useState("");
 
   const addSkill = (raw: string) => {
@@ -42,7 +47,13 @@ export function SkillsTagInput({ skills, onChange }: SkillsTagInputProps) {
   };
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#040a12] p-2.5 focus-within:border-cy transition-colors">
+    <div
+      className={`rounded-xl border bg-[#040a12] p-2.5 transition-colors ${
+        error
+          ? "border-red-500"
+          : "border-white/10 focus-within:border-cy"
+      }`}
+    >
       <div className="flex flex-wrap items-center gap-2">
         {skills.map((skill) => (
           <span

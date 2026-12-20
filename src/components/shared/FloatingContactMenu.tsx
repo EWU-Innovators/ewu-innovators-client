@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { FLOATING_CONTACT_LINKS } from "@/data/home.data";
@@ -59,6 +60,7 @@ function SocialIcon({ brand }: { brand: SocialBrand }) {
 }
 
 export function FloatingContactMenu() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useSyncExternalStore(
@@ -94,6 +96,8 @@ export function FloatingContactMenu() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
+
+  if (pathname.startsWith("/dashboard")) return null;
 
   return (
     <div

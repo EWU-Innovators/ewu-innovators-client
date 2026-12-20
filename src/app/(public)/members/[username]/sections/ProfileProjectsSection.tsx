@@ -1,13 +1,21 @@
+"use client";
+
 import { FolderGit2 } from "lucide-react";
+import { useFeaturedProjects } from "@/hooks/queries/useMemberProjects";
 import type { ProfileProjectItem } from "@/types/profile.types";
 
 interface ProfileProjectsSectionProps {
   projects: ProfileProjectItem[];
+  userId?: string;
 }
 
 export function ProfileProjectsSection({
-  projects,
+  projects: _initialProjects,
+  userId,
 }: ProfileProjectsSectionProps) {
+  const { data: featuredProjects = [], isLoading } =
+    useFeaturedProjects(userId);
+
   return (
     <section className="py-8 px-[var(--pad)]">
       <div className="mx-auto max-w-5xl">
@@ -16,28 +24,37 @@ export function ProfileProjectsSection({
             Projects
           </h2>
           <span className="font-mo text-xs text-mut">
-            {projects.length} total
+            {featuredProjects.length} featured
           </span>
         </div>
 
-        {projects.length === 0 ? (
+        {isLoading ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[1, 2, 3].map((item) => (
+              <div
+                key={item}
+                className="h-36 animate-pulse rounded-2xl border border-white/10 bg-[#06101a]"
+              />
+            ))}
+          </div>
+        ) : featuredProjects.length === 0 ? (
           <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-[#06101a]/60 px-5 py-6 text-sm text-mut">
             <FolderGit2
               size={18}
               className="text-cy shrink-0"
               aria-hidden="true"
             />
-            <span>No projects published yet.</span>
+            <span>No featured projects published yet.</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {projects.map((project) => (
+            {featuredProjects.map((project) => (
               <article
                 key={project.id}
                 className="rounded-2xl border border-white/10 bg-[#06101a] p-5 transition-colors duration-300 hover:border-cl"
               >
                 <h3 className="font-d text-lg font-bold text-tx">
-                  {project.title ?? project.name ?? "Untitled Project"}
+                  {project.title}
                 </h3>
                 {project.description ? (
                   <p className="mt-2 text-sm leading-relaxed text-[#9cb3cb]">
