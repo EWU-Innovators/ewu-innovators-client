@@ -16,8 +16,12 @@ export function ScrollIndicator() {
     const updateThumb = () => {
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+      if (maxScroll <= 0) {
+        track.style.display = "none";
+        return;
+      }
+      track.style.display = "";
+      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
       const travel = track.clientHeight - thumb.offsetHeight;
       thumb.style.transform = `translate3d(0, ${progress * travel}px, 0)`;
     };

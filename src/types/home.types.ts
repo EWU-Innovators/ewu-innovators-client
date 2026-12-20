@@ -42,13 +42,19 @@ export interface AchievementItem {
   imageAlt: string;
 }
 
-export interface TeamMemberItem {
-  name: string;
-  role: string;
-  tag: string;
-  angle: string;
-  githubHref: string;
-  linkedinHref: string;
+export interface TeamShowcaseMember {
+  id: string;
+  image: string;
+  displayOrder: number;
+  profile: {
+    fullName: string;
+    username: string;
+    designation: string;
+    socialLinks?: {
+      github?: string;
+      linkedin?: string;
+    } | null;
+  };
 }
 
 export interface PostItem {

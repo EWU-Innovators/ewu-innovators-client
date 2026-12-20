@@ -8,7 +8,6 @@ import type {
   ProjectItem,
   StackTrackItem,
   StatItem,
-  TeamMemberItem,
   TerminalLine,
 } from "@/types/home.types";
 
@@ -169,73 +168,6 @@ export const ACHIEVEMENT_ITEMS: AchievementItem[] = [
     track: "Origin",
     image: "/images/hero/robotics.jpg",
     imageAlt: "Founding engineering workspace and hardware bench",
-  },
-];
-
-export const TEAM_MEMBERS: TeamMemberItem[] = [
-  {
-    name: "Ayesha Rahman",
-    role: "President",
-    tag: "lead",
-    angle: "135deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Tanvir Hasan",
-    role: "Web track lead",
-    tag: "web",
-    angle: "45deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Nusrat Jahan",
-    role: "Mobile track lead",
-    tag: "app",
-    angle: "90deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Rafiul Islam",
-    role: "Security track lead",
-    tag: "sec",
-    angle: "0deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Sadia Karim",
-    role: "Robotics track lead",
-    tag: "bot",
-    angle: "120deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Imran Hossain",
-    role: "Design and media",
-    tag: "design",
-    angle: "60deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Mahmudul Haque",
-    role: "Cloud and DevOps",
-    tag: "ops",
-    angle: "30deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
-  },
-  {
-    name: "Farhana Akter",
-    role: "AI and research",
-    tag: "ml",
-    angle: "150deg",
-    githubHref: "#team",
-    linkedinHref: "#team",
   },
 ];
 

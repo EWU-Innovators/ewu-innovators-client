@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import {
   Funnel_Display,
@@ -52,17 +53,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${funnelDisplay.variable} ${orbitron.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark antialiased`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <QueryProvider>
           <LenisProvider>
             {children}
             <ScrollIndicator />
-            <FloatingContactMenu />
+            <Suspense fallback={null}>
+              <FloatingContactMenu />
+            </Suspense>
           </LenisProvider>
         </QueryProvider>
         <Toaster
           theme="dark"
-          position="bottom-left"
+          position="top-right"
           toastOptions={{
             style: {
               background: "#06101a",
