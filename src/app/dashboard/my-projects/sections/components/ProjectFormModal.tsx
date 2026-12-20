@@ -87,6 +87,8 @@ function ProjectFormModalContent({
   const [form, setForm] = useState<ProjectFormState>(() =>
     toInitialState(project),
   );
+  const [pendingCoverFile, setPendingCoverFile] = useState<File | null>(null);
+  const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const createMutation = useCreateProject();
@@ -98,15 +100,16 @@ function ProjectFormModalContent({
     updateMutation.isPending ||
     uploadImageMutation.isPending;
 
-  const handleCoverFileChange = async (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleCoverFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
 
-    const url = await uploadImageMutation.mutateAsync(file);
-    setForm((prev) => ({ ...prev, coverImage: url }));
+    if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
+    const previewUrl = URL.createObjectURL(file);
+    setPendingCoverFile(file);
+    setLocalPreviewUrl(previewUrl);
+    setForm((prev) => ({ ...prev, coverImage: previewUrl }));
     clearFieldError("coverImage");
   };
 
@@ -122,10 +125,14 @@ function ProjectFormModalContent({
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
+    const validationCoverImage = pendingCoverFile
+      ? "https://placeholder.local/upload.png"
+      : form.coverImage || undefined;
+
     const basePayload = {
       title: form.title,
       description: form.description || undefined,
-      coverImage: form.coverImage || undefined,
+      coverImage: validationCoverImage,
       liveUrl: form.liveUrl || undefined,
       githubClientUrl: form.githubClientUrl || undefined,
       githubServerUrl: form.githubServerUrl || undefined,
@@ -145,9 +152,12 @@ function ProjectFormModalContent({
       }
 
       setErrors({});
+      const uploadedCoverUrl = pendingCoverFile
+        ? await uploadImageMutation.mutateAsync(pendingCoverFile)
+        : parsed.data.coverImage;
       await updateMutation.mutateAsync({
         id: project.id,
-        payload: parsed.data,
+        payload: { ...parsed.data, coverImage: uploadedCoverUrl },
       });
       onClose();
       return;
@@ -168,7 +178,13 @@ function ProjectFormModalContent({
     }
 
     setErrors({});
-    await createMutation.mutateAsync(parsed.data);
+    const uploadedCoverUrl = pendingCoverFile
+      ? await uploadImageMutation.mutateAsync(pendingCoverFile)
+      : parsed.data.coverImage;
+    await createMutation.mutateAsync({
+      ...parsed.data,
+      coverImage: uploadedCoverUrl,
+    });
     onClose();
   };
 
@@ -294,9 +310,12 @@ function ProjectFormModalContent({
                     </button>
                     <button
                       type="button"
-                      onClick={() =>
-                        setForm((prev) => ({ ...prev, coverImage: "" }))
-                      }
+                      onClick={() => {
+                        if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
+                        setLocalPreviewUrl(null);
+                        setPendingCoverFile(null);
+                        setForm((prev) => ({ ...prev, coverImage: "" }));
+                      }}
                       disabled={uploadImageMutation.isPending}
                       aria-label="Remove cover image"
                       className="grid h-7 w-7 place-items-center rounded-lg border border-white/15 bg-[#040a12]/85 text-mut backdrop-blur-md transition-colors hover:border-red-500/60 hover:text-red-400 cursor-pointer"
