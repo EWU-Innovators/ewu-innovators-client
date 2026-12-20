@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AlertCircle, FileText, Pencil, Plus, Trash2, X } from "lucide-react";
+import { AlertCircle, Eye, FileText, Pencil, Plus, Trash2, X } from "lucide-react";
 import { PostFormModal } from "@/app/dashboard/my-posts/sections/components/PostFormModal";
+import { PostPreviewModal } from "@/components/shared/PostPreviewModal";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
 import { useDeletePost, useMyPosts } from "@/hooks/queries/usePosts";
 import type { PostItem, PostStatus } from "@/types/post.types";
@@ -32,6 +33,7 @@ export function MyPostsSection() {
   const [rejectionViewPost, setRejectionViewPost] = useState<PostItem | null>(
     null,
   );
+  const [previewPost, setPreviewPost] = useState<PostItem | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const filteredPosts = isAdmin
@@ -201,6 +203,14 @@ export function MyPostsSection() {
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
+                      onClick={() => setPreviewPost(post)}
+                      aria-label={`Preview ${post.title}`}
+                      className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-cy hover:text-cy cursor-pointer"
+                    >
+                      <Eye size={13} />
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => openEditModal(post)}
                       aria-label={`Edit ${post.title}`}
                       className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-cy hover:text-cy cursor-pointer"
@@ -251,6 +261,11 @@ export function MyPostsSection() {
         open={modalOpen}
         post={editingPost}
         onClose={() => setModalOpen(false)}
+      />
+
+      <PostPreviewModal
+        post={previewPost}
+        onClose={() => setPreviewPost(null)}
       />
 
       {rejectionViewPost ? (

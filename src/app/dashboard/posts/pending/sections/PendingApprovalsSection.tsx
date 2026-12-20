@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Clock, FileText, X } from "lucide-react";
+import { Check, Clock, Eye, FileText, X } from "lucide-react";
 import { RejectPostModal } from "@/app/dashboard/posts/pending/sections/components/RejectPostModal";
+import { PostPreviewModal } from "@/components/shared/PostPreviewModal";
 import { useAllPosts, useApprovePost } from "@/hooks/queries/usePosts";
 import type { PostItem } from "@/types/post.types";
 
@@ -11,6 +12,7 @@ export function PendingApprovalsSection() {
   const { data: allPosts = [], isLoading } = useAllPosts();
   const approveMutation = useApprovePost();
   const [rejectingPost, setRejectingPost] = useState<PostItem | null>(null);
+  const [previewPost, setPreviewPost] = useState<PostItem | null>(null);
 
   const pendingPosts = allPosts.filter((post) => post.status === "PENDING");
 
@@ -98,15 +100,30 @@ export function PendingApprovalsSection() {
                 </p>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                  <span className="font-mo text-[11px] text-mut">
-                    {new Date(post.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </span>
+                  <div className="min-w-0">
+                    {post.author?.name ? (
+                      <p className="truncate font-mo text-[11px] font-medium text-tx">
+                        Author: {post.author.name}
+                      </p>
+                    ) : null}
+                    <span className="font-mo text-[11px] text-mut">
+                      {new Date(post.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewPost(post)}
+                      aria-label={`Preview ${post.title}`}
+                      className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-cy hover:text-cy cursor-pointer"
+                    >
+                      <Eye size={13} />
+                    </button>
                     <button
                       type="button"
                       onClick={() => setRejectingPost(post)}
@@ -135,6 +152,11 @@ export function PendingApprovalsSection() {
       <RejectPostModal
         post={rejectingPost}
         onClose={() => setRejectingPost(null)}
+      />
+
+      <PostPreviewModal
+        post={previewPost}
+        onClose={() => setPreviewPost(null)}
       />
     </div>
   );

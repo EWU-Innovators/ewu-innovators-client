@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { useAxiosSecure } from "@/hooks/axios/useAxios";
+import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
 import type { PostItem } from "@/types/post.types";
 import type {
   CreatePostInput,
@@ -12,6 +12,7 @@ import type {
 
 export const MY_POSTS_QUERY_KEY = ["posts", "me"] as const;
 export const ALL_POSTS_QUERY_KEY = ["posts", "all"] as const;
+export const PUBLISHED_POSTS_QUERY_KEY = ["posts", "published"] as const;
 export const MY_PENDING_POSTS_QUERY_KEY = ["posts", "pending"] as const;
 export const MY_REJECTED_POSTS_QUERY_KEY = ["posts", "rejected"] as const;
 
@@ -143,6 +144,8 @@ export function useDeletePost() {
       return id;
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: PUBLISHED_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_REJECTED_POSTS_QUERY_KEY });
@@ -180,6 +183,18 @@ export function useUploadPostImage() {
   });
 }
 
+export function usePublishedPosts() {
+  return useQuery({
+    queryKey: PUBLISHED_POSTS_QUERY_KEY,
+    queryFn: async () => {
+      const response = await axiosPublic.get<{ data: PostItem[] }>(
+        "/posts/published",
+      );
+      return response.data.data;
+    },
+  });
+}
+
 export function useAllPosts(enabled = true) {
   const axiosSecure = useAxiosSecure();
 
@@ -206,6 +221,7 @@ export function useApprovePost() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: PUBLISHED_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
       toast.success("Post approved and published");
@@ -238,6 +254,7 @@ export function useRejectPost() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: PUBLISHED_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_REJECTED_POSTS_QUERY_KEY });

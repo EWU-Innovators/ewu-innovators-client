@@ -9,6 +9,11 @@ export interface PostItem {
   status: PostStatus;
   reasonForRejection: string | null;
   authorId: string;
+  author?: {
+    id?: string;
+    name?: string | null;
+    image?: string | null;
+  };
   createdAt: string;
   updatedAt: string;
 }
