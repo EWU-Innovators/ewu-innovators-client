@@ -29,11 +29,18 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
   },
   {
-    label: "Posts",
-    href: "/dashboard/posts",
+    label: "My posts",
+    href: "/dashboard/my-posts",
     icon: "post",
     group: "Content",
     allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
+  },
+  {
+    label: "All posts",
+    href: "/dashboard/posts",
+    icon: "post",
+    group: "Content",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN"],
   },
   {
     label: "Pending approvals",
@@ -41,6 +48,13 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     icon: "clock",
     group: "Content",
     allowedRoles: ["SUPER_ADMIN", "ADMIN"],
+  },
+  {
+    label: "Pending posts",
+    href: "/dashboard/my-posts/pending",
+    icon: "clock",
+    group: "Content",
+    allowedRoles: ["MEMBER"],
   },
   {
     label: "Achievements",
@@ -55,6 +69,13 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     icon: "folder",
     group: "Content",
     allowedRoles: ["SUPER_ADMIN", "ADMIN"],
+  },
+  {
+    label: "My teams",
+    href: "/dashboard/my-teams",
+    icon: "users",
+    group: "Teams",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
   },
   {
     label: "All teams",
