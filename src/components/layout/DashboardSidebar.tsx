@@ -29,6 +29,7 @@ import type {
 } from "@/types/dashboard.types";
 import { cn } from "@/utils/cn";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
+import { useAllPosts } from "@/hooks/queries/usePosts";
 
 const GROUP_ORDER: SidebarGroup[] = [
   "Overview",
@@ -88,6 +89,11 @@ export function DashboardSidebar() {
 
   const userRole = currentUser?.role?.name as UserRole;
   const roleLabel = ROLE_LABELS[userRole];
+  const isAdmin = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
+  const { data: allPosts = [] } = useAllPosts(isAdmin);
+  const pendingApprovalCount = allPosts.filter(
+    (post) => post.status === "PENDING",
+  ).length;
 
   const visibleItems = DASHBOARD_NAV_ITEMS.filter((item) =>
     item.allowedRoles.includes(userRole),
@@ -192,11 +198,7 @@ export function DashboardSidebar() {
                   </span>
 
                   {groupItems.map((item) => {
-                    const isActive =
-                      item.href === "/dashboard"
-                        ? pathname === "/dashboard"
-                        : pathname === item.href ||
-                          pathname.startsWith(`${item.href}/`);
+                    const isActive = pathname === item.href;
 
                     return (
                       <Link
@@ -225,6 +227,12 @@ export function DashboardSidebar() {
                         <SidebarIcon name={item.icon} />
                       </span>
                       <span>{item.label}</span>
+                      {item.href === "/dashboard/posts/pending" &&
+                      pendingApprovalCount > 0 ? (
+                        <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
+                          {pendingApprovalCount}
+                        </span>
+                      ) : null}
                     </Link>
                   );
                 })}

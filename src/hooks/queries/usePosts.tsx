@@ -6,10 +6,12 @@ import { useAxiosSecure } from "@/hooks/axios/useAxios";
 import type { PostItem } from "@/types/post.types";
 import type {
   CreatePostInput,
+  CreateRejectionInput,
   UpdatePostInput,
 } from "@/validation/post.validation";
 
 export const MY_POSTS_QUERY_KEY = ["posts", "me"] as const;
+export const ALL_POSTS_QUERY_KEY = ["posts", "all"] as const;
 export const MY_PENDING_POSTS_QUERY_KEY = ["posts", "pending"] as const;
 export const MY_REJECTED_POSTS_QUERY_KEY = ["posts", "rejected"] as const;
 
@@ -173,6 +175,77 @@ export function useUploadPostImage() {
     onError: (error) => {
       toast.error(
         error instanceof Error ? error.message : "Failed to upload cover image",
+      );
+    },
+  });
+}
+
+export function useAllPosts(enabled = true) {
+  const axiosSecure = useAxiosSecure();
+
+  return useQuery({
+    queryKey: ALL_POSTS_QUERY_KEY,
+    enabled,
+    queryFn: async () => {
+      const response = await axiosSecure.get<{ data: PostItem[] }>("/posts");
+      return response.data.data;
+    },
+  });
+}
+
+export function useApprovePost() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await axiosSecure.patch<{ data: PostItem }>(
+        `/posts/${id}/approve`,
+      );
+      return response.data.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
+      toast.success("Post approved and published");
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to approve post",
+      );
+    },
+  });
+}
+
+export function useRejectPost() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      id,
+      payload,
+    }: {
+      id: string;
+      payload: CreateRejectionInput;
+    }) => {
+      const response = await axiosSecure.patch<{ data: PostItem }>(
+        `/posts/${id}/reject`,
+        payload,
+      );
+      return response.data.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: MY_REJECTED_POSTS_QUERY_KEY });
+      toast.success("Post rejected");
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to reject post",
       );
     },
   });

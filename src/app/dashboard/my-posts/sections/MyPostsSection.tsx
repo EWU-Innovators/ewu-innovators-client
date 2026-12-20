@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { FileText, Pencil, Plus, Trash2 } from "lucide-react";
+import { AlertCircle, FileText, Pencil, Plus, Trash2, X } from "lucide-react";
 import { PostFormModal } from "@/app/dashboard/my-posts/sections/components/PostFormModal";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
 import { useDeletePost, useMyPosts } from "@/hooks/queries/usePosts";
@@ -29,6 +29,9 @@ export function MyPostsSection() {
   const [activeTab, setActiveTab] = useState<PostStatus>("PUBLISHED");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<PostItem | null>(null);
+  const [rejectionViewPost, setRejectionViewPost] = useState<PostItem | null>(
+    null,
+  );
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const filteredPosts = isAdmin
@@ -176,9 +179,14 @@ export function MyPostsSection() {
                 </p>
 
                 {post.status === "REJECTED" && post.reasonForRejection ? (
-                  <p className="mt-3 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-1.5 font-mo text-[11px] text-red-300">
-                    Reason: {post.reasonForRejection}
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setRejectionViewPost(post)}
+                    className="mt-3 inline-flex w-fit items-center gap-1.5 font-mo text-[11px] font-medium text-red-400 hover:underline cursor-pointer"
+                  >
+                    <AlertCircle size={12} />
+                    <span>View rejection reason</span>
+                  </button>
                 ) : null}
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
@@ -244,6 +252,43 @@ export function MyPostsSection() {
         post={editingPost}
         onClose={() => setModalOpen(false)}
       />
+
+      {rejectionViewPost ? (
+        <div
+          data-lenis-prevent
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setRejectionViewPost(null);
+            }
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#06101a] shadow-2xl [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div className="p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="flex items-center gap-2 text-red-400">
+                  <AlertCircle size={18} />
+                  <h3 className="font-d text-lg font-bold text-tx">
+                    Rejection Reason
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRejectionViewPost(null)}
+                  aria-label="Close modal"
+                  className="grid h-8 w-8 place-items-center rounded-xl border border-white/10 text-mut transition-colors hover:border-white/25 hover:text-tx cursor-pointer"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-[#040a12] p-4 text-sm leading-relaxed text-tx">
+                {rejectionViewPost.reasonForRejection}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
