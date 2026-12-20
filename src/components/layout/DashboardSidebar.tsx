@@ -21,13 +21,14 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { DASHBOARD_NAV_ITEMS, ROLE_LABELS } from "@/data/dashboard.data";
-import { authClient } from "@/lib/auth-client";
+import { signOut } from "@/lib/auth-client";
 import type {
   SidebarGroup,
   SidebarIconName,
   UserRole,
 } from "@/types/dashboard.types";
 import { cn } from "@/utils/cn";
+import { useCurrentUser } from "@/hooks/queries/useAuth";
 
 const GROUP_ORDER: SidebarGroup[] = [
   "Overview",
@@ -64,33 +65,16 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
   }
 }
 
-function getInitials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
-
-function resolveUserRole(rawRole: unknown): UserRole {
-  if (rawRole === "ADMIN" || rawRole === "MEMBER" || rawRole === "SUPER_ADMIN") {
-    return rawRole;
-  }
-  return "SUPER_ADMIN";
-}
-
 export function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const { data: session } = authClient.useSession();
 
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
-      await authClient.signOut();
+      await signOut();
       toast.success("Logged out successfully");
       router.push("/login");
     } catch {
@@ -100,15 +84,13 @@ export function DashboardSidebar() {
     }
   };
 
-  const sessionUser = session?.user as
-    | { name?: string; role?: unknown }
-    | undefined;
-  const currentRole = resolveUserRole(sessionUser?.role);
-  const userName = sessionUser?.name?.trim() || "Super Admin";
-  const roleLabel = ROLE_LABELS[currentRole];
+  const { data: currentUser, isLoading: isUserLoading } = useCurrentUser();
+
+  const userRole = currentUser?.role?.name as UserRole;
+  const roleLabel = ROLE_LABELS[userRole];
 
   const visibleItems = DASHBOARD_NAV_ITEMS.filter((item) =>
-    item.allowedRoles.includes(currentRole),
+    item.allowedRoles.includes(userRole),
   );
 
   return (
@@ -156,9 +138,13 @@ export function DashboardSidebar() {
             <b className="block font-d text-[0.86rem] font-extrabold tracking-[-0.01em] text-tx">
               EWU Innovators
             </b>
-            <span className="mt-[2px] block text-[0.72rem] text-mut">
-              {roleLabel}
-            </span>
+            {isUserLoading ? (
+              <span className="mt-[4px] block h-3 w-20 animate-pulse rounded bg-white/10" />
+            ) : (
+              <span className="mt-[2px] block text-[0.72rem] text-mut">
+                {roleLabel}
+              </span>
+            )}
           </div>
           <button
             type="button"
@@ -175,37 +161,55 @@ export function DashboardSidebar() {
           data-lenis-prevent
           className="flex-1 overflow-y-auto px-[14px] pt-1 pb-5 [scrollbar-width:thin] [scrollbar-color:rgba(var(--cy-rgb),0.35)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[rgba(var(--cy-rgb),0.35)] hover:[&::-webkit-scrollbar-thumb]:bg-cy"
         >
-          {GROUP_ORDER.map((group) => {
-            const groupItems = visibleItems.filter(
-              (item) => item.group === group,
-            );
-            if (groupItems.length === 0) return null;
-
-            return (
-              <div key={group} className="mt-5 first:mt-1">
-                <span className="block px-[10px] pb-2 font-mo text-[0.68rem] font-semibold tracking-[0.07em] text-mut opacity-75">
-                  {group}
-                </span>
-
-                {groupItems.map((item) => {
-                  const isActive =
-                    item.href === "/dashboard"
-                      ? pathname === "/dashboard"
-                      : pathname === item.href ||
-                        pathname.startsWith(`${item.href}/`);
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        "relative mb-[2px] flex items-center gap-[11px] rounded-[10px] px-[10px] py-[10px] text-[0.87rem] font-medium transition-colors duration-250",
-                        isActive
-                          ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
-                          : "text-mut hover:bg-white/4 hover:text-tx",
-                      )}
+          {isUserLoading ? (
+            <div className="space-y-5 pt-1">
+              {[3, 4, 2].map((count, groupIdx) => (
+                <div key={groupIdx} className="space-y-1.5">
+                  <div className="mx-[10px] mb-2 h-2.5 w-16 animate-pulse rounded bg-white/10" />
+                  {Array.from({ length: count }).map((_, itemIdx) => (
+                    <div
+                      key={itemIdx}
+                      className="flex items-center gap-[11px] rounded-[10px] px-[10px] py-[10px]"
                     >
+                      <div className="h-[18px] w-[18px] shrink-0 animate-pulse rounded bg-white/10" />
+                      <div className="h-3.5 flex-1 animate-pulse rounded bg-white/10" />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : (
+            GROUP_ORDER.map((group) => {
+              const groupItems = visibleItems.filter(
+                (item) => item.group === group,
+              );
+              if (groupItems.length === 0) return null;
+
+              return (
+                <div key={group} className="mt-5 first:mt-1">
+                  <span className="block px-[10px] pb-2 font-mo text-[0.68rem] font-semibold tracking-[0.07em] text-mut opacity-75">
+                    {group}
+                  </span>
+
+                  {groupItems.map((item) => {
+                    const isActive =
+                      item.href === "/dashboard"
+                        ? pathname === "/dashboard"
+                        : pathname === item.href ||
+                          pathname.startsWith(`${item.href}/`);
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          "relative mb-[2px] flex items-center gap-[11px] rounded-[10px] px-[10px] py-[10px] text-[0.87rem] font-medium transition-colors duration-250",
+                          isActive
+                            ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                            : "text-mut hover:bg-white/4 hover:text-tx",
+                        )}
+                      >
                       {isActive ? (
                         <span
                           aria-hidden="true"
@@ -226,7 +230,7 @@ export function DashboardSidebar() {
                 })}
               </div>
             );
-          })}
+          }))}
         </nav>
 
         {/* Home & Footer */}

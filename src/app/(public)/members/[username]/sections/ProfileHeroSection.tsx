@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Globe, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Globe, Pencil, X } from "lucide-react";
 import { ProfileContactModal } from "@/app/(public)/members/[username]/sections/components/ProfileContactModal";
+import { useSession } from "@/lib/auth-client";
 import type { PublicProfile } from "@/types/profile.types";
 
 interface ProfileHeroSectionProps {
@@ -21,6 +22,8 @@ function getInitials(name: string): string {
 }
 
 export function ProfileHeroSection({ profile }: ProfileHeroSectionProps) {
+  const { data: session } = useSession();
+  const isOwnProfile = Boolean(session?.user?.id === profile.userId);
   const [preview, setPreview] = useState<{ src: string; alt: string } | null>(
     null,
   );
@@ -76,14 +79,22 @@ export function ProfileHeroSection({ profile }: ProfileHeroSectionProps) {
               className="absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(var(--cy-rgb),0.28),transparent_55%),radial-gradient(circle_at_82%_70%,rgba(var(--cy-rgb),0.18),transparent_50%),repeating-linear-gradient(0deg,rgba(255,255,255,0.035)_0_1px,transparent_1px_28px),repeating-linear-gradient(90deg,rgba(255,255,255,0.035)_0_1px,transparent_1px_28px)]"
             />
           )}
-
-        
         </div>
 
         {/* Profile Header Body */}
-        <div className="rounded-none border-x-0 border-b border-t-0 border-white/10 bg-[#06101a]/95 px-5 pt-2 pb-9 sm:rounded-b-3xl sm:border-x sm:px-8 sm:pt-3 sm:pb-11">
+        <div className="relative rounded-none border-x-0 border-b border-t-0 border-white/10 bg-[#06101a]/95 px-5 pt-2 pb-9 sm:rounded-b-3xl sm:border-x sm:px-8 sm:pt-3 sm:pb-11">
+          {isOwnProfile ? (
+            <Link
+              href="/dashboard/profile"
+              aria-label="Edit Profile"
+              className="absolute top-3 right-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1.5 font-mo text-xs font-medium text-tx transition-colors duration-200 hover:border-cy hover:text-cy sm:top-5 sm:right-8 sm:px-3.5"
+            >
+              <Pencil size={12} aria-hidden="true" />
+              <span className="hidden sm:inline">Edit Profile</span>
+            </Link>
+          ) : null}
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
+            <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
               {/* Circular Avatar overlapping cover */}
               <div className="relative mx-auto -mt-20 h-32 w-32 shrink-0 overflow-hidden rounded-full border-4 border-[#06101a] bg-[#040b14] ring-2 ring-cl sm:mx-0 sm:self-start sm:-mt-18 sm:h-40 sm:w-40">
                 {profile.user.image ? (
@@ -114,7 +125,7 @@ export function ProfileHeroSection({ profile }: ProfileHeroSectionProps) {
               </div>
 
               {/* Name + Designation + Bio */}
-              <div className="min-w-0 pb-1 text-center sm:text-left">
+              <div className="w-full flex-1 pb-1 text-center sm:text-left">
                 <h1 className="break-words font-d text-2xl font-extrabold tracking-tight text-tx sm:text-4xl">
                   {profile.fullName}
                 </h1>
