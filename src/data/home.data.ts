@@ -12,13 +12,11 @@ import type {
 } from "@/types/home.types";
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: "Home", href: "#top", sectionId: "top" },
-  { label: "Domains", href: "#domains", sectionId: "domains" },
-  { label: "Projects", href: "#projects", sectionId: "projects" },
-  { label: "Achievements", href: "#wins", sectionId: "wins" },
-  { label: "Team", href: "#team", sectionId: "team" },
-  { label: "Posts", href: "#posts", sectionId: "posts" },
-  { label: "FAQ", href: "#faq", sectionId: "faq" },
+  { label: "Home", href: "/", sectionId: "top" },
+  { label: "Our Team", href: "/team", sectionId: "team" },
+  { label: "Achievement", href: "/achievements", sectionId: "wins" },
+  { label: "Post", href: "/posts", sectionId: "posts" },
+  { label: "Project", href: "/projects", sectionId: "projects" },
 ];
 
 export const HERO_PHRASES: string[] = ["We build.", "We compete.", "We win."];

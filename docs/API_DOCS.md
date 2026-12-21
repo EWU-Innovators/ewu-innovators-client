@@ -87,13 +87,15 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 ---
 
 ## 8. Posts (`/posts`)
+All `GET` endpoints include `author { id, name, image, email, profile { username, designation }, role { id, name } }`.
+
 | Method | Endpoint | Auth / Role | Request / Response Fields |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/posts` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "content", "coverImage"?, "status"?: "PENDING" \| "PUBLISHED" }` |
 | `GET` | `/posts` | `ADMIN`, `SUPER_ADMIN` | Returns all posts (`id`, `title`, `slug`, `content`, `coverImage`, `status`, `reasonForRejection`, `authorId`, `createdAt`, `updatedAt`) |
 | `GET` | `/posts/published` | Public | Returns all published posts |
 | `GET` | `/posts/published/:id` | Public | Returns published post by ID |
-| `GET` | `/posts/slug/:slug` | Public | Returns published post by `slug` + `author { id, name, image, profile { username, designation } }` |
+| `GET` | `/posts/slug/:slug` | Public | Returns published post by `slug` |
 | `GET` | `/posts/pending` | Authenticated | Returns user's pending posts |
 | `GET` | `/posts/rejected` | Authenticated | Returns user's rejected posts |
 | `GET` | `/posts/:id` | `ADMIN`, `SUPER_ADMIN` | Returns any post by ID |

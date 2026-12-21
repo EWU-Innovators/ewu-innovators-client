@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { Button } from "@/components/shared/Button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
@@ -13,6 +15,7 @@ import {
 } from "@/utils/gsapAnimations";
 
 export function Navbar() {
+  const pathname = usePathname();
   const { scrollTo } = useLenisScroll();
   const headerRef = useRef<HTMLElement>(null);
   const linksContainerRef = useRef<HTMLElement>(null);
@@ -68,25 +71,6 @@ export function Navbar() {
         navName.style.opacity = "1";
         return;
       }
-
-      NAV_LINKS.forEach((item, index) => {
-        const triggerEl = document.getElementById(item.sectionId);
-        if (!triggerEl) return;
-
-        ScrollTrigger.create({
-          trigger: triggerEl,
-          start: "top 55%",
-          end: "bottom 55%",
-          onToggle: (self) => {
-            if (self.isActive) {
-              setActiveIndex(index);
-            }
-          },
-        });
-      });
-
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
     },
     { scope: headerRef },
   );
@@ -143,22 +127,24 @@ export function Navbar() {
         >
           <span className="pill" id="pill" ref={pillRef} />
           {NAV_LINKS.map((item, index) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               ref={(el) => {
                 linkRefs.current[index] = el;
               }}
-              className={activeIndex === index ? "on" : undefined}
+              className={
+                (item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href))
+                  ? "on"
+                  : undefined
+              }
               onMouseEnter={() => movePillToIndex(index)}
               onFocus={() => movePillToIndex(index)}
-              onClick={(event) => {
-                event.preventDefault();
-                navigateTo(item.href);
-              }}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
