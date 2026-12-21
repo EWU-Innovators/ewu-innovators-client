@@ -13,9 +13,10 @@ export function SignUpFormSection() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token")?.trim() ?? "";
+  const invitedEmail = searchParams.get("email")?.trim() ?? "";
 
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(invitedEmail);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -113,7 +114,9 @@ export function SignUpFormSection() {
             placeholder="Enter your full name"
             className={cn(
               "w-full rounded-xl border bg-[#040a12] px-3.5 py-2.5 text-sm text-tx placeholder:text-mut focus:outline-none",
-              errors.name ? "border-red-500" : "border-white/10 focus:border-cy",
+              errors.name
+                ? "border-red-500"
+                : "border-white/10 focus:border-cy",
             )}
           />
           {errors.name ? (
@@ -128,13 +131,14 @@ export function SignUpFormSection() {
           <input
             type="email"
             value={email}
+            disabled={Boolean(invitedEmail)}
             onChange={(e) => {
               setEmail(e.target.value);
               clearFieldError("email");
             }}
             placeholder="you@example.com"
             className={cn(
-              "w-full rounded-xl border bg-[#040a12] px-3.5 py-2.5 text-sm text-tx placeholder:text-mut focus:outline-none",
+              "w-full rounded-xl border bg-[#040a12] px-3.5 py-2.5 text-sm text-tx placeholder:text-mut focus:outline-none disabled:cursor-not-allowed disabled:opacity-65",
               errors.email
                 ? "border-red-500"
                 : "border-white/10 focus:border-cy",
