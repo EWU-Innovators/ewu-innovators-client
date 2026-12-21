@@ -8,11 +8,7 @@ import { Button } from "@/components/shared/Button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
 import { SplitText } from "@/components/shared/SplitText";
 import { NAV_LINKS } from "@/data/home.data";
-import {
-  prefersReducedMotion,
-  ScrollTrigger,
-  useGSAP,
-} from "@/utils/gsapAnimations";
+import { prefersReducedMotion, useGSAP } from "@/utils/gsapAnimations";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -23,7 +19,12 @@ export function Navbar() {
   const navNameRef = useRef<HTMLSpanElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndex = Math.max(
+    0,
+    NAV_LINKS.findIndex((item) =>
+      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
+    ),
+  );
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const movePillToIndex = (index: number) => {
@@ -59,20 +60,35 @@ export function Navbar() {
     };
   }, [activeIndex]);
 
+  useEffect(() => {
+    const header = headerRef.current;
+    const navName = navNameRef.current;
+    if (!header || !navName) return;
+
+    if (pathname !== "/" || prefersReducedMotion() || window.scrollY > 40) {
+      header.style.opacity = "1";
+      header.style.pointerEvents = "auto";
+      navName.style.opacity = "1";
+    } else {
+      header.style.opacity = "0";
+      header.style.pointerEvents = "none";
+      navName.style.opacity = "0";
+    }
+  }, [pathname]);
+
   useGSAP(
     () => {
       const header = headerRef.current;
       const navName = navNameRef.current;
       if (!header || !navName) return;
 
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || pathname !== "/") {
         header.style.opacity = "1";
         header.style.pointerEvents = "auto";
         navName.style.opacity = "1";
-        return;
       }
     },
-    { scope: headerRef },
+    { scope: headerRef, dependencies: [pathname] },
   );
 
   return (

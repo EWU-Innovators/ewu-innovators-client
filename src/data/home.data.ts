@@ -15,7 +15,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/", sectionId: "top" },
   { label: "Our Team", href: "/team", sectionId: "team" },
   { label: "Achievement", href: "/achievements", sectionId: "wins" },
-  { label: "Post", href: "/posts", sectionId: "posts" },
+  { label: "Blog", href: "/blogs", sectionId: "blogs" },
   { label: "Project", href: "/projects", sectionId: "projects" },
 ];
 
@@ -238,7 +238,6 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Use the contact section below. Tell us your department and the track that interests you, and we will reply within a week.",
   },
 ];
-
 
 export const STACK_TRACKS: StackTrackItem[] = [
   {
