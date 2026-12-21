@@ -139,3 +139,4 @@ All upload endpoints expect `multipart/form-data` with field name **`file`**.
 | `POST` | `/upload/member-project-image` | Authenticated | Upload member project image |
 | `POST` | `/upload/member-project-image` | Authenticated | Upload member project cover image |
 | `POST` | `/upload/team-showcase-image` | `SUPER_ADMIN` | Upload team showcase member image |
+| `POST` | `/upload/team-cover-image` | `ADMIN`, `SUPER_ADMIN` | Upload team cover image |
