@@ -28,7 +28,7 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | `PATCH` | `/users/change-role/:id` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "role": "ADMIN" \| "SUPER_ADMIN" \| "MEMBER" }` |
 | `PATCH` | `/users/status/:id` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "status": "ACTIVE" \| "SUSPENDED" }` |
 | `DELETE` | `/users/:id` | `ADMIN`, `SUPER_ADMIN` | Deletes user by ID |
-| `POST` | `/users/send-invitation` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "email": "user@example.com" }` |
+| `POST` | `/users/send-invitation` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "email": "user@example.com", "designation": "Member" }` |
 | `POST` | `/users/accept-invitation` | Public | Body: `{ "name", "email", "password", "token" }` |
 
 ---
@@ -49,7 +49,7 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | `GET` | `/team-showcase` | Public | Returns showcase members ordered by `displayOrder` (`id`, `image`, `displayOrder`, `profileId`, `profile { fullName, username, designation, socialLinks }`) |
 | `GET` | `/team-showcase/:id` | Public | Returns single showcase member + `profile` |
 | `POST` | `/team-showcase` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "image": "url", "displayOrder": number, "profileId": "uuid" }` |
-| `PATCH` | `/team-showcase/:id` | `ADMIN`, `SUPER_ADMIN` | Body (partial): `{ "image"?, "displayOrder"?, "profileId"? }` |
+| `PATCH` | `/team-showcase/:id` | `ADMIN`, `SUPER_ADMIN` | Body (partial): `{ "image"?, "displayOrder"?, "designation"? }` (updates linked profile `designation`) |
 | `DELETE` | `/team-showcase/:id` | `ADMIN`, `SUPER_ADMIN` | Deletes showcase member by ID |
 
 ---
@@ -132,5 +132,6 @@ All upload endpoints expect `multipart/form-data` with field name **`file`**.
 | `POST` | `/upload/banner-image` | `ADMIN`, `SUPER_ADMIN` | Upload banner/cover image |
 | `POST` | `/upload/achievement-image` | `ADMIN`, `SUPER_ADMIN` | Upload achievement image |
 | `POST` | `/upload/project-image` | `ADMIN`, `SUPER_ADMIN` | Upload project image |
+| `POST` | `/upload/member-project-image` | Authenticated | Upload member project image |
 | `POST` | `/upload/member-project-image` | Authenticated | Upload member project cover image |
 | `POST` | `/upload/team-showcase-image` | `SUPER_ADMIN` | Upload team showcase member image |
