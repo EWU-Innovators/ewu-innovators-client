@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { FaqAccordion } from "@/app/(public)/sections/components/FaqAccordion";
 import { FAQ_ITEMS } from "@/data/home.data";
+import { useTeamShowcaseList } from "@/hooks/queries/useTeamShowcase";
 import {
   animateSplitHeading,
   gsap,
@@ -14,6 +15,16 @@ import {
 
 export function FaqSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { data: showcaseMembers = [] } = useTeamShowcaseList();
+
+  const faqItems = FAQ_ITEMS.map((item) =>
+    item.question === "How many members are part of EWU Innovators?"
+      ? {
+          ...item,
+          answer: `Our collective currently features ${showcaseMembers.length} active core builders, researchers, designers, and track leads collaborating across multiple squads.`,
+        }
+      : item,
+  );
 
   useGSAP(
     () => {
@@ -43,7 +54,7 @@ export function FaqSection() {
     <section id="faq" ref={sectionRef}>
       <div className="two" style={{ alignItems: "start" }}>
         <SectionTitle title="Questions, answered." />
-        <FaqAccordion items={FAQ_ITEMS} />
+        <FaqAccordion items={faqItems} />
       </div>
     </section>
   );

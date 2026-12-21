@@ -39,7 +39,7 @@ export async function getPublicTeams(): Promise<PublicTeamItem[]> {
       | { data?: PublicTeamItem[] }
       | PublicTeamItem[];
     const list = Array.isArray(json) ? json : (json.data ?? []);
-    return list.filter((team) => team.isActive);
+    return list;
   } catch {
     return [];
   }

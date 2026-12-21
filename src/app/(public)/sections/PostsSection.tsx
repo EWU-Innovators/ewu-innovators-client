@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PublicPostCard } from "@/components/shared/PublicPostCard";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { usePublishedPosts } from "@/hooks/queries/usePosts";
@@ -23,8 +25,16 @@ export function PostsSection() {
       if (!section || prefersReducedMotion()) return;
 
       animateSplitHeading(section);
+    },
+    { scope: sectionRef },
+  );
 
-      if (latestPosts.length === 0) return;
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section || prefersReducedMotion() || latestPosts.length === 0) {
+        return;
+      }
 
       gsap.set(".pcd", { opacity: 0, y: 50 });
       ScrollTrigger.batch(".pcd", {
@@ -45,7 +55,16 @@ export function PostsSection() {
 
   return (
     <section id="posts" ref={sectionRef}>
-      <SectionTitle title="Latest posts." />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionTitle title="Latest posts." />
+        <Link
+          href="/blogs"
+          className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
+        >
+          <span>View All posts</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
       {isLoading ? (
         <div className="pg2">
           {[1, 2, 3].map((item) => (
