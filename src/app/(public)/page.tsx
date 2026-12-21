@@ -30,14 +30,14 @@ export default function HomePage() {
       <MarqueeSection />
       <ManifestoStatsSection />
       <DomainsSection />
+      <Suspense fallback={null}>
+        <TeamSectionLoader />
+      </Suspense>
       <SecurityTerminalSection />
       <ParallaxLabSection />
       <ProjectsSection />
       <AchievementsSection />
       <TechStackSection />
-      <Suspense fallback={null}>
-        <TeamSectionLoader />
-      </Suspense>
       <PostsSection />
       <FaqSection />
       <ContactSection />

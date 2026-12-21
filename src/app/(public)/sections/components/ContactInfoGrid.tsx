@@ -12,9 +12,27 @@ export function ContactInfoGrid() {
       <div>
         <h5>Follow</h5>
         <p>
-          <a href="#contact">Facebook</a>
-          <a href="#contact">GitHub</a>
-          <a href="#contact">LinkedIn</a>
+          <a
+            href="https://www.facebook.com/ewuinnovators"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://www.instagram.com/ewu_innovators/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://www.linkedin.com/company/ewu-innovators"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
         </p>
       </div>
       <div>

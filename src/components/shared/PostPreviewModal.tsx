@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { FileText, X } from "lucide-react";
+import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
 import type { PostItem, PostStatus } from "@/types/post.types";
 import { cn } from "@/utils/cn";
 
@@ -86,8 +87,8 @@ export function PostPreviewModal({ post, onClose }: PostPreviewModalProps) {
             </span>
           </div>
 
-          <div className="mt-5 whitespace-pre-wrap text-sm leading-relaxed text-[#c6d6e8]">
-            {post.content}
+          <div className="mt-5">
+            <MarkdownRenderer content={post.content} />
           </div>
         </div>
       </div>

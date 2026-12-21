@@ -48,10 +48,10 @@ export function TeamMemberCard({ member, index }: TeamMemberCardProps) {
       />
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 px-4 pt-[54px] pb-4 bg-linear-to-b from-transparent to-black to-72%">
-        <h4 className="font-bold text-[0.94rem] font-d tracking-[-0.02em] group-hover:text-cy transition-colors duration-200">
+        <h4 className="font-bold text-[0.94rem] font-d tracking-[-0.02em] text-tx">
           {member.profile.fullName}
         </h4>
-        <p className="mt-[3px] text-[0.82rem] text-mut transition-colors duration-500 group-hover:text-cy group-focus-visible:text-cy group-[.in-view]:text-cy">
+        <p className="mt-[3px] text-[0.82rem] text-mut">
           {member.profile.designation}
         </p>
         <div className="pointer-events-auto relative z-3 mt-2.5 flex gap-1.5">

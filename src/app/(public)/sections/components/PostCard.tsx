@@ -1,4 +1,6 @@
-import type { PostItem } from "@/types/home.types";
+import Image from "next/image";
+import Link from "next/link";
+import type { PostItem } from "@/types/post.types";
 
 interface PostCardProps {
   post: PostItem;
@@ -14,28 +16,87 @@ function getInitials(name: string): string {
 }
 
 export function PostCard({ post }: PostCardProps) {
+  const authorName = post.author?.name ?? "EWU Innovators";
+  const authorUsername = post.author?.profile?.username ?? null;
+  const formattedDate = new Date(post.createdAt).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
-    <a className="pcd" href={post.href}>
-      <div className="cov">
-        <b>{post.glyph}</b>
-      </div>
+    <article className="pcd">
+      <Link
+        href={`/posts/${post.slug}`}
+        className="cov relative block overflow-hidden"
+      >
+        {post.coverImage ? (
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover"
+          />
+        ) : (
+          <b>&lt;/&gt;</b>
+        )}
+      </Link>
       <div className="pbd">
         <div className="mt">
-          <span>{post.category}</span>
-          <span>{post.date}</span>
+          <span>{formattedDate}</span>
         </div>
-        <h4>{post.title}</h4>
-        <p>{post.excerpt}</p>
+        <Link href={`/posts/${post.slug}`}>
+          <h4 className="transition-colors hover:text-cy">{post.title}</h4>
+        </Link>
+        <p className="line-clamp-3">{post.content}</p>
         <div className="pft">
-          <span className="pau">
-            <span className="pau-dot" aria-hidden="true">
-              {getInitials(post.author)}
+          {authorUsername ? (
+            <Link
+              href={`/members/${authorUsername}`}
+              className="pau transition-colors hover:text-cy"
+            >
+              {post.author?.image ? (
+                <Image
+                  src={post.author.image}
+                  alt={authorName}
+                  width={24}
+                  height={24}
+                  unoptimized
+                  className="h-6 w-6 shrink-0 rounded-full object-cover"
+                />
+              ) : (
+                <span className="pau-dot" aria-hidden="true">
+                  {getInitials(authorName)}
+                </span>
+              )}
+              <span>{authorName}</span>
+            </Link>
+          ) : (
+            <span className="pau">
+              {post.author?.image ? (
+                <Image
+                  src={post.author.image}
+                  alt={authorName}
+                  width={24}
+                  height={24}
+                  unoptimized
+                  className="h-6 w-6 shrink-0 rounded-full object-cover"
+                />
+              ) : (
+                <span className="pau-dot" aria-hidden="true">
+                  {getInitials(authorName)}
+                </span>
+              )}
+              <span>{authorName}</span>
             </span>
-            <span>{post.author}</span>
-          </span>
-          <span className="rd">Read post</span>
+          )}
+          <Link href={`/posts/${post.slug}`} className="rd hover:underline">
+            Read post
+          </Link>
         </div>
       </div>
-    </a>
+    </article>
   );
 }

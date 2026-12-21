@@ -9,6 +9,7 @@ import {
 import { Toaster } from "sonner";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { DashboardShortcut } from "@/components/shared/DashboardShortcut";
 import { FloatingContactMenu } from "@/components/shared/FloatingContactMenu";
 import { ScrollIndicator } from "@/components/shared/ScrollIndicator";
 import "./globals.css";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <QueryProvider>
           <LenisProvider>
             {children}
+            <DashboardShortcut />
             <ScrollIndicator />
             <Suspense fallback={null}>
               <FloatingContactMenu />

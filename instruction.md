@@ -232,3 +232,5 @@ Every single page across both `(public)` and `(dashboard)` routes MUST be built 
   - `FloatingContactMenu` is hidden on `/dashboard` routes.
   - Loading skeletons should match the exact dimensions and layout of the actual cards or sidebar items.
   - Use optimistic updates (`onMutate` + `onError` rollback) for instant UI feedback on toggle actions (e.g. featuring a project).
+  - Always use optimistic updates (`onMutate` + `onError` rollback) for instant UI updates on role changes, status toggles (e.g. suspend/activate), deletes, and similar mutations without waiting for the server response.
+  - Never use a plain URL text input for image fields — always provide a file upload input (`<input type="file" accept="image/*" />`) with local preview and deferred Cloudinary upload on submit.

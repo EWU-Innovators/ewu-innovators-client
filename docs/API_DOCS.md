@@ -28,7 +28,9 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | `PATCH` | `/users/change-role/:id` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "role": "ADMIN" \| "SUPER_ADMIN" \| "MEMBER" }` |
 | `PATCH` | `/users/status/:id` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "status": "ACTIVE" \| "SUSPENDED" }` |
 | `DELETE` | `/users/:id` | `ADMIN`, `SUPER_ADMIN` | Deletes user by ID |
-| `POST` | `/users/send-invitation` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "email": "user@example.com" }` |
+| `GET` | `/users/invitations` | `ADMIN`, `SUPER_ADMIN` | Returns sent invitations (`id`, `email`, `designation`, `isUsed`, `createdAt`, `expiresAt`) |
+| `DELETE` | `/users/invitations/:email` | `ADMIN`, `SUPER_ADMIN` | Deletes invitation by email |
+| `POST` | `/users/send-invitation` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "email": "user@example.com", "designation": "Member" }` |
 | `POST` | `/users/accept-invitation` | Public | Body: `{ "name", "email", "password", "token" }` |
 
 ---
@@ -49,7 +51,7 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | `GET` | `/team-showcase` | Public | Returns showcase members ordered by `displayOrder` (`id`, `image`, `displayOrder`, `profileId`, `profile { fullName, username, designation, socialLinks }`) |
 | `GET` | `/team-showcase/:id` | Public | Returns single showcase member + `profile` |
 | `POST` | `/team-showcase` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "image": "url", "displayOrder": number, "profileId": "uuid" }` |
-| `PATCH` | `/team-showcase/:id` | `ADMIN`, `SUPER_ADMIN` | Body (partial): `{ "image"?, "displayOrder"?, "profileId"? }` |
+| `PATCH` | `/team-showcase/:id` | `ADMIN`, `SUPER_ADMIN` | Body (partial): `{ "image"?, "displayOrder"?, "designation"? }` (updates linked profile `designation`) |
 | `DELETE` | `/team-showcase/:id` | `ADMIN`, `SUPER_ADMIN` | Deletes showcase member by ID |
 
 ---
@@ -85,13 +87,15 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 ---
 
 ## 8. Posts (`/posts`)
+All `GET` endpoints include `author { id, name, image, email, profile { username, designation }, role { id, name } }`.
+
 | Method | Endpoint | Auth / Role | Request / Response Fields |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/posts` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "content", "coverImage"?, "status"?: "PENDING" \| "PUBLISHED" }` |
 | `GET` | `/posts` | `ADMIN`, `SUPER_ADMIN` | Returns all posts (`id`, `title`, `slug`, `content`, `coverImage`, `status`, `reasonForRejection`, `authorId`, `createdAt`, `updatedAt`) |
 | `GET` | `/posts/published` | Public | Returns all published posts |
 | `GET` | `/posts/published/:id` | Public | Returns published post by ID |
-| `GET` | `/posts/slug/:slug` | Public | Returns published post by `slug` + `author { id, name, image, profile { username, designation } }` |
+| `GET` | `/posts/slug/:slug` | Public | Returns published post by `slug` |
 | `GET` | `/posts/pending` | Authenticated | Returns user's pending posts |
 | `GET` | `/posts/rejected` | Authenticated | Returns user's rejected posts |
 | `GET` | `/posts/:id` | `ADMIN`, `SUPER_ADMIN` | Returns any post by ID |
@@ -132,5 +136,7 @@ All upload endpoints expect `multipart/form-data` with field name **`file`**.
 | `POST` | `/upload/banner-image` | `ADMIN`, `SUPER_ADMIN` | Upload banner/cover image |
 | `POST` | `/upload/achievement-image` | `ADMIN`, `SUPER_ADMIN` | Upload achievement image |
 | `POST` | `/upload/project-image` | `ADMIN`, `SUPER_ADMIN` | Upload project image |
+| `POST` | `/upload/member-project-image` | Authenticated | Upload member project image |
 | `POST` | `/upload/member-project-image` | Authenticated | Upload member project cover image |
 | `POST` | `/upload/team-showcase-image` | `SUPER_ADMIN` | Upload team showcase member image |
+| `POST` | `/upload/team-cover-image` | `ADMIN`, `SUPER_ADMIN` | Upload team cover image |

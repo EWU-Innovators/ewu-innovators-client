@@ -13,6 +13,9 @@ export interface PostItem {
     id?: string;
     name?: string | null;
     image?: string | null;
+    profile?: {
+      username?: string | null;
+    } | null;
   };
   createdAt: string;
   updatedAt: string;

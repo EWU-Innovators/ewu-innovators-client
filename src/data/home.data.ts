@@ -12,13 +12,11 @@ import type {
 } from "@/types/home.types";
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: "Home", href: "#top", sectionId: "top" },
-  { label: "Domains", href: "#domains", sectionId: "domains" },
-  { label: "Projects", href: "#projects", sectionId: "projects" },
-  { label: "Achievements", href: "#wins", sectionId: "wins" },
-  { label: "Team", href: "#team", sectionId: "team" },
-  { label: "Posts", href: "#posts", sectionId: "posts" },
-  { label: "FAQ", href: "#faq", sectionId: "faq" },
+  { label: "Home", href: "/", sectionId: "top" },
+  { label: "Our Team", href: "/team", sectionId: "team" },
+  { label: "Achievement", href: "/achievements", sectionId: "wins" },
+  { label: "Blog", href: "/blogs", sectionId: "blogs" },
+  { label: "Project", href: "/projects", sectionId: "projects" },
 ];
 
 export const HERO_PHRASES: string[] = ["We build.", "We compete.", "We win."];
@@ -216,31 +214,31 @@ export const POST_ITEMS: PostItem[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Who can join EWU Innovators?",
+    question: "What does EWU Innovators mainly focus on?",
     answer:
-      "Any East West University student, from any department. You do not need prior experience, because we teach from the basics.",
+      "EWU Innovators is a student-led engineering and research collective at East West University focused on building real-world software, hardware prototypes, and competing in national and international tech contests.",
   },
   {
-    question: "Do I need to know how to code?",
+    question: "How many specialized tracks or teams are there?",
     answer:
-      "No. Each track has a starter path, and members pair up with mentors on real projects.",
+      "We operate across four core engineering tracks: Web & Cloud Systems, Mobile App Development, Cyber Security & CTF, and Robotics & Embedded Systems.",
   },
   {
-    question: "Can I join more than one track?",
+    question: "How many members are part of EWU Innovators?",
     answer:
-      "Yes. Many members split their time between two tracks, for example web and security.",
+      "Our collective brings together 50+ active student builders, researchers, designers, and track leads collaborating across multiple squads.",
   },
   {
-    question: "How often does the team meet?",
-    answer: "Weekly workshops, plus project sprints before contests.",
+    question: "What kind of projects and competitions does the team participate in?",
+    answer:
+      "Our squads ship full-stack campus platforms, AI/ML tools, IoT & robotics builds, and regularly compete in hackathons, ICPC-style programming contests, and Capture The Flag (CTF) cybersecurity events.",
   },
   {
-    question: "How do I get in touch?",
+    question: "How can we collaborate with EWU Innovators?",
     answer:
-      "Use the contact section below. Tell us your department and the track that interests you, and we will reply within a week.",
+      "For technical collaborations, event partnerships, or project inquiries, reach out through the contact section below and our team leads will get back to you.",
   },
 ];
-
 
 export const STACK_TRACKS: StackTrackItem[] = [
   {

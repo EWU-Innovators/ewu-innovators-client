@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { Button } from "@/components/shared/Button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
 import { SplitText } from "@/components/shared/SplitText";
-import { NAV_LINKS } from "@/data/home.data";
-import {
-  prefersReducedMotion,
-  ScrollTrigger,
-  useGSAP,
-} from "@/utils/gsapAnimations";
+import { NAV_LINKS } from "@/data/nav.data";
+import { prefersReducedMotion, useGSAP } from "@/utils/gsapAnimations";
 
 export function Navbar() {
+  const pathname = usePathname();
   const { scrollTo } = useLenisScroll();
   const headerRef = useRef<HTMLElement>(null);
   const linksContainerRef = useRef<HTMLElement>(null);
@@ -20,7 +19,12 @@ export function Navbar() {
   const navNameRef = useRef<HTMLSpanElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndex = Math.max(
+    0,
+    NAV_LINKS.findIndex((item) =>
+      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
+    ),
+  );
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const movePillToIndex = (index: number) => {
@@ -56,39 +60,35 @@ export function Navbar() {
     };
   }, [activeIndex]);
 
+  useEffect(() => {
+    const header = headerRef.current;
+    const navName = navNameRef.current;
+    if (!header || !navName) return;
+
+    if (pathname !== "/" || prefersReducedMotion() || window.scrollY > 40) {
+      header.style.opacity = "1";
+      header.style.pointerEvents = "auto";
+      navName.style.opacity = "1";
+    } else {
+      header.style.opacity = "0";
+      header.style.pointerEvents = "none";
+      navName.style.opacity = "0";
+    }
+  }, [pathname]);
+
   useGSAP(
     () => {
       const header = headerRef.current;
       const navName = navNameRef.current;
       if (!header || !navName) return;
 
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || pathname !== "/") {
         header.style.opacity = "1";
         header.style.pointerEvents = "auto";
         navName.style.opacity = "1";
-        return;
       }
-
-      NAV_LINKS.forEach((item, index) => {
-        const triggerEl = document.getElementById(item.sectionId);
-        if (!triggerEl) return;
-
-        ScrollTrigger.create({
-          trigger: triggerEl,
-          start: "top 55%",
-          end: "bottom 55%",
-          onToggle: (self) => {
-            if (self.isActive) {
-              setActiveIndex(index);
-            }
-          },
-        });
-      });
-
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
     },
-    { scope: headerRef },
+    { scope: headerRef, dependencies: [pathname] },
   );
 
   return (
@@ -143,22 +143,24 @@ export function Navbar() {
         >
           <span className="pill" id="pill" ref={pillRef} />
           {NAV_LINKS.map((item, index) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               ref={(el) => {
                 linkRefs.current[index] = el;
               }}
-              className={activeIndex === index ? "on" : undefined}
+              className={
+                (item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href))
+                  ? "on"
+                  : undefined
+              }
               onMouseEnter={() => movePillToIndex(index)}
               onFocus={() => movePillToIndex(index)}
-              onClick={(event) => {
-                event.preventDefault();
-                navigateTo(item.href);
-              }}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

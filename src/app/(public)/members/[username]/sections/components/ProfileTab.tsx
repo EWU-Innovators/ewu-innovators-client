@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Code2,
   ExternalLink,
@@ -33,6 +34,7 @@ function formatPostDate(iso?: string): string {
   if (Number.isNaN(date.getTime())) return "Recent";
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
+    day: "numeric",
     year: "numeric",
   }).format(date);
 }
@@ -234,7 +236,10 @@ export function ProfileTab({
                   key={post.id}
                   className="group flex flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#06101a] transition-all duration-500 hover:-translate-y-2 hover:border-cl hover:shadow-[0_30px_60px_-36px_rgba(var(--cy-rgb),0.4)]"
                 >
-                  <div className="relative grid h-[170px] w-full place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(var(--cy-rgb),0.22),transparent_60%),repeating-linear-gradient(90deg,rgba(var(--cy-rgb),0.1)_0_1px,transparent_1px_26px),#07121a]">
+                  <Link
+                    href={post.slug ? `/blogs/${post.slug}` : "#"}
+                    className="relative grid h-[170px] w-full place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(var(--cy-rgb),0.22),transparent_60%),repeating-linear-gradient(90deg,rgba(var(--cy-rgb),0.1)_0_1px,transparent_1px_26px),#07121a]"
+                  >
                     {post.coverImage ? (
                       <Image
                         src={post.coverImage}
@@ -249,22 +254,24 @@ export function ProfileTab({
                         &lt;/&gt;
                       </b>
                     )}
-                  </div>
+                  </Link>
                   <div className="flex flex-1 flex-col gap-3 p-[22px]">
                     <div className="font-mo text-[0.72rem] text-mut">
                       <span>{formatPostDate(post.createdAt)}</span>
                     </div>
-                    <h4 className="font-d text-[1.05rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx">
-                      {post.title ?? "Untitled Post"}
-                    </h4>
+                    <Link href={post.slug ? `/posts/${post.slug}` : "#"}>
+                      <h4 className="font-d text-[1.05rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
+                        {post.title ?? "Untitled Post"}
+                      </h4>
+                    </Link>
                     {post.content ? (
                       <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
                         {post.content}
                       </p>
                     ) : null}
                     <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                      <a
-                        href={`/members/${username}`}
+                      <Link
+                        href={`/members/${post.author?.profile?.username ?? username}`}
                         className="inline-flex items-center gap-2 font-b text-[0.78rem] text-tx transition-colors duration-200 hover:text-cy"
                       >
                         {post?.author?.image ? (
@@ -284,10 +291,13 @@ export function ProfileTab({
                           </span>
                         )}
                         <span>{post?.author?.name ?? authorName}</span>
-                      </a>
-                      <span className="whitespace-nowrap text-[0.86rem] font-semibold text-mut transition-colors duration-300 group-hover:text-cy">
+                      </Link>
+                      <Link
+                        href={post.slug ? `/blogs/${post.slug}` : "#"}
+                        className="whitespace-nowrap text-[0.86rem] font-semibold text-mut transition-colors duration-300 group-hover:text-cy hover:underline"
+                      >
                         Read post
-                      </span>
+                      </Link>
                     </div>
                   </div>
                 </article>

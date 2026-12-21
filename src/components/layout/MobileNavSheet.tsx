@@ -1,10 +1,10 @@
 "use client";
 
-import type { NavLinkItem } from "@/types/home.types";
+import type { NavLink } from "@/data/nav.data";
 
 interface MobileNavSheetProps {
   open: boolean;
-  links: NavLinkItem[];
+  links: NavLink[];
   onNavigate: (href: string) => void;
 }
 
