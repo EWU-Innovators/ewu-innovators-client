@@ -61,6 +61,10 @@ function SocialIcon({ brand }: { brand: SocialBrand }) {
 
 export function FloatingContactMenu() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useSyncExternalStore(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Loader2, Mail, MailPlus, Trash2 } from "lucide-react";
 import {
@@ -14,7 +14,11 @@ import { sendInvitationSchema } from "@/validation/auth.validation";
 export function InviteMemberSection() {
   const [email, setEmail] = useState("");
   const [designation, setDesignation] = useState("");
-  const [now] = useState(() => Date.now());
+  const [now, setNow] = useState(0);
+
+  useEffect(() => {
+    setNow(Date.now());
+  }, []);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const [confirmDeleteEmail, setConfirmDeleteEmail] = useState<string | null>(
@@ -159,7 +163,9 @@ export function InviteMemberSection() {
             <div className="space-y-3 md:hidden">
               {invitations.map((inv) => {
                 const isExpired =
-                  !inv.isUsed && new Date(inv.expiresAt).getTime() < now;
+                  now > 0 &&
+                  !inv.isUsed &&
+                  new Date(inv.expiresAt).getTime() < now;
                 const statusLabel = inv.isUsed
                   ? "ACCEPTED"
                   : isExpired
@@ -267,7 +273,9 @@ export function InviteMemberSection() {
                 <tbody className="divide-y divide-white/8 text-xs">
                   {invitations.map((inv) => {
                     const isExpired =
-                      !inv.isUsed && new Date(inv.expiresAt).getTime() < now;
+                      now > 0 &&
+                      !inv.isUsed &&
+                      new Date(inv.expiresAt).getTime() < now;
                     const statusLabel = inv.isUsed
                       ? "ACCEPTED"
                       : isExpired

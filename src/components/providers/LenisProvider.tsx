@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import Lenis from "lenis";
-import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/utils/gsapAnimations";
 
 interface LenisContextValue {
@@ -35,14 +34,8 @@ interface LenisProviderProps {
 }
 
 export function LenisProvider({ children }: LenisProviderProps) {
-  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const pausedRef = useRef(false);
-
-  useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(

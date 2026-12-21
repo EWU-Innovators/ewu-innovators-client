@@ -35,7 +35,9 @@ export async function getPublishedPostBySlug(
     const json = (await res.json()) as
       | { data?: PublishedPostDetail }
       | PublishedPostDetail;
-    return "data" in json ? (json.data ?? null) : json;
+    return "data" in json
+      ? (json.data ?? null)
+      : (json as PublishedPostDetail);
   } catch {
     return null;
   }
