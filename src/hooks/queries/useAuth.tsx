@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
 import { signIn } from "@/lib/auth-client";
@@ -39,9 +39,80 @@ export function useAcceptInvitation(onSuccessRedirect: () => void) {
     },
     onError: (error) => {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to accept invitation",
+        error instanceof Error ? error.message : "Failed to accept invitation",
+      );
+    },
+  });
+}
+
+export interface InvitationItem {
+  id: string;
+  email: string;
+  designation: string | null;
+  token?: string;
+  isUsed: boolean;
+  expiresAt: string;
+  createdAt: string;
+}
+
+export const INVITATIONS_QUERY_KEY = ["users", "invitations"] as const;
+
+export function useInvitations() {
+  const axiosSecure = useAxiosSecure();
+
+  return useQuery({
+    queryKey: INVITATIONS_QUERY_KEY,
+    queryFn: async () => {
+      const response = await axiosSecure.get<{ data: InvitationItem[] }>(
+        "/users/invitations",
+      );
+      return response.data.data;
+    },
+  });
+}
+
+export function useSendInvitation() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (payload: { email: string; designation: string }) => {
+      const response = await axiosSecure.post(
+        "/users/send-invitation",
+        payload,
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: INVITATIONS_QUERY_KEY });
+      toast.success("Invitation sent successfully");
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to send invitation",
+      );
+    },
+  });
+}
+
+export function useDeleteInvitation() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (email: string) => {
+      await axiosSecure.delete(
+        `/users/invitations/${encodeURIComponent(email)}`,
+      );
+      return email;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: INVITATIONS_QUERY_KEY });
+      toast.success("Invitation deleted");
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to delete invitation",
       );
     },
   });

@@ -28,6 +28,8 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | `PATCH` | `/users/change-role/:id` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "role": "ADMIN" \| "SUPER_ADMIN" \| "MEMBER" }` |
 | `PATCH` | `/users/status/:id` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "status": "ACTIVE" \| "SUSPENDED" }` |
 | `DELETE` | `/users/:id` | `ADMIN`, `SUPER_ADMIN` | Deletes user by ID |
+| `GET` | `/users/invitations` | `ADMIN`, `SUPER_ADMIN` | Returns sent invitations (`id`, `email`, `designation`, `isUsed`, `createdAt`, `expiresAt`) |
+| `DELETE` | `/users/invitations/:email` | `ADMIN`, `SUPER_ADMIN` | Deletes invitation by email |
 | `POST` | `/users/send-invitation` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "email": "user@example.com", "designation": "Member" }` |
 | `POST` | `/users/accept-invitation` | Public | Body: `{ "name", "email", "password", "token" }` |
 

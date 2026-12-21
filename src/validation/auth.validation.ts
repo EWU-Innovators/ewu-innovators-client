@@ -39,4 +39,17 @@ export const loginSchema = z.object({
     .min(6, { error: "Password must be at least 6 characters" }),
 });
 
+export const sendInvitationSchema = z.object({
+  email: z
+    .email({ error: "Please enter a valid email address" })
+    .toLowerCase()
+    .trim(),
+  designation: z
+    .string({ error: "Designation is required" })
+    .trim()
+    .min(2, { error: "Designation must be at least 2 characters" })
+    .max(50, { error: "Designation cannot exceed 50 characters" }),
+});
+
 export type LoginInput = z.infer<typeof loginSchema>;
+export type SendInvitationInput = z.infer<typeof sendInvitationSchema>;
