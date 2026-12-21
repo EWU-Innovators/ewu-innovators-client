@@ -7,7 +7,7 @@ import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { Button } from "@/components/shared/Button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
 import { SplitText } from "@/components/shared/SplitText";
-import { NAV_LINKS } from "@/data/home.data";
+import { NAV_LINKS } from "@/data/nav.data";
 import { prefersReducedMotion, useGSAP } from "@/utils/gsapAnimations";
 
 export function Navbar() {

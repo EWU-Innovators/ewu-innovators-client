@@ -237,7 +237,7 @@ export function ProfileTab({
                   className="group flex flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#06101a] transition-all duration-500 hover:-translate-y-2 hover:border-cl hover:shadow-[0_30px_60px_-36px_rgba(var(--cy-rgb),0.4)]"
                 >
                   <Link
-                    href={post.slug ? `/posts/${post.slug}` : "#"}
+                    href={post.slug ? `/blogs/${post.slug}` : "#"}
                     className="relative grid h-[170px] w-full place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(var(--cy-rgb),0.22),transparent_60%),repeating-linear-gradient(90deg,rgba(var(--cy-rgb),0.1)_0_1px,transparent_1px_26px),#07121a]"
                   >
                     {post.coverImage ? (
@@ -293,7 +293,7 @@ export function ProfileTab({
                         <span>{post?.author?.name ?? authorName}</span>
                       </Link>
                       <Link
-                        href={post.slug ? `/posts/${post.slug}` : "#"}
+                        href={post.slug ? `/blogs/${post.slug}` : "#"}
                         className="whitespace-nowrap text-[0.86rem] font-semibold text-mut transition-colors duration-300 group-hover:text-cy hover:underline"
                       >
                         Read post

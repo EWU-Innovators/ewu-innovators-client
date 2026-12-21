@@ -51,7 +51,7 @@ export function PublicPostCard({
   fallbackUsername,
   className,
 }: PublicPostCardProps) {
-  const postHref = post.slug ? `/posts/${post.slug}` : "#";
+  const postHref = post.slug ? `/blogs/${post.slug}` : "#";
   const authorName = post.author?.name ?? fallbackAuthorName;
   const authorUsername =
     post.author?.profile?.username ?? fallbackUsername ?? null;
@@ -65,7 +65,7 @@ export function PublicPostCard({
     >
       <Link
         href={postHref}
-        className="relative grid h-[170px] w-full place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(var(--cy-rgb),0.22),transparent_60%),repeating-linear-gradient(90deg,rgba(var(--cy-rgb),0.1)_0_1px,transparent_1px_26px),#07121a]"
+        className="relative grid h-[210px] w-full place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(var(--cy-rgb),0.22),transparent_60%),repeating-linear-gradient(90deg,rgba(var(--cy-rgb),0.1)_0_1px,transparent_1px_26px),#07121a]"
       >
         {post.coverImage ? (
           <Image

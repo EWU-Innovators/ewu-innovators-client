@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, FileText } from "lucide-react";
-import { PostOwnerEditButton } from "@/app/(public)/posts/[slug]/components/PostOwnerEditButton";
+import { PostOwnerEditButton } from "@/app/(public)/blogs/[slug]/components/PostOwnerEditButton";
 import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
 import { getPublishedPostBySlug } from "@/services/post.server";
 
@@ -50,11 +50,11 @@ async function PostDetailsContent({
   return (
     <article className="mx-auto max-w-6xl px-[var(--pad)] pt-28 pb-20">
       <Link
-        href="/#posts"
+        href="/blogs"
         className="mb-8 inline-flex items-center gap-2 font-mo text-xs text-mut transition-colors hover:text-cy"
       >
         <ArrowLeft size={14} />
-        <span>Back to Posts</span>
+        <span>Back to Blogs</span>
       </Link>
 
       <header className="space-y-5">
@@ -176,10 +176,18 @@ export default function PostDetailsPage({ params }: PostDetailsPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-3xl px-[var(--pad)] pt-28 pb-20">
-          <div className="h-6 w-28 animate-pulse rounded bg-white/10" />
+        <div className="mx-auto max-w-6xl px-[var(--pad)] pt-28 pb-20">
+          <div className="h-5 w-28 animate-pulse rounded bg-white/10" />
           <div className="mt-6 h-10 w-3/4 animate-pulse rounded bg-white/10" />
-          <div className="mt-6 aspect-video w-full animate-pulse rounded-3xl bg-white/5" />
+          <div className="mt-5 h-16 w-full animate-pulse rounded-xl bg-white/5" />
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="order-2 space-y-3 lg:order-1 lg:col-span-7">
+              <div className="h-4 w-full animate-pulse rounded bg-white/10" />
+              <div className="h-4 w-5/6 animate-pulse rounded bg-white/10" />
+              <div className="h-4 w-4/5 animate-pulse rounded bg-white/10" />
+            </div>
+            <div className="order-1 aspect-[4/3] w-full animate-pulse rounded-3xl bg-white/5 lg:order-2 lg:col-span-5" />
+          </div>
         </div>
       }
     >
