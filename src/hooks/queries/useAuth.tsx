@@ -45,6 +45,162 @@ export function useAcceptInvitation(onSuccessRedirect: () => void) {
   });
 }
 
+export interface MemberUser {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  status: "ACTIVE" | "SUSPENDED";
+  roleId: string;
+  role: {
+    id: string;
+    name: "SUPER_ADMIN" | "ADMIN" | "MEMBER";
+  };
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const ALL_USERS_QUERY_KEY = ["users", "all"] as const;
+
+export function useAllUsers() {
+  const axiosSecure = useAxiosSecure();
+
+  return useQuery({
+    queryKey: ALL_USERS_QUERY_KEY,
+    queryFn: async () => {
+      const response = await axiosSecure.get<{ data: MemberUser[] }>("/users");
+      return response.data.data;
+    },
+  });
+}
+
+export function useChangeUserRole() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      id,
+      role,
+    }: {
+      id: string;
+      role: "SUPER_ADMIN" | "ADMIN" | "MEMBER";
+    }) => {
+      const response = await axiosSecure.patch(`/users/change-role/${id}`, {
+        role,
+      });
+      return response.data;
+    },
+    onMutate: async ({ id, role }) => {
+      await queryClient.cancelQueries({ queryKey: ALL_USERS_QUERY_KEY });
+      const previous =
+        queryClient.getQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY);
+
+      queryClient.setQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY, (old) =>
+        old?.map((user) =>
+          user.id === id ? { ...user, role: { ...user.role, name: role } } : user,
+        ),
+      );
+
+      return { previous };
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ALL_USERS_QUERY_KEY });
+      toast.success("Member role updated");
+    },
+    onError: (error, _variables, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(ALL_USERS_QUERY_KEY, context.previous);
+      }
+      toast.error(
+        error instanceof Error ? error.message : "Failed to update role",
+      );
+    },
+  });
+}
+
+export function useChangeUserStatus() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      id,
+      status,
+    }: {
+      id: string;
+      status: "ACTIVE" | "SUSPENDED";
+    }) => {
+      const response = await axiosSecure.patch(`/users/status/${id}`, {
+        status,
+      });
+      return response.data;
+    },
+    onMutate: async ({ id, status }) => {
+      await queryClient.cancelQueries({ queryKey: ALL_USERS_QUERY_KEY });
+      const previous =
+        queryClient.getQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY);
+
+      queryClient.setQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY, (old) =>
+        old?.map((user) => (user.id === id ? { ...user, status } : user)),
+      );
+
+      return { previous };
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ALL_USERS_QUERY_KEY });
+      toast.success(
+        variables.status === "SUSPENDED"
+          ? "Member suspended"
+          : "Member activated",
+      );
+    },
+    onError: (error, _variables, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(ALL_USERS_QUERY_KEY, context.previous);
+      }
+      toast.error(
+        error instanceof Error ? error.message : "Failed to update status",
+      );
+    },
+  });
+}
+
+export function useDeleteUser() {
+  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await axiosSecure.delete(`/users/${id}`);
+      return id;
+    },
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: ALL_USERS_QUERY_KEY });
+      const previous =
+        queryClient.getQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY);
+
+      queryClient.setQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY, (old) =>
+        old?.filter((user) => user.id !== id),
+      );
+
+      return { previous };
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ALL_USERS_QUERY_KEY });
+      toast.success("Member deleted");
+    },
+    onError: (error, _id, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(ALL_USERS_QUERY_KEY, context.previous);
+      }
+      toast.error(
+        error instanceof Error ? error.message : "Failed to delete member",
+      );
+    },
+  });
+}
+
 export interface InvitationItem {
   id: string;
   email: string;
