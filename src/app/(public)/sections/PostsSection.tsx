@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import { PublicPostCard } from "@/components/shared/PublicPostCard";
 import { SectionTitle } from "@/components/shared/SectionTitle";
-import { PostCard } from "@/app/(public)/sections/components/PostCard";
-import { POST_ITEMS } from "@/data/home.data";
+import { usePublishedPosts } from "@/hooks/queries/usePosts";
 import {
   animateSplitHeading,
   gsap,
@@ -14,6 +14,8 @@ import {
 
 export function PostsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { data: posts = [], isLoading } = usePublishedPosts();
+  const latestPosts = posts.slice(0, 3);
 
   useGSAP(
     () => {
@@ -21,6 +23,8 @@ export function PostsSection() {
       if (!section || prefersReducedMotion()) return;
 
       animateSplitHeading(section);
+
+      if (latestPosts.length === 0) return;
 
       gsap.set(".pcd", { opacity: 0, y: 50 });
       ScrollTrigger.batch(".pcd", {
@@ -36,17 +40,28 @@ export function PostsSection() {
           }),
       });
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [latestPosts.length] },
   );
 
   return (
     <section id="posts" ref={sectionRef}>
       <SectionTitle title="Latest posts." />
-      <div className="pg2">
-        {POST_ITEMS.slice(0, 3).map((post) => (
-          <PostCard key={post.title} post={post} />
-        ))}
-      </div>
+      {isLoading ? (
+        <div className="pg2">
+          {[1, 2, 3].map((item) => (
+            <div
+              key={item}
+              className="h-[360px] animate-pulse rounded-[20px] border border-white/8 bg-[#06101a]"
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="pg2">
+          {latestPosts.map((post) => (
+            <PublicPostCard key={post.id} post={post} className="pcd" />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

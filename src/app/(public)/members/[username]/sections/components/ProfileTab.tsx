@@ -270,8 +270,8 @@ export function ProfileTab({
                       </p>
                     ) : null}
                     <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                      <a
-                        href={`/members/${username}`}
+                      <Link
+                        href={`/members/${post.author?.profile?.username ?? username}`}
                         className="inline-flex items-center gap-2 font-b text-[0.78rem] text-tx transition-colors duration-200 hover:text-cy"
                       >
                         {post?.author?.image ? (
@@ -291,7 +291,7 @@ export function ProfileTab({
                           </span>
                         )}
                         <span>{post?.author?.name ?? authorName}</span>
-                      </a>
+                      </Link>
                       <Link
                         href={post.slug ? `/posts/${post.slug}` : "#"}
                         className="whitespace-nowrap text-[0.86rem] font-semibold text-mut transition-colors duration-300 group-hover:text-cy hover:underline"
