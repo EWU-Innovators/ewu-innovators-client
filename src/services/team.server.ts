@@ -6,7 +6,7 @@ const API_BASE_URL =
 export async function getTeamShowcase(): Promise<TeamShowcaseMember[]> {
   try {
     const res = await fetch(`${API_BASE_URL}/team-showcase`, {
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
     if (!res.ok) return [];
 
