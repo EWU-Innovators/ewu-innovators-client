@@ -2,8 +2,11 @@
 
 import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ImagePlus, Loader2, Trash2, X } from "lucide-react";
+
+const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 import {
   useCreatePost,
   useUpdatePost,
@@ -257,7 +260,8 @@ function PostFormModalContent({
                     <button
                       type="button"
                       onClick={() => {
-                        if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
+                        if (localPreviewUrl)
+                          URL.revokeObjectURL(localPreviewUrl);
                         setLocalPreviewUrl(null);
                         setPendingCoverFile(null);
                         setForm((prev) => ({ ...prev, coverImage: "" }));
@@ -313,21 +317,24 @@ function PostFormModalContent({
               <label className="mb-1.5 block font-mo text-xs text-mut">
                 Content *
               </label>
-              <textarea
-                rows={6}
-                value={form.content}
-                onChange={(e) => {
-                  setForm((prev) => ({ ...prev, content: e.target.value }));
-                  clearFieldError("content");
-                }}
-                placeholder="Write your article content here..."
+              <div
+                data-color-mode="dark"
                 className={cn(
-                  "w-full rounded-xl border bg-[#040a12] px-3.5 py-2.5 text-sm text-tx placeholder:text-mut focus:outline-none",
-                  errors.content
-                    ? "border-red-500"
-                    : "border-white/10 focus:border-cy",
+                  "overflow-hidden rounded-xl border",
+                  errors.content ? "border-red-500" : "border-white/10",
                 )}
-              />
+              >
+                <MDEditor
+                  value={form.content}
+                  onChange={(val) => {
+                    setForm((prev) => ({ ...prev, content: val ?? "" }));
+                    clearFieldError("content");
+                  }}
+                  height={260}
+                  preview="live"
+                />
+              </div>
+
               {errors.content ? (
                 <p className="mt-1.5 font-mo text-xs text-red-500">
                   {errors.content}
