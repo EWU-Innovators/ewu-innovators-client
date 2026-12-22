@@ -48,7 +48,8 @@ async function PostDetailsContent({
   const authorImage = post.author?.image ?? null;
 
   return (
-    <article className="mx-auto max-w-6xl px-[var(--pad)] pt-28 pb-20">
+    <div className="min-h-screen bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px]">
+      <article className="mx-auto max-w-6xl px-[var(--pad)] pt-28 pb-20">
       <Link
         href="/blogs"
         className="mb-8 inline-flex items-center gap-2 font-mo text-xs text-mut transition-colors hover:text-cy"
@@ -169,6 +170,7 @@ async function PostDetailsContent({
         </div>
       </div>
     </article>
+    </div>
   );
 }
 

@@ -19,7 +19,7 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <article className="px-[var(--pad)] pt-28 pb-20">
+    <article className="min-h-screen bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px] px-[var(--pad)] pt-28 pb-20">
       <div className="mx-auto max-w-4xl">
         <Link
           href="/projects"
