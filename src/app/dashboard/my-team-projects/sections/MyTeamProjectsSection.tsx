@@ -2,9 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AlertCircle, ExternalLink, FolderGit2, Pencil, Plus, Trash2, X } from "lucide-react";
+import {
+  AlertCircle,
+  ExternalLink,
+  Eye,
+  FolderGit2,
+  GitBranch,
+  Pencil,
+  Plus,
+  Trash2,
+  X,
+} from "lucide-react";
 import { TeamProjectFormModal } from "@/app/dashboard/my-team-projects/sections/components/TeamProjectFormModal";
 import { PaginationBar } from "@/components/shared/PaginationBar";
+import { TeamProjectPreviewModal } from "@/components/shared/TeamProjectPreviewModal";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
 import {
   useDeleteTeamProject,
@@ -30,6 +41,7 @@ export function MyTeamProjectsSection() {
   const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<TeamProjectItem | null>(null);
+  const [previewItem, setPreviewItem] = useState<TeamProjectItem | null>(null);
   const [rejectionItem, setRejectionItem] = useState<TeamProjectItem | null>(
     null,
   );
@@ -56,24 +68,34 @@ export function MyTeamProjectsSection() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          {(["PUBLISHED", "PENDING", "REJECTED"] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => {
-                setActiveTab(tab);
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "cursor-pointer rounded-xl border px-3 py-1.5 font-mo text-xs transition-colors",
-                activeTab === tab
-                  ? "border-cy/50 bg-cy/10 text-cy"
-                  : "border-white/10 bg-white/5 text-mut hover:text-tx",
-              )}
-            >
-              {tab.charAt(0) + tab.slice(1).toLowerCase()}
-            </button>
-          ))}
+          {(["PUBLISHED", "PENDING", "REJECTED"] as const).map((tab) => {
+            const count = projects.filter((item) => item.status === tab).length;
+            const showCount = tab !== "PUBLISHED" && count > 0;
+
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => {
+                  setActiveTab(tab);
+                  setCurrentPage(1);
+                }}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mo text-xs transition-colors",
+                  activeTab === tab
+                    ? "border-cy/50 bg-cy/10 text-cy"
+                    : "border-white/10 bg-white/5 text-mut hover:text-tx",
+                )}
+              >
+                <span>{tab.charAt(0) + tab.slice(1).toLowerCase()}</span>
+                {showCount ? (
+                  <span className="rounded-full bg-cy/20 px-1.5 py-0.5 text-[10px] font-semibold text-cy">
+                    {count}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
         </div>
 
         <button
@@ -167,7 +189,7 @@ export function MyTeamProjectsSection() {
                     {item.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mo text-[10px] text-mut"
+                        className="rounded-md border border-cy/25 bg-cy/10 px-2 py-0.5 font-mo text-[10px] text-cy"
                       >
                         {tag}
                       </span>
@@ -176,16 +198,49 @@ export function MyTeamProjectsSection() {
                 ) : null}
 
                 <div className="mt-auto flex items-center justify-between gap-2 pt-5">
-                  <div className="flex items-center gap-1.5">
-                    {item.liveUrl ? (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewItem(item)}
+                      aria-label={`Preview ${item.title}`}
+                      className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-cy/60 hover:text-cy"
+                    >
+                      <Eye size={13} />
+                    </button>
+                    {item.status === "PUBLISHED" && item.liveUrl ? (
                       <a
                         href={item.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`Open ${item.title}`}
-                        className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-cy/60 hover:text-cy"
+                        aria-label={`Live demo for ${item.title}`}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/10 px-2 font-mo text-[10px] text-mut transition-colors hover:border-cy/60 hover:text-cy"
                       >
-                        <ExternalLink size={13} />
+                        <ExternalLink size={12} />
+                        <span>Live</span>
+                      </a>
+                    ) : null}
+                    {item.status === "PUBLISHED" && item.githubClientUrl ? (
+                      <a
+                        href={item.githubClientUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Client repo for ${item.title}`}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/10 px-2 font-mo text-[10px] text-mut transition-colors hover:border-cy/60 hover:text-cy"
+                      >
+                        <GitBranch size={12} />
+                        <span>Client</span>
+                      </a>
+                    ) : null}
+                    {item.status === "PUBLISHED" && item.githubServerUrl ? (
+                      <a
+                        href={item.githubServerUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Server repo for ${item.title}`}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/10 px-2 font-mo text-[10px] text-mut transition-colors hover:border-cy/60 hover:text-cy"
+                      >
+                        <GitBranch size={12} />
+                        <span>Server</span>
                       </a>
                     ) : null}
                     {item.status === "REJECTED" && item.reasonForRejection ? (
@@ -268,6 +323,11 @@ export function MyTeamProjectsSection() {
           project={editingItem}
         />
       ) : null}
+
+      <TeamProjectPreviewModal
+        project={previewItem}
+        onClose={() => setPreviewItem(null)}
+      />
 
       {rejectionItem ? (
         <div

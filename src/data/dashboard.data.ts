@@ -43,11 +43,11 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     allowedRoles: ["MEMBER"],
   },
   {
-    label: "My team projects",
+    label: "Projects",
     href: "/dashboard/my-team-projects",
     icon: "folder",
     group: "Content",
-    allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
+    allowedRoles: ["MEMBER"],
   },
   {
     label: "All posts",

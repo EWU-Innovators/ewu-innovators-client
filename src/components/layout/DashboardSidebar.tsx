@@ -34,7 +34,10 @@ import {
   useMyAchievements,
 } from "@/hooks/queries/useAchievements";
 import { useAllPosts } from "@/hooks/queries/usePosts";
-import { useAllTeamProjects } from "@/hooks/queries/useTeamProjects";
+import {
+  useAllTeamProjects,
+  useMyTeamProjects,
+} from "@/hooks/queries/useTeamProjects";
 
 const GROUP_ORDER: SidebarGroup[] = [
   "Overview",
@@ -102,6 +105,9 @@ export function DashboardSidebar() {
   const { data: myAchievements = [] } = useMyAchievements(
     !isAdmin ? currentUser?.id : undefined,
   );
+  const { data: myTeamProjects = [] } = useMyTeamProjects(
+    !isAdmin ? currentUser?.id : undefined,
+  );
   const pendingPostCount = allPosts.filter(
     (post) => post.status === "PENDING",
   ).length;
@@ -112,6 +118,9 @@ export function DashboardSidebar() {
     (item) => item.status === "PENDING",
   ).length;
   const myAchievementAlertCount = myAchievements.filter(
+    (item) => item.status === "PENDING" || item.status === "REJECTED",
+  ).length;
+  const myProjectAlertCount = myTeamProjects.filter(
     (item) => item.status === "PENDING" || item.status === "REJECTED",
   ).length;
 
@@ -257,7 +266,9 @@ export function DashboardSidebar() {
                                 ? pendingProjectCount
                                 : item.href === "/dashboard/my-achievements"
                                   ? myAchievementAlertCount
-                                  : 0;
+                                  : item.href === "/dashboard/my-team-projects"
+                                    ? myProjectAlertCount
+                                    : 0;
 
                         return badgeCount > 0 ? (
                           <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
