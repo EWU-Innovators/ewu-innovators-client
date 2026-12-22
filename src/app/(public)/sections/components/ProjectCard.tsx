@@ -73,7 +73,7 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="!px-2 !py-0.5 !text-[10px]"
+              className="!px-2.5 !py-1 !text-[11px]"
             >
               {tag}
             </span>
