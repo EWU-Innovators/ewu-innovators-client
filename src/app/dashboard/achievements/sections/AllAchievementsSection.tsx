@@ -6,8 +6,8 @@ import { Award, Calendar, Pencil, Plus, Trash2 } from "lucide-react";
 import { AchievementFormModal } from "@/app/dashboard/achievements/sections/components/AchievementFormModal";
 import { PaginationBar } from "@/components/shared/PaginationBar";
 import {
-  useAllAchievements,
   useDeleteAchievement,
+  usePublishedAchievements,
 } from "@/hooks/queries/useAchievements";
 import type {
   AchievementItem,
@@ -24,7 +24,7 @@ const STATUS_BADGE: Record<AchievementStatus, string> = {
 const ITEMS_PER_PAGE = 6;
 
 export function AllAchievementsSection() {
-  const { data: achievements = [], isLoading } = useAllAchievements();
+  const { data: achievements = [], isLoading } = usePublishedAchievements();
   const deleteMutation = useDeleteAchievement();
 
   const [modalOpen, setModalOpen] = useState(false);

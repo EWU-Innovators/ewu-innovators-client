@@ -29,6 +29,7 @@ import type {
 } from "@/types/dashboard.types";
 import { cn } from "@/utils/cn";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
+import { useMyAchievements } from "@/hooks/queries/useAchievements";
 import { useAllPosts } from "@/hooks/queries/usePosts";
 
 const GROUP_ORDER: SidebarGroup[] = [
@@ -92,6 +93,12 @@ export function DashboardSidebar() {
   const roleLabel = ROLE_LABELS[userRole];
   const isAdmin = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
   const { data: allPosts = [] } = useAllPosts(isAdmin);
+  const { data: myAchievements = [] } = useMyAchievements(
+    !isAdmin ? currentUser?.id : undefined,
+  );
+  const myAchievementAlertCount = myAchievements.filter(
+    (item) => item.status === "PENDING" || item.status === "REJECTED",
+  ).length;
   const pendingApprovalCount = allPosts.filter(
     (post) => post.status === "PENDING",
   ).length;
@@ -232,6 +239,11 @@ export function DashboardSidebar() {
                       pendingApprovalCount > 0 ? (
                         <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
                           {pendingApprovalCount}
+                        </span>
+                      ) : item.href === "/dashboard/my-achievements" &&
+                        myAchievementAlertCount > 0 ? (
+                        <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
+                          {myAchievementAlertCount}
                         </span>
                       ) : null}
                     </Link>

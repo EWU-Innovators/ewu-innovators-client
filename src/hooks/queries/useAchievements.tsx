@@ -41,6 +41,24 @@ export function usePendingAchievements() {
   });
 }
 
+export function useMyAchievements(userId?: string) {
+  const axios = useAxiosSecure();
+
+  return useQuery({
+    queryKey: ["achievements", "mine", userId],
+    enabled: Boolean(userId),
+    queryFn: async () => {
+      const [published, pending, rejected] = await Promise.all([
+        achievementService.getPublished(axios),
+        achievementService.getPending(axios),
+        achievementService.getRejected(axios),
+      ]);
+      const myPublished = published.filter((item) => item.createdById === userId);
+      return [...myPublished, ...pending, ...rejected];
+    },
+  });
+}
+
 export function useCreateAchievement() {
   const axios = useAxiosSecure();
   const queryClient = useQueryClient();

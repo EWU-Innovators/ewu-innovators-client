@@ -36,6 +36,20 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
   },
   {
+    label: "Achievements",
+    href: "/dashboard/my-achievements",
+    icon: "medal",
+    group: "Content",
+    allowedRoles: ["MEMBER"],
+  },
+  {
+    label: "My team projects",
+    href: "/dashboard/my-team-projects",
+    icon: "folder",
+    group: "Content",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
+  },
+  {
     label: "All posts",
     href: "/dashboard/posts",
     icon: "post",
