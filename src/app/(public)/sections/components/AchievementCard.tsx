@@ -1,21 +1,25 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { AchievementItem } from "@/types/home.types";
 
 interface AchievementCardProps {
   item: AchievementItem;
   featured?: boolean;
+  href?: string;
 }
 
 export function AchievementCard({
   item,
   featured = false,
+  href,
 }: AchievementCardProps) {
-  return (
-    <article className="ach-card">
+  const content = (
+    <>
       <Image
         src={item.image}
         alt={item.imageAlt}
         fill
+        unoptimized
         sizes={
           featured
             ? "(max-width: 900px) 100vw, 90vw"
@@ -32,6 +36,16 @@ export function AchievementCard({
         <h4>{item.title}</h4>
         <p>{item.description}</p>
       </div>
-    </article>
+    </>
   );
+
+  if (href) {
+    return (
+      <Link href={href} className="ach-card block">
+        {content}
+      </Link>
+    );
+  }
+
+  return <article className="ach-card">{content}</article>;
 }

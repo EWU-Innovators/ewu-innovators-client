@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { AchievementCard } from "@/app/(public)/sections/components/AchievementCard";
-import { ACHIEVEMENT_ITEMS } from "@/data/home.data";
+import { usePublishedAchievements } from "@/hooks/queries/useAchievements";
 import {
   animateSplitHeading,
   gsap,
@@ -14,6 +14,7 @@ import {
 
 export function AchievementsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { data: achievements = [] } = usePublishedAchievements();
 
   useGSAP(
     () => {
@@ -21,6 +22,8 @@ export function AchievementsSection() {
       if (!section || prefersReducedMotion()) return;
 
       animateSplitHeading(section);
+
+      if (achievements.length === 0) return;
 
       gsap.set(".ach-card", { opacity: 0, y: 50 });
       ScrollTrigger.batch(".ach-card", {
@@ -36,7 +39,7 @@ export function AchievementsSection() {
           }),
       });
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [achievements.length] },
   );
 
   return (
@@ -47,10 +50,22 @@ export function AchievementsSection() {
         subtitle="Contests, finals and open-source work from our members. Sample entries shown here."
       />
       <div className="ach-grid">
-        {ACHIEVEMENT_ITEMS.map((item, index) => (
+        {achievements.map((item, index) => (
           <AchievementCard
-            key={`${item.year}-${item.title}`}
-            item={item}
+            key={item.id}
+            href={`/achievements/${item.id}`}
+            item={{
+              year: String(
+                item.date
+                  ? new Date(item.date).getFullYear()
+                  : new Date(item.createdAt).getFullYear(),
+              ),
+              track: item.eventName || "Achievement",
+              title: item.title,
+              description: item.description || "",
+              image: item.coverImage || "/images/placeholder.png",
+              imageAlt: item.title,
+            }}
             featured={(index + 1) % 3 === 0}
           />
         ))}
