@@ -39,6 +39,32 @@ export const loginSchema = z.object({
     .min(6, { error: "Password must be at least 6 characters" }),
 });
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z
+      .string({ error: "Current password is required" })
+      .min(1, { error: "Current password is required" }),
+    newPassword: z
+      .string({ error: "New password is required" })
+      .min(6, { error: "Password must be at least 6 characters" })
+      .max(20, { error: "Password cannot exceed 20 characters" })
+      .regex(/[A-Z]/, {
+        error: "Password must contain at least one uppercase letter",
+      })
+      .regex(/[a-z]/, {
+        error: "Password must contain at least one lowercase letter",
+      })
+      .regex(/[0-9]/, { error: "Password must contain at least one number" })
+      .regex(/[^A-Za-z0-9]/, {
+        error: "Password must contain at least one special character",
+      }),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    error: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
 export const sendInvitationSchema = z.object({
   email: z
     .email({ error: "Please enter a valid email address" })

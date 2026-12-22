@@ -126,4 +126,11 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     group: "Members",
     allowedRoles: ["SUPER_ADMIN"],
   },
+  {
+    label: "Settings",
+    href: "/dashboard/settings",
+    icon: "settings",
+    group: "Settings",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN", "MEMBER"],
+  },
 ];

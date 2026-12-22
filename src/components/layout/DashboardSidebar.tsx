@@ -6,13 +6,17 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Award,
   Briefcase,
+  ChevronDown,
   Clock,
   FileText,
   Folder,
   Home,
+  KeyRound,
+  Laptop,
   LayoutGrid,
   LogOut,
   Menu,
+  Settings,
   Star,
   User,
   UserPlus,
@@ -46,6 +50,7 @@ const GROUP_ORDER: SidebarGroup[] = [
   "Pending Approvals",
   "Teams",
   "Members",
+  "Settings",
 ];
 
 function SidebarIcon({ name }: { name: SidebarIconName }) {
@@ -72,6 +77,8 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
       return <Star {...props} />;
     case "invite":
       return <UserPlus {...props} />;
+    case "settings":
+      return <Settings {...props} />;
   }
 }
 
@@ -79,6 +86,9 @@ export function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(
+    pathname.startsWith("/dashboard/settings"),
+  );
   const [loggingOut, setLoggingOut] = useState(false);
 
   const handleLogout = async () => {
@@ -219,6 +229,87 @@ export function DashboardSidebar() {
                 (item) => item.group === group,
               );
               if (groupItems.length === 0) return null;
+
+              if (group === "Settings") {
+                return (
+                  <div key={group} className="mt-5 first:mt-1">
+                    <span className="block px-[10px] pb-2 font-mo text-[0.68rem] font-semibold tracking-[0.07em] text-mut opacity-75">
+                      {group}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setSettingsOpen((prev) => !prev)}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-[10px] py-[10px] text-[0.87rem] font-medium text-mut transition-colors duration-250 hover:bg-white/4 hover:text-tx"
+                    >
+                      <span className="flex items-center gap-[11px]">
+                        <Settings size={18} strokeWidth={1.7} />
+                        <span>Privacy</span>
+                      </span>
+                      <ChevronDown
+                        size={15}
+                        className={cn(
+                          "transition-transform duration-300",
+                          settingsOpen && "rotate-180",
+                        )}
+                      />
+                    </button>
+
+                    <div
+                      className={cn(
+                        "grid transition-all duration-300 ease-out",
+                        settingsOpen
+                          ? "mt-1 grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0",
+                      )}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="ml-4 space-y-1 border-l border-white/10 pl-3">
+                          <Link
+                            href="/dashboard/settings/account"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors",
+                              pathname === "/dashboard/settings/account"
+                                ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                                : "text-mut hover:bg-white/4 hover:text-tx",
+                            )}
+                          >
+                            <User size={15} strokeWidth={1.7} />
+                            <span>Account Information</span>
+                          </Link>
+                          <Link
+                            href="/dashboard/settings/change-password"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors",
+                              pathname === "/dashboard/settings/change-password"
+                                ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                                : "text-mut hover:bg-white/4 hover:text-tx",
+                            )}
+                          >
+                            <KeyRound size={15} strokeWidth={1.7} />
+                            <span>Change Password</span>
+                          </Link>
+                          <Link
+                            href="/dashboard/settings/sessions"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors",
+                              pathname === "/dashboard/settings/sessions"
+                                ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                                : "text-mut hover:bg-white/4 hover:text-tx",
+                            )}
+                          >
+                            <Laptop size={15} strokeWidth={1.7} />
+                            <span>Where I am logged in</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
 
               return (
                 <div key={group} className="mt-5 first:mt-1">
