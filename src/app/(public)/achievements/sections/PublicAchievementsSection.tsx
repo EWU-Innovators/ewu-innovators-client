@@ -45,8 +45,18 @@ export function PublicAchievementsSection() {
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-[360px] animate-pulse rounded-[22px] border border-white/10 bg-[#06101a]"
-            />
+              className="relative h-[360px] animate-pulse overflow-hidden rounded-[22px] border border-white/10 bg-[#06101a]"
+            >
+              <div className="flex items-center justify-between p-5">
+                <div className="h-6 w-14 rounded-lg bg-white/10" />
+                <div className="h-6 w-28 rounded-full bg-white/10" />
+              </div>
+              <div className="absolute inset-x-5 bottom-5 space-y-2">
+                <div className="h-6 w-2/3 rounded bg-white/10" />
+                <div className="h-4 w-full rounded bg-white/5" />
+                <div className="h-4 w-4/5 rounded bg-white/5" />
+              </div>
+            </div>
           ))}
         </div>
       ) : achievements.length === 0 ? (

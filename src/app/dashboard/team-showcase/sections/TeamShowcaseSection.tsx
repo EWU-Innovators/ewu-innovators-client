@@ -56,6 +56,16 @@ export function TeamShowcaseSection() {
               <div className="p-5">
                 <div className="h-5 w-2/3 animate-pulse rounded bg-white/10" />
                 <div className="mt-2 h-3.5 w-1/2 animate-pulse rounded bg-white/5" />
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <div className="flex gap-1.5">
+                    <div className="h-7 w-7 animate-pulse rounded-lg bg-white/10" />
+                    <div className="h-7 w-7 animate-pulse rounded-lg bg-white/10" />
+                  </div>
+                  <div className="flex gap-1.5">
+                    <div className="h-7 w-7 animate-pulse rounded-lg bg-white/10" />
+                    <div className="h-7 w-7 animate-pulse rounded-lg bg-white/10" />
+                  </div>
+                </div>
               </div>
             </div>
           ))}
