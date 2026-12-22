@@ -1,27 +1,101 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ExternalLink, GitBranch } from "lucide-react";
 import type { CssVars, ProjectItem } from "@/types/home.types";
 
 interface ProjectCardProps {
-  project: ProjectItem;
+  project: ProjectItem & {
+    coverImage?: string | null;
+    liveUrl?: string | null;
+    githubClientUrl?: string | null;
+    githubServerUrl?: string | null;
+  };
+  href?: string;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  return (
-    <article className="pc">
-      <div className="pw">
-        <div
-          className="pv"
-          style={{ "--x": project.x, "--y": project.y } as CssVars}
-        />
+export function ProjectCard({ project, href }: ProjectCardProps) {
+  const content = (
+    <>
+      <div className="pw relative">
+        {project.coverImage ? (
+          <Image
+            src={project.coverImage}
+            alt={project.title}
+            fill
+            unoptimized
+            sizes="(max-width: 900px) 100vw, 33vw"
+            className="pv object-cover"
+          />
+        ) : (
+          <div
+            className="pv"
+            style={{ "--x": project.x, "--y": project.y } as CssVars}
+          />
+        )}
       </div>
       <div className="pb">
         <h4>{project.title}</h4>
         <p>{project.description}</p>
-        <div className="tags">
+        <div className="tags mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
+            <span
+              key={tag}
+              className="!px-2 !py-0.5 !text-[10px]"
+            >
+              {tag}
+            </span>
           ))}
         </div>
+        {project.liveUrl ||
+        project.githubClientUrl ||
+        project.githubServerUrl ? (
+          <div className="mt-4 flex items-center gap-2">
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-cy px-3 py-2 font-mo text-xs font-semibold text-[#040a12] transition-opacity hover:opacity-90"
+              >
+                <ExternalLink size={13} />
+                <span>Live</span>
+              </a>
+            ) : null}
+            {project.githubClientUrl ? (
+              <a
+                href={project.githubClientUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky-400/50 bg-[#11253a] px-3 py-2 font-mo text-xs font-medium text-sky-200 transition-colors hover:bg-[#16314d]"
+              >
+                <GitBranch size={13} />
+                <span>Client</span>
+              </a>
+            ) : null}
+            {project.githubServerUrl ? (
+              <a
+                href={project.githubServerUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky-400/50 bg-[#11253a] px-3 py-2 font-mo text-xs font-medium text-sky-200 transition-colors hover:bg-[#16314d]"
+              >
+                <GitBranch size={13} />
+                <span>Server</span>
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
-    </article>
+    </>
   );
+
+  if (href) {
+    return (
+      <Link href={href} className="pc">
+        {content}
+      </Link>
+    );
+  }
+
+  return <article className="pc">{content}</article>;
 }
