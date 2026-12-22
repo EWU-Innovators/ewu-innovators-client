@@ -16,6 +16,7 @@ import type {
   AchievementStatus,
 } from "@/types/achievement.types";
 import { cn } from "@/utils/cn";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -176,7 +177,7 @@ export function MyAchievementsSection() {
                 ) : null}
                 {item.description ? (
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-mut">
-                    {item.description}
+                    {stripMarkdown(item.description)}
                   </p>
                 ) : null}
 

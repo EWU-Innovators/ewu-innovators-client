@@ -34,7 +34,89 @@ export function MarkdownRenderer({
         className,
       )}
     >
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          h1: ({ children }) => (
+            <h1 className="mt-6 font-d text-2xl font-bold text-tx sm:text-3xl">
+              {children}
+            </h1>
+          ),
+          h2: ({ children }) => (
+            <h2 className="mt-5 font-d text-xl font-bold text-tx sm:text-2xl">
+              {children}
+            </h2>
+          ),
+          h3: ({ children }) => (
+            <h3 className="mt-4 font-d text-lg font-bold text-tx">
+              {children}
+            </h3>
+          ),
+          p: ({ children }) => <p className="leading-relaxed">{children}</p>,
+          a: ({ href, children }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-cy underline underline-offset-2 hover:opacity-80"
+            >
+              {children}
+            </a>
+          ),
+          ul: ({ children }) => (
+            <ul className="list-disc space-y-1.5 pl-5">{children}</ul>
+          ),
+          ol: ({ children }) => (
+            <ol className="list-decimal space-y-1.5 pl-5">{children}</ol>
+          ),
+          blockquote: ({ children }) => (
+            <blockquote className="border-l-2 border-cy/60 pl-4 italic text-mut">
+              {children}
+            </blockquote>
+          ),
+          hr: () => <hr className="my-6 border-white/10" />,
+          table: ({ children }) => (
+            <div className="my-4 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                {children}
+              </table>
+            </div>
+          ),
+          th: ({ children }) => (
+            <th className="border border-white/10 bg-white/5 px-3 py-2 font-semibold text-tx">
+              {children}
+            </th>
+          ),
+          td: ({ children }) => (
+            <td className="border border-white/10 px-3 py-2">{children}</td>
+          ),
+          pre: ({ children }) => (
+            <pre className="my-4 overflow-x-auto rounded-2xl border border-white/10 bg-[#040a12] p-4 font-mo text-xs leading-relaxed text-tx shadow-inner sm:text-sm">
+              {children}
+            </pre>
+          ),
+          code: ({ className: codeClassName, children, ...props }) => {
+            const isBlock = Boolean(codeClassName);
+            if (isBlock) {
+              return (
+                <code className="font-mo text-cy/90" {...props}>
+                  {children}
+                </code>
+              );
+            }
+            return (
+              <code
+                className="rounded-md border border-white/10 bg-white/8 px-1.5 py-0.5 font-mo text-[0.85em] text-cy"
+                {...props}
+              >
+                {children}
+              </code>
+            );
+          },
+        }}
+      >
+        {content}
+      </ReactMarkdown>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/utils/cn";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 export interface PublicPostCardItem {
   id: string;
@@ -95,7 +96,7 @@ export function PublicPostCard({
         </Link>
         {post.content ? (
           <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
-            {post.content}
+            {stripMarkdown(post.content)}
           </p>
         ) : null}
 

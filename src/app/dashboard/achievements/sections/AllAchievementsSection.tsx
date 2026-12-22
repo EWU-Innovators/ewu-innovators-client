@@ -14,6 +14,7 @@ import type {
   AchievementStatus,
 } from "@/types/achievement.types";
 import { cn } from "@/utils/cn";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 const STATUS_BADGE: Record<AchievementStatus, string> = {
   PUBLISHED: "border-emerald-500/35 bg-emerald-500/10 text-emerald-400",
@@ -184,7 +185,7 @@ export function AllAchievementsSection() {
 
               <div className="ach-card-overlay">
                 <h4>{item.title}</h4>
-                {item.description ? <p>{item.description}</p> : null}
+                {item.description ? <p>{stripMarkdown(item.description)}</p> : null}
               </div>
             </article>
           ))}

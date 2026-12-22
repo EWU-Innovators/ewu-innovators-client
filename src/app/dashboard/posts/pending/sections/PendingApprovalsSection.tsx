@@ -7,6 +7,7 @@ import { RejectPostModal } from "@/app/dashboard/posts/pending/sections/componen
 import { PostPreviewModal } from "@/components/shared/PostPreviewModal";
 import { useAllPosts, useApprovePost } from "@/hooks/queries/usePosts";
 import type { PostItem } from "@/types/post.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 export function PendingApprovalsSection() {
   const { data: allPosts = [], isLoading } = useAllPosts();
@@ -96,7 +97,7 @@ export function PendingApprovalsSection() {
                   {post.title}
                 </h3>
                 <p className="mt-1.5 line-clamp-3 text-sm text-[#9cb3cb]">
-                  {post.content}
+                  {stripMarkdown(post.content)}
                 </p>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">

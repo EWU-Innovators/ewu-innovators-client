@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Award, Calendar } from "lucide-react";
+import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
 import { getPublishedAchievementById } from "@/services/achievement.server";
 
 interface AchievementDetailPageProps {
@@ -83,9 +84,7 @@ export default async function AchievementDetailPage({
 
         <div className="mt-10 rounded-3xl border border-white/8 bg-[#06101a]/60 p-6 sm:p-10">
           {achievement.description ? (
-            <p className="whitespace-pre-line text-base leading-relaxed text-tx/90 sm:text-lg">
-              {achievement.description}
-            </p>
+            <MarkdownRenderer content={achievement.description} />
           ) : (
             <p className="text-sm italic text-mut">No description provided.</p>
           )}

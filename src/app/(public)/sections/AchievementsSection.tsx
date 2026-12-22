@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { AchievementCard } from "@/app/(public)/sections/components/AchievementCard";
 import { usePublishedAchievements } from "@/hooks/queries/useAchievements";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 import {
   animateSplitHeading,
   gsap,
@@ -62,7 +63,9 @@ export function AchievementsSection() {
               ),
               track: item.eventName || "Achievement",
               title: item.title,
-              description: item.description || "",
+              description: item.description
+                ? stripMarkdown(item.description)
+                : "",
               image: item.coverImage || "/images/placeholder.png",
               imageAlt: item.title,
             }}

@@ -8,6 +8,7 @@ import { PostPreviewModal } from "@/components/shared/PostPreviewModal";
 import { useDeletePost, usePublishedPosts } from "@/hooks/queries/usePosts";
 import type { PostItem, PostStatus } from "@/types/post.types";
 import { cn } from "@/utils/cn";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 const STATUS_BADGE: Record<PostStatus, string> = {
   PUBLISHED: "border-emerald-500/35 bg-emerald-500/10 text-emerald-400",
@@ -110,7 +111,7 @@ export function AllPostsSection() {
                   {post.title}
                 </h3>
                 <p className="mt-1.5 line-clamp-2 text-sm text-[#9cb3cb]">
-                  {post.content}
+                  {stripMarkdown(post.content)}
                 </p>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
