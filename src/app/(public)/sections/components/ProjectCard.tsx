@@ -78,7 +78,7 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
           </p>
         )}
         <div className="tags mt-3 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
+          {project.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
               className="!px-2.5 !py-1 !text-[11px]"
@@ -86,6 +86,11 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
               {tag}
             </span>
           ))}
+          {project.tags.length > 4 ? (
+            <span className="!border-cy/35 !bg-cy/15 !px-2.5 !py-1 !text-[11px] !font-semibold !text-cy">
+              +{project.tags.length - 4}
+            </span>
+          ) : null}
         </div>
         {project.liveUrl ||
         project.githubClientUrl ||
