@@ -181,7 +181,6 @@ export function TechStackCanvas({ tracks, activeTrack }: TechStackCanvasProps) {
       blending: THREE.AdditiveBlending,
     });
     const ambientDust = new THREE.Points(pGeo, pMat);
-    cluster.add(ambientDust);
     disposables.push(pGeo, pMat);
 
     // 3. Build 3 Intersecting Track Orbits with small crisp 3D anchor spheres
@@ -232,7 +231,11 @@ export function TechStackCanvas({ tracks, activeTrack }: TechStackCanvasProps) {
         disposables.push(nodeMat);
 
         const radialSpread = isDenseTrack ? ((index % 3) - 1) * 0.24 : 0;
-        const heightSpread = isDenseTrack ? (index % 2 === 0 ? 0.28 : -0.28) : 0;
+        const heightSpread = isDenseTrack
+          ? index % 2 === 0
+            ? 0.28
+            : -0.28
+          : 0;
 
         return {
           mesh: nodeMesh,
@@ -339,11 +342,7 @@ export function TechStackCanvas({ tracks, activeTrack }: TechStackCanvasProps) {
         assembly.ringMaterial.opacity +=
           (targetRingOpacity - assembly.ringMaterial.opacity) * 0.1;
 
-        const targetScale = isMatch
-          ? selected === "all"
-            ? 1
-            : 1.06
-          : 0.94;
+        const targetScale = isMatch ? (selected === "all" ? 1 : 1.06) : 0.94;
         assembly.baseScale += (targetScale - assembly.baseScale) * 0.08;
         assembly.group.scale.setScalar(assembly.baseScale);
 

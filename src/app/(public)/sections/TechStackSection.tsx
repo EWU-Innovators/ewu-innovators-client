@@ -15,7 +15,9 @@ import {
 
 export function TechStackSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeTrack, setActiveTrack] = useState<StackTrackId | "all">("all");
+  const [activeTrack, setActiveTrack] = useState<StackTrackId>(
+    STACK_TRACKS[0].id,
+  );
 
   useGSAP(
     () => {
@@ -63,16 +65,6 @@ export function TechStackSection() {
             role="group"
             aria-label="Filter campus tech stack tracks"
           >
-            <button
-              type="button"
-              className={cn(
-                "stack-tab-btn",
-                activeTrack === "all" && "active",
-              )}
-              onClick={() => setActiveTrack("all")}
-            >
-              All
-            </button>
             {STACK_TRACKS.map((track) => (
               <button
                 key={track.id}
