@@ -185,7 +185,9 @@ export function AllAchievementsSection() {
 
               <div className="ach-card-overlay">
                 <h4>{item.title}</h4>
-                {item.description ? <p>{stripMarkdown(item.description)}</p> : null}
+                {item.description ? (
+                  <p className="line-clamp-2">{stripMarkdown(item.description)}</p>
+                ) : null}
               </div>
             </article>
           ))}

@@ -36,7 +36,7 @@ export function AchievementCard({
       </div>
       <div className="ach-card-overlay">
         <h4>{item.title}</h4>
-        <p>{item.description}</p>
+        <p className="line-clamp-2">{item.description}</p>
       </div>
     </>
   );

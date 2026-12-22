@@ -90,7 +90,7 @@ export function PublicPostCard({
           <span>{formatPostDate(post.createdAt)}</span>
         </div>
         <Link href={postHref}>
-          <h4 className="font-d text-[1.05rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
+          <h4 className="font-d text-[1.2rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
             {post.title ?? "Untitled Post"}
           </h4>
         </Link>

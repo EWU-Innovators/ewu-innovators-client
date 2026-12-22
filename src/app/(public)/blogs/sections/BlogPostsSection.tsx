@@ -38,8 +38,26 @@ export function BlogPostsSection() {
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div
               key={item}
-              className="h-[360px] animate-pulse rounded-[20px] border border-white/8 bg-[#06101a]"
-            />
+              className="flex flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#06101a]"
+            >
+              <div className="h-[220px] w-full animate-pulse border-b border-white/10 bg-white/5" />
+              <div className="flex flex-1 flex-col gap-3 p-[22px]">
+                <div className="h-3 w-24 animate-pulse rounded bg-white/10" />
+                <div className="h-5 w-4/5 animate-pulse rounded bg-white/10" />
+                <div className="space-y-1.5">
+                  <div className="h-3.5 w-full animate-pulse rounded bg-white/5" />
+                  <div className="h-3.5 w-full animate-pulse rounded bg-white/5" />
+                  <div className="h-3.5 w-2/3 animate-pulse rounded bg-white/5" />
+                </div>
+                <div className="mt-auto flex items-center justify-between pt-2">
+                  <div className="flex items-center gap-2">
+                    <div className="h-7 w-7 animate-pulse rounded-full bg-white/10" />
+                    <div className="h-3.5 w-24 animate-pulse rounded bg-white/10" />
+                  </div>
+                  <div className="h-3.5 w-16 animate-pulse rounded bg-white/10" />
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       ) : posts.length === 0 ? (

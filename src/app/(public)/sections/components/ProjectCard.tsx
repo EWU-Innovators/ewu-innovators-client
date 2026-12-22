@@ -15,28 +15,60 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, href, className }: ProjectCardProps) {
-  const content = (
-    <>
-      <div className="pw relative !h-[210px] shrink-0">
-        {project.coverImage ? (
-          <Image
-            src={project.coverImage}
-            alt={project.title}
-            fill
-            unoptimized
-            sizes="(max-width: 900px) 100vw, 33vw"
-            className="pv object-cover"
-          />
-        ) : (
-          <div
-            className="pv"
-            style={{ "--x": project.x, "--y": project.y } as CssVars}
-          />
-        )}
-      </div>
+  return (
+    <article className={`pc ${className ?? ""}`}>
+      {href ? (
+        <Link href={href} className="pw relative block !h-[210px] shrink-0">
+          {project.coverImage ? (
+            <Image
+              src={project.coverImage}
+              alt={project.title}
+              fill
+              unoptimized
+              sizes="(max-width: 900px) 100vw, 33vw"
+              className="pv object-cover"
+            />
+          ) : (
+            <div
+              className="pv"
+              style={{ "--x": project.x, "--y": project.y } as CssVars}
+            />
+          )}
+        </Link>
+      ) : (
+        <div className="pw relative !h-[210px] shrink-0">
+          {project.coverImage ? (
+            <Image
+              src={project.coverImage}
+              alt={project.title}
+              fill
+              unoptimized
+              sizes="(max-width: 900px) 100vw, 33vw"
+              className="pv object-cover"
+            />
+          ) : (
+            <div
+              className="pv"
+              style={{ "--x": project.x, "--y": project.y } as CssVars}
+            />
+          )}
+        </div>
+      )}
       <div className="pb">
-        <h4>{project.title}</h4>
-        <p>{project.description}</p>
+        {href ? (
+          <Link href={href} className="transition-colors hover:text-cy">
+            <h4 className="font-d !text-[1.2rem] !leading-[1.35] !font-bold tracking-[-0.02em] text-tx">
+              {project.title}
+            </h4>
+          </Link>
+        ) : (
+          <h4 className="font-d !text-[1.2rem] !leading-[1.35] !font-bold tracking-[-0.02em] text-tx">
+            {project.title}
+          </h4>
+        )}
+        <p className="line-clamp-3 !text-[0.9rem] !leading-[1.6] text-mut">
+          {project.description}
+        </p>
         <div className="tags mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
@@ -87,16 +119,6 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
           </div>
         ) : null}
       </div>
-    </>
+    </article>
   );
-
-  if (href) {
-    return (
-      <Link href={href} className={`pc ${className ?? ""}`}>
-        {content}
-      </Link>
-    );
-  }
-
-  return <article className={`pc ${className ?? ""}`}>{content}</article>;
 }
