@@ -29,8 +29,12 @@ import type {
 } from "@/types/dashboard.types";
 import { cn } from "@/utils/cn";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
-import { useMyAchievements } from "@/hooks/queries/useAchievements";
+import {
+  useAllAchievements,
+  useMyAchievements,
+} from "@/hooks/queries/useAchievements";
 import { useAllPosts } from "@/hooks/queries/usePosts";
+import { useAllTeamProjects } from "@/hooks/queries/useTeamProjects";
 
 const GROUP_ORDER: SidebarGroup[] = [
   "Overview",
@@ -93,14 +97,22 @@ export function DashboardSidebar() {
   const roleLabel = ROLE_LABELS[userRole];
   const isAdmin = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
   const { data: allPosts = [] } = useAllPosts(isAdmin);
+  const { data: allAchievements = [] } = useAllAchievements(isAdmin);
+  const { data: allTeamProjects = [] } = useAllTeamProjects(isAdmin);
   const { data: myAchievements = [] } = useMyAchievements(
     !isAdmin ? currentUser?.id : undefined,
   );
+  const pendingPostCount = allPosts.filter(
+    (post) => post.status === "PENDING",
+  ).length;
+  const pendingAchievementCount = allAchievements.filter(
+    (item) => item.status === "PENDING",
+  ).length;
+  const pendingProjectCount = allTeamProjects.filter(
+    (item) => item.status === "PENDING",
+  ).length;
   const myAchievementAlertCount = myAchievements.filter(
     (item) => item.status === "PENDING" || item.status === "REJECTED",
-  ).length;
-  const pendingApprovalCount = allPosts.filter(
-    (post) => post.status === "PENDING",
   ).length;
 
   const visibleItems = DASHBOARD_NAV_ITEMS.filter((item) =>
@@ -235,17 +247,24 @@ export function DashboardSidebar() {
                         <SidebarIcon name={item.icon} />
                       </span>
                       <span>{item.label}</span>
-                      {item.href === "/dashboard/posts/pending" &&
-                      pendingApprovalCount > 0 ? (
-                        <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
-                          {pendingApprovalCount}
-                        </span>
-                      ) : item.href === "/dashboard/my-achievements" &&
-                        myAchievementAlertCount > 0 ? (
-                        <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
-                          {myAchievementAlertCount}
-                        </span>
-                      ) : null}
+                      {(() => {
+                        const badgeCount =
+                          item.href === "/dashboard/posts/pending"
+                            ? pendingPostCount
+                            : item.href === "/dashboard/achievements/pending"
+                              ? pendingAchievementCount
+                              : item.href === "/dashboard/projects/pending"
+                                ? pendingProjectCount
+                                : item.href === "/dashboard/my-achievements"
+                                  ? myAchievementAlertCount
+                                  : 0;
+
+                        return badgeCount > 0 ? (
+                          <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
+                            {badgeCount}
+                          </span>
+                        ) : null;
+                      })()}
                     </Link>
                   );
                 })}

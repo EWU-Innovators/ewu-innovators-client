@@ -14,11 +14,12 @@ const ACHIEVEMENTS_QUERY_KEY = ["achievements"];
 const PUBLISHED_ACHIEVEMENTS_QUERY_KEY = ["achievements", "published"];
 const PENDING_ACHIEVEMENTS_QUERY_KEY = ["achievements", "pending"];
 
-export function useAllAchievements() {
+export function useAllAchievements(enabled = true) {
   const axios = useAxiosSecure();
 
   return useQuery({
     queryKey: ACHIEVEMENTS_QUERY_KEY,
+    enabled,
     queryFn: () => achievementService.getAll(axios),
   });
 }

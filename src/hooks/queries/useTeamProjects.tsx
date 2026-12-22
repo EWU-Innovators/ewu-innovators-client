@@ -13,11 +13,12 @@ import { getErrorMessage } from "@/utils/getErrorMessage";
 const TEAM_PROJECTS_QUERY_KEY = ["team-projects"];
 const PUBLISHED_TEAM_PROJECTS_QUERY_KEY = ["team-projects", "published"];
 
-export function useAllTeamProjects() {
+export function useAllTeamProjects(enabled = true) {
   const axios = useAxiosSecure();
 
   return useQuery({
     queryKey: TEAM_PROJECTS_QUERY_KEY,
+    enabled,
     queryFn: () => teamProjectService.getAll(axios),
   });
 }
