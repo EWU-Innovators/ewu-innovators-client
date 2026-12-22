@@ -4,10 +4,10 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import { Loader2, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
-import { useAxiosSecure } from "@/hooks/axios/useAxios";
 import {
   useCreateTeamProject,
   useUpdateTeamProject,
+  useUploadTeamProjectImage,
 } from "@/hooks/queries/useTeamProjects";
 import type { TeamProjectItem } from "@/types/team-project.types";
 
@@ -22,9 +22,9 @@ export function TeamProjectFormModal({
   onClose,
   project,
 }: TeamProjectFormModalProps) {
-  const axios = useAxiosSecure();
   const createMutation = useCreateTeamProject();
   const updateMutation = useUpdateTeamProject();
+  const uploadImageMutation = useUploadTeamProjectImage();
 
   const [title, setTitle] = useState(project?.title ?? "");
   const [description, setDescription] = useState(project?.description ?? "");
@@ -35,18 +35,17 @@ export function TeamProjectFormModal({
   const [githubServerUrl, setGithubServerUrl] = useState(
     project?.githubServerUrl ?? "",
   );
-  const [tagsInput, setTagsInput] = useState(
-    project?.tags?.join(", ") ?? "",
-  );
+  const [tags, setTags] = useState<string[]>(project?.tags ?? []);
+  const [tagInput, setTagInput] = useState("");
   const [coverImage, setCoverImage] = useState(project?.coverImage ?? "");
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
-  const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!open) return null;
 
   const isEditing = Boolean(project);
+  const isUploading = uploadImageMutation.isPending;
   const isSubmitting =
     isUploading || createMutation.isPending || updateMutation.isPending;
   const previewSrc = localPreviewUrl ?? coverImage;
@@ -77,40 +76,12 @@ export function TeamProjectFormModal({
     let finalCoverImage = coverImage;
 
     if (pendingFile) {
-      const formData = new FormData();
-      formData.append("file", pendingFile);
-      setIsUploading(true);
       try {
-        const res = await axios.post<{
-          data?: { url?: string; imageUrl?: string };
-          url?: string;
-          imageUrl?: string;
-        }>("/upload/project-image", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        });
-        const uploadedUrl =
-          res.data?.data?.url ??
-          res.data?.data?.imageUrl ??
-          res.data?.url ??
-          res.data?.imageUrl;
-        if (!uploadedUrl) {
-          toast.error("Failed to upload image");
-          setIsUploading(false);
-          return;
-        }
-        finalCoverImage = uploadedUrl;
+        finalCoverImage = await uploadImageMutation.mutateAsync(pendingFile);
       } catch {
-        toast.error("Failed to upload image");
-        setIsUploading(false);
         return;
       }
-      setIsUploading(false);
     }
-
-    const tags = tagsInput
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
 
     const payload = {
       title: title.trim(),
@@ -253,15 +224,53 @@ export function TeamProjectFormModal({
 
           <div>
             <label className="mb-1.5 block font-mo text-xs text-mut">
-              Tags (comma separated)
+              Tech
             </label>
-            <input
-              type="text"
-              value={tagsInput}
-              onChange={(e) => setTagsInput(e.target.value)}
-              placeholder="Next.js, NestJS, PostgreSQL"
-              className="w-full rounded-xl border border-white/10 bg-[#040a12] px-3.5 py-2.5 text-sm text-tx outline-none focus:border-cy/60"
-            />
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-[#040a12] px-3 py-2.5 focus-within:border-cy/60">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-cy/35 bg-cy/10 px-2.5 py-1 font-mo text-xs text-cy"
+                >
+                  <span>{tag}</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTags((prev) => prev.filter((t) => t !== tag))
+                    }
+                    aria-label={`Remove ${tag}`}
+                    className="cursor-pointer text-cy/80 hover:text-white"
+                  >
+                    <X size={12} />
+                  </button>
+                </span>
+              ))}
+              <input
+                type="text"
+                value={tagInput}
+                onChange={(e) => setTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === ",") {
+                    e.preventDefault();
+                    const trimmed = tagInput.replace(/,$/, "").trim();
+                    if (trimmed && !tags.includes(trimmed)) {
+                      setTags((prev) => [...prev, trimmed]);
+                    }
+                    setTagInput("");
+                  } else if (
+                    e.key === "Backspace" &&
+                    !tagInput &&
+                    tags.length > 0
+                  ) {
+                    setTags((prev) => prev.slice(0, -1));
+                  }
+                }}
+                placeholder={
+                  tags.length > 0 ? "Add another tech..." : "Add a tech..."
+                }
+                className="min-w-[140px] flex-1 bg-transparent text-sm text-tx placeholder:text-mut outline-none"
+              />
+            </div>
           </div>
 
           <div>
