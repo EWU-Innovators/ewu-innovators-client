@@ -11,12 +11,13 @@ interface ProjectCardProps {
     githubServerUrl?: string | null;
   };
   href?: string;
+  className?: string;
 }
 
-export function ProjectCard({ project, href }: ProjectCardProps) {
+export function ProjectCard({ project, href, className }: ProjectCardProps) {
   const content = (
     <>
-      <div className="pw relative">
+      <div className="pw relative !h-[210px] shrink-0">
         {project.coverImage ? (
           <Image
             src={project.coverImage}
@@ -91,11 +92,11 @@ export function ProjectCard({ project, href }: ProjectCardProps) {
 
   if (href) {
     return (
-      <Link href={href} className="pc">
+      <Link href={href} className={`pc ${className ?? ""}`}>
         {content}
       </Link>
     );
   }
 
-  return <article className="pc">{content}</article>;
+  return <article className={`pc ${className ?? ""}`}>{content}</article>;
 }
