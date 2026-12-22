@@ -23,7 +23,7 @@ export default async function AchievementDetailPage({
     <article className="px-[var(--pad)] pt-28 pb-20">
       <div className="mx-auto max-w-4xl">
         <Link
-          href="/#wins"
+          href="/achievements"
           className="inline-flex items-center gap-2 font-mo text-xs text-mut transition-colors hover:text-cy"
         >
           <ArrowLeft size={14} />

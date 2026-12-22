@@ -687,10 +687,6 @@
   font: 800 clamp(2.4rem, 5.2vw, 4.6rem)/1 var(--d);
   letter-spacing: -0.04em;
 }
-.stat strong::after {
-  content: "+";
-  color: var(--cy);
-}
 .stat span {
   display: block;
   margin-top: 10px;

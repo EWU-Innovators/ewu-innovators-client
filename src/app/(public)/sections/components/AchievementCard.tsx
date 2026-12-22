@@ -6,12 +6,14 @@ interface AchievementCardProps {
   item: AchievementItem;
   featured?: boolean;
   href?: string;
+  className?: string;
 }
 
 export function AchievementCard({
   item,
   featured = false,
   href,
+  className,
 }: AchievementCardProps) {
   const content = (
     <>
@@ -41,11 +43,11 @@ export function AchievementCard({
 
   if (href) {
     return (
-      <Link href={href} className="ach-card block">
+      <Link href={href} className={`ach-card block ${className ?? ""}`}>
         {content}
       </Link>
     );
   }
 
-  return <article className="ach-card">{content}</article>;
+  return <article className={`ach-card ${className ?? ""}`}>{content}</article>;
 }

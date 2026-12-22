@@ -43,8 +43,9 @@ export function TeamSection({ members }: TeamSectionProps) {
   return (
     <section id="team" ref={sectionRef}>
       <SectionTitle
-        title="The people behind the builds."
-        subtitle="Hover a card to switch the light on. Sample profiles shown here. To use real photos, swap each placeholder for a transparent PNG."
+        title="Meet our team."
+        highlight="team"
+        subtitle="Engineers, designers, and researchers driving EWU Innovators forward."
       />
       <div className="mt-[52px] grid grid-cols-1 gap-[18px] sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {members.map((member, index) => (

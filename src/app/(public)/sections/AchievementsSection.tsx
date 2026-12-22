@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { AchievementCard } from "@/app/(public)/sections/components/AchievementCard";
 import { usePublishedAchievements } from "@/hooks/queries/useAchievements";
@@ -23,8 +25,16 @@ export function AchievementsSection() {
       if (!section || prefersReducedMotion()) return;
 
       animateSplitHeading(section);
+    },
+    { scope: sectionRef },
+  );
 
-      if (achievements.length === 0) return;
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section || prefersReducedMotion() || achievements.length === 0) {
+        return;
+      }
 
       gsap.set(".ach-card", { opacity: 0, y: 50 });
       ScrollTrigger.batch(".ach-card", {
@@ -45,11 +55,20 @@ export function AchievementsSection() {
 
   return (
     <section id="wins" ref={sectionRef}>
-      <SectionTitle
-        title="Proof, not promises."
-        highlight="Proof"
-        subtitle="Contests, finals and open-source work from our members. Sample entries shown here."
-      />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionTitle
+          title="Achievements."
+          highlight="Achievements"
+          subtitle="Contests, finals, and milestones from EWU Innovators."
+        />
+        <Link
+          href="/achievements"
+          className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
+        >
+          <span>View All achievements</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
       <div className="ach-grid">
         {achievements.map((item, index) => (
           <AchievementCard
