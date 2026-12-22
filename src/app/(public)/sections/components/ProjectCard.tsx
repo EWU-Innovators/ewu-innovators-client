@@ -16,7 +16,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, href, className }: ProjectCardProps) {
   return (
-    <article className={`pc ${className ?? ""}`}>
+    <article className={`pc group ${className ?? ""}`}>
       {href ? (
         <Link href={href} className="pw relative block !h-[210px] shrink-0">
           {project.coverImage ? (
@@ -56,8 +56,8 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
       )}
       <div className="pb">
         {href ? (
-          <Link href={href} className="transition-colors hover:text-cy">
-            <h4 className="font-d !text-[1.2rem] !leading-[1.35] !font-bold tracking-[-0.02em] text-tx">
+          <Link href={href}>
+            <h4 className="font-d !text-[1.2rem] !leading-[1.35] !font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
               {project.title}
             </h4>
           </Link>
@@ -66,9 +66,17 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
             {project.title}
           </h4>
         )}
-        <p className="line-clamp-3 !text-[0.9rem] !leading-[1.6] text-mut">
-          {project.description}
-        </p>
+        {href ? (
+          <Link href={href}>
+            <p className="line-clamp-3 !text-[0.9rem] !leading-[1.6] text-mut">
+              {project.description}
+            </p>
+          </Link>
+        ) : (
+          <p className="line-clamp-3 !text-[0.9rem] !leading-[1.6] text-mut">
+            {project.description}
+          </p>
+        )}
         <div className="tags mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span

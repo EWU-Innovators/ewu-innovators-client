@@ -26,18 +26,19 @@ export function TeamProjectPreviewModal({
         onClick={(e) => e.stopPropagation()}
         className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-white/15 bg-[#06101a] shadow-2xl [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="relative h-56 w-full overflow-hidden border-b border-white/10 bg-[#040a12]">
+        <div className="relative w-full overflow-hidden border-b border-white/10 bg-[#040a12]">
           {project.coverImage ? (
             <Image
               src={project.coverImage}
               alt={project.title}
-              fill
+              width={1200}
+              height={800}
               unoptimized
               sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover"
+              className="h-auto w-full object-contain"
             />
           ) : (
-            <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_30%,rgba(var(--cy-rgb),0.2),transparent_65%)] text-mut">
+            <div className="grid h-56 w-full place-items-center bg-[radial-gradient(circle_at_30%_30%,rgba(var(--cy-rgb),0.2),transparent_65%)] text-mut">
               <FolderGit2 size={36} />
             </div>
           )}

@@ -95,9 +95,11 @@ export function PublicPostCard({
           </h4>
         </Link>
         {post.content ? (
-          <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
-            {stripMarkdown(post.content)}
-          </p>
+          <Link href={postHref}>
+            <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
+              {stripMarkdown(post.content)}
+            </p>
+          </Link>
         ) : null}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
