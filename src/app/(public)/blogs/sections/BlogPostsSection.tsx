@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
+import { PaginationBar } from "@/components/shared/PaginationBar";
 import { PublicPostCard } from "@/components/shared/PublicPostCard";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { usePublishedPosts } from "@/hooks/queries/usePosts";
-import { cn } from "@/utils/cn";
 
 const POSTS_PER_PAGE = 6;
 
@@ -62,55 +62,12 @@ export function BlogPostsSection() {
             ))}
           </div>
 
-          {totalPages > 1 ? (
-            <nav
-              aria-label="Pagination"
-              className="mt-12 flex items-center justify-center gap-2"
-            >
-              <button
-                type="button"
-                onClick={() => goToPage(safePage - 1)}
-                disabled={safePage <= 1}
-                aria-label="Previous page"
-                className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/10 bg-[#06101a] px-3 font-mo text-xs text-tx transition-colors hover:border-cy hover:text-cy disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-              >
-                <ChevronLeft size={14} />
-                <span>Prev</span>
-              </button>
-
-              <div className="flex items-center gap-1.5">
-                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
-                  (page) => (
-                    <button
-                      key={page}
-                      type="button"
-                      onClick={() => goToPage(page)}
-                      aria-current={page === safePage ? "page" : undefined}
-                      className={cn(
-                        "grid h-9 w-9 place-items-center rounded-xl border font-mo text-xs font-medium transition-colors cursor-pointer",
-                        page === safePage
-                          ? "border-cy/60 bg-cy/15 text-cy"
-                          : "border-white/10 bg-[#06101a] text-mut hover:border-white/25 hover:text-tx",
-                      )}
-                    >
-                      {page}
-                    </button>
-                  ),
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => goToPage(safePage + 1)}
-                disabled={safePage >= totalPages}
-                aria-label="Next page"
-                className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/10 bg-[#06101a] px-3 font-mo text-xs text-tx transition-colors hover:border-cy hover:text-cy disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-              >
-                <span>Next</span>
-                <ChevronRight size={14} />
-              </button>
-            </nav>
-          ) : null}
+          <PaginationBar
+            currentPage={safePage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+            className="mt-12"
+          />
         </>
       )}
     </section>

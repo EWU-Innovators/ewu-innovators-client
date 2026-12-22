@@ -16,6 +16,7 @@ export type SidebarGroup =
   | "Overview"
   | "My workspace"
   | "Content"
+  | "Pending Approvals"
   | "Teams"
   | "Members";
 

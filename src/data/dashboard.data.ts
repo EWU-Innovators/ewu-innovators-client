@@ -43,13 +43,6 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     allowedRoles: ["SUPER_ADMIN", "ADMIN"],
   },
   {
-    label: "Pending approvals",
-    href: "/dashboard/posts/pending",
-    icon: "clock",
-    group: "Content",
-    allowedRoles: ["SUPER_ADMIN", "ADMIN"],
-  },
-  {
     label: "Achievements",
     href: "/dashboard/achievements",
     icon: "medal",
@@ -61,6 +54,27 @@ export const DASHBOARD_NAV_ITEMS: SidebarNavItem[] = [
     href: "/dashboard/projects",
     icon: "folder",
     group: "Content",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN"],
+  },
+  {
+    label: "Pending posts",
+    href: "/dashboard/posts/pending",
+    icon: "clock",
+    group: "Pending Approvals",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN"],
+  },
+  {
+    label: "Pending achievements",
+    href: "/dashboard/achievements/pending",
+    icon: "clock",
+    group: "Pending Approvals",
+    allowedRoles: ["SUPER_ADMIN", "ADMIN"],
+  },
+  {
+    label: "Pending projects",
+    href: "/dashboard/projects/pending",
+    icon: "clock",
+    group: "Pending Approvals",
     allowedRoles: ["SUPER_ADMIN", "ADMIN"],
   },
   {

@@ -135,7 +135,7 @@ export function Navbar() {
         </a>
 
         <nav
-          className="links"
+          className="links !ml-auto !mr-0"
           id="links"
           aria-label="Main"
           ref={linksContainerRef}
@@ -163,16 +163,6 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
-
-        <Button
-          variant="primary"
-          size="sm"
-          className="join"
-          href="#contact"
-          onClick={() => setSheetOpen(false)}
-        >
-          Contact
-        </Button>
 
         <button
           type="button"

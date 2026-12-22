@@ -101,7 +101,7 @@ async function PostDetailsContent({
                   reasonForRejection: null,
                   author: post.author
                     ? {
-                        id: post.author.id,
+                        id: post.authorId,
                         name: post.author.name,
                         image: post.author.image,
                       }
@@ -129,7 +129,7 @@ async function PostDetailsContent({
                   reasonForRejection: null,
                   author: post.author
                     ? {
-                        id: post.author.id,
+                        id: post.authorId,
                         name: post.author.name,
                         image: post.author.image,
                       }

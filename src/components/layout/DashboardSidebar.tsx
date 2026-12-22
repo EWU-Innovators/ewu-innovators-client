@@ -35,6 +35,7 @@ const GROUP_ORDER: SidebarGroup[] = [
   "Overview",
   "My workspace",
   "Content",
+  "Pending Approvals",
   "Teams",
   "Members",
 ];

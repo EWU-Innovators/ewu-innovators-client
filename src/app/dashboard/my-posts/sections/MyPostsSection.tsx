@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AlertCircle, Eye, FileText, Pencil, Plus, Trash2, X } from "lucide-react";
 import { PostFormModal } from "@/app/dashboard/my-posts/sections/components/PostFormModal";
+import { PaginationBar } from "@/components/shared/PaginationBar";
 import { PostPreviewModal } from "@/components/shared/PostPreviewModal";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
 import { useDeletePost, useMyPosts } from "@/hooks/queries/usePosts";
@@ -28,6 +29,7 @@ export function MyPostsSection() {
     currentUser?.role?.name === "ADMIN";
 
   const [activeTab, setActiveTab] = useState<PostStatus>("PUBLISHED");
+  const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<PostItem | null>(null);
   const [rejectionViewPost, setRejectionViewPost] = useState<PostItem | null>(
@@ -39,6 +41,19 @@ export function MyPostsSection() {
   const filteredPosts = isAdmin
     ? posts.filter((post) => post.status === "PUBLISHED")
     : posts.filter((post) => post.status === activeTab);
+
+  const postsPerPage = 6;
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / postsPerPage));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedPosts = filteredPosts.slice(
+    (safePage - 1) * postsPerPage,
+    safePage * postsPerPage,
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const openCreateModal = () => {
     setEditingPost(null);
@@ -67,7 +82,10 @@ export function MyPostsSection() {
               <button
                 key={tab}
                 type="button"
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  setActiveTab(tab);
+                  setCurrentPage(1);
+                }}
                 className={cn(
                   "rounded-xl border px-3 py-1.5 font-mo text-xs transition-colors cursor-pointer",
                   activeTab === tab
@@ -135,7 +153,7 @@ export function MyPostsSection() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredPosts.map((post) => (
+          {paginatedPosts.map((post) => (
             <article
               key={post.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#081320] to-[#050d16] transition-all duration-300 hover:border-cy/40 hover:shadow-[0_12px_36px_-12px_rgba(var(--cy-rgb),0.18)]"
@@ -256,6 +274,14 @@ export function MyPostsSection() {
           ))}
         </div>
       )}
+
+      {!isLoading && filteredPosts.length > 0 ? (
+        <PaginationBar
+          currentPage={safePage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
+      ) : null}
 
       <PostFormModal
         open={modalOpen}
