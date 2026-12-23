@@ -73,14 +73,14 @@ export function HeroContent() {
           variant="primary"
           href="#projects"
           withArrow
-          className="!px-4 !py-2.5 !text-[0.82rem] whitespace-nowrap sm:!px-6 sm:!py-3 sm:!text-sm"
+          className="!px-4.25 !py-3 !text-[0.82rem] whitespace-nowrap sm:!px-6 sm:!py-3 sm:!text-sm"
         >
           See our projects
         </Button>
         <Button
           variant="glass"
           href="#contact"
-          className="!px-4 !py-2.5 !text-[0.82rem] whitespace-nowrap sm:!px-6 sm:!py-3 sm:!text-sm"
+          className="!px-4.25 !py-3 !text-[0.82rem] whitespace-nowrap sm:!px-6 sm:!py-3 sm:!text-sm"
         >
           Contact us
         </Button>
