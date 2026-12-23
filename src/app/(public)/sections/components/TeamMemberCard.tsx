@@ -19,17 +19,32 @@ export function TeamMemberCard({ member, index }: TeamMemberCardProps) {
       tabIndex={0}
       style={{ "--ang": ANGLES[index % ANGLES.length] } as CssVars}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.04)_0_1px,transparent_1px_28px),repeating-linear-gradient(90deg,rgba(255,255,255,0.04)_0_1px,transparent_1px_28px),radial-gradient(circle_at_50%_100%,rgba(255,255,255,0.08),transparent_60%)]"
-      />
-
       <span className="absolute top-0 left-1/2 -translate-x-1/2 w-[54px] h-[5px] rounded-b-[4px] bg-white/18 transition-[background-color,box-shadow] duration-500 group-hover:bg-cy group-hover:shadow-[0_0_22px_4px_rgba(var(--cy-rgb),0.7)] group-focus-visible:bg-cy group-focus-visible:shadow-[0_0_22px_4px_rgba(var(--cy-rgb),0.7)] group-[.in-view]:bg-cy group-[.in-view]:shadow-[0_0_22px_4px_rgba(var(--cy-rgb),0.7)]" />
 
       <i
         aria-hidden="true"
         className="pointer-events-none absolute top-[5px] left-1/2 -translate-x-1/2 w-[150%] h-[82%] opacity-0 transition-opacity duration-500 [clip-path:polygon(44%_0,56%_0,100%_100%,0_100%)] bg-linear-to-b from-[rgba(var(--cy-rgb),0.45)] via-[rgba(var(--cy-rgb),0.1)] via-60% to-transparent group-hover:opacity-100 group-focus-visible:opacity-100 group-[.in-view]:opacity-100"
       />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 flex -translate-y-6 items-center justify-center"
+      >
+        <Image
+          src="/images/logo.png"
+          alt=""
+          width={220}
+          height={220}
+          className="h-52 w-52 object-contain brightness-0 invert opacity-15 transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0 group-[.in-view]:opacity-0"
+        />
+        <Image
+          src="/images/neon-logo.png"
+          alt=""
+          width={220}
+          height={220}
+          className="absolute h-52 w-52 object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-35 group-focus-visible:opacity-35 group-[.in-view]:opacity-35"
+        />
+      </div>
 
       <Image
         src={member.image}
