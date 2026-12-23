@@ -52,26 +52,17 @@ export function CinematicIntro() {
         },
       });
 
-      tl.to(
-        paths,
+      tl.fromTo(
+        ".intro-logo",
+        { scale: 0.85, opacity: 0 },
         {
-          strokeDashoffset: 0,
-          duration: 0.85,
-          stagger: 0.14,
-          ease: "power2.inOut",
+          scale: 1,
+          opacity: 1,
+          duration: 0.45,
+          ease: "expo.out",
         },
-        0.05,
+        0,
       )
-        .from(
-          ".intro-dot",
-          {
-            scale: 0,
-            opacity: 0,
-            duration: 0.35,
-            ease: "back.out(2.2)",
-          },
-          0.55,
-        )
         .from(
           ".intro-wordmark",
           {
@@ -153,18 +144,22 @@ export function CinematicIntro() {
   }
 
   return (
-    <div className="intro-overlay" ref={overlayRef} aria-hidden="true">
+    <div
+      className="intro-overlay fixed inset-0 z-[9999] flex h-[100dvh] w-screen items-center justify-center overflow-hidden"
+      ref={overlayRef}
+      aria-hidden="true"
+    >
       <div className="intro-door intro-door-left" />
       <div className="intro-door intro-door-right" />
       <div className="intro-seam" />
-      <div className="intro-emblem">
+      <div className="intro-emblem flex flex-col items-center justify-center text-center">
         <Image
           src="/images/logo.png"
           alt="EWU Innovators"
           width={180}
           height={180}
           priority
-          className="intro-logo !h-44 !w-44 object-contain"
+          className="intro-logo !h-32 !w-32 object-contain sm:!h-44 sm:!w-44"
         />
         <div className="intro-wordmark !text-white">
           <span>EWU INNOVATORS</span>

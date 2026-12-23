@@ -32,8 +32,12 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               aria-expanded={isOpen}
               onClick={() => toggleItem(index)}
             >
-              {item.question}
-              <i>+</i>
+              <span className="text-[1.3rem] sm:text-[1.5rem] lg:text-[1.65rem]">
+                {item.question}
+              </span>
+              <i className="grid h-6 w-6 shrink-0 origin-center place-items-center leading-none">
+                +
+              </i>
             </button>
             <div className="fa">
               <div>

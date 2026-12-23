@@ -68,11 +68,20 @@ export function HeroContent() {
         </span>
       </p>
 
-      <div className="cta">
-        <Button variant="primary" href="#projects" withArrow>
+      <div className="cta flex flex-nowrap items-center justify-center gap-2.5 sm:gap-3">
+        <Button
+          variant="primary"
+          href="#projects"
+          withArrow
+          className="!px-3.5 !py-2 !text-xs whitespace-nowrap sm:!px-6 sm:!py-3 sm:!text-sm"
+        >
           See our projects
         </Button>
-        <Button variant="glass" href="#contact">
+        <Button
+          variant="glass"
+          href="#contact"
+          className="!px-3.5 !py-2 !text-xs whitespace-nowrap sm:!px-6 sm:!py-3 sm:!text-sm"
+        >
           Contact us
         </Button>
       </div>
