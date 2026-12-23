@@ -46,6 +46,11 @@ export const metadata: Metadata = {
   title: "EWU Innovators",
   description:
     "East West University’s student team for web apps, mobile apps, cyber security and robotics.",
+  icons: {
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

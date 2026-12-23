@@ -234,3 +234,7 @@ Every single page across both `(public)` and `(dashboard)` routes MUST be built 
   - Use optimistic updates (`onMutate` + `onError` rollback) for instant UI feedback on toggle actions (e.g. featuring a project).
   - Always use optimistic updates (`onMutate` + `onError` rollback) for instant UI updates on role changes, status toggles (e.g. suspend/activate), deletes, and similar mutations without waiting for the server response.
   - Never use a plain URL text input for image fields — always provide a file upload input (`<input type="file" accept="image/*" />`) with local preview and deferred Cloudinary upload on submit.
+
+- Always use a file input (`<input type="file" />`) with the appropriate `/upload/*` endpoint for image uploads instead of URL text inputs.
+- Always add `data-lenis-prevent` to modals/drawers and hide their visible scrollbar (`[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`).
+- Always close modals when clicking outside on the backdrop (`onClick={onClose}` on the backdrop and `onClick={(e) => e.stopPropagation()}` on the modal content).

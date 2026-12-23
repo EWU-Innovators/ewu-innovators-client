@@ -224,8 +224,8 @@
   translate: -50% 0;
   z-index: 50;
   width: min(94vw, 1260px);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 24px;
   padding: 10px 10px 10px 28px;
@@ -277,7 +277,7 @@
   will-change: transform, opacity;
 }
 .links {
-  justify-self: center;
+  justify-self: end;
   position: relative;
   display: flex;
   align-items: center;
@@ -687,10 +687,6 @@
   font: 800 clamp(2.4rem, 5.2vw, 4.6rem)/1 var(--d);
   letter-spacing: -0.04em;
 }
-.stat strong::after {
-  content: "+";
-  color: var(--cy);
-}
 .stat span {
   display: block;
   margin-top: 10px;
@@ -973,7 +969,7 @@
   border-color: var(--cl);
   box-shadow: 0 28px 60px -34px rgba(var(--cy-rgb), 0.42);
 }
-.pc:first-child {
+.pg .pc:first-child {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -984,7 +980,7 @@
   overflow: hidden;
   position: relative;
 }
-.pc:first-child .pw {
+.pg .pc:first-child .pw {
   height: 100%;
   min-height: 300px;
 }
@@ -1016,7 +1012,7 @@
   flex-direction: column;
   flex: 1;
 }
-.pc:first-child .pb {
+.pg .pc:first-child .pb {
   padding: 36px 34px;
   justify-content: center;
 }
@@ -1024,7 +1020,7 @@
   font: 800 1.3rem var(--d);
   letter-spacing: -0.03em;
 }
-.pc:first-child .pb h4 {
+.pg .pc:first-child .pb h4 {
   font-size: clamp(1.5rem, 2.2vw, 2rem);
 }
 .pb p {
@@ -1035,7 +1031,7 @@
 .pb .tags {
   margin-top: auto;
 }
-.pc:first-child .pb .tags {
+.pg .pc:first-child .pb .tags {
   margin-top: 6px;
 }
 
@@ -1156,23 +1152,6 @@
   border-radius: 6px 26px 6px 6px;
   transition: border-color 0.5s, box-shadow 0.5s;
   --ang: 135deg;
-}
-.mc::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.04) 0 1px,
-      transparent 1px 28px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.04) 0 1px,
-      transparent 1px 28px
-    ),
-    radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.08), transparent 60%);
 }
 .lamp {
   position: absolute;
@@ -1698,13 +1677,13 @@ footer,
     grid-column: span 1;
     height: 300px;
   }
-  .pc:first-child {
+  .pg .pc:first-child {
     grid-template-columns: 1fr;
   }
-  .pc:first-child .pw {
+  .pg .pc:first-child .pw {
     min-height: 210px;
   }
-  .pc:first-child .pb {
+  .pg .pc:first-child .pb {
     padding: 22px 24px 26px;
   }
   .mg {

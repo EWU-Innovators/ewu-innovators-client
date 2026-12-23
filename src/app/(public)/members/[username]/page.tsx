@@ -30,7 +30,7 @@ export async function generateMetadata({
 
 function ProfileSkeleton() {
   return (
-    <div className="flex flex-col gap-10 pt-16 pb-20 sm:pt-20">
+    <div className="flex flex-col gap-10 pt-28 pb-20">
       <div className="px-0 sm:px-[var(--pad)]">
         <div className="mx-auto max-w-5xl animate-pulse">
           <div className="aspect-4/1 w-full rounded-none border-x-0 border-t border-b-0 border-white/10 bg-white/5 sm:rounded-t-3xl sm:border-x" />
@@ -65,7 +65,7 @@ async function ProfileContent({ params }: MemberProfilePageProps) {
   }
 
   return (
-    <div className="flex flex-col gap-12 pt-16 pb-20 sm:pt-20">
+    <div className="flex flex-col gap-12 pt-28 pb-20">
       <ProfileHeroSection profile={profile} />
       <ProfileSkillsSection skills={profile?.skills ?? []} />
       <ProfileTab

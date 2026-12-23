@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
+import { PaginationBar } from "@/components/shared/PaginationBar";
 import { PublicPostCard } from "@/components/shared/PublicPostCard";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { usePublishedPosts } from "@/hooks/queries/usePosts";
-import { cn } from "@/utils/cn";
 
 const POSTS_PER_PAGE = 6;
 
@@ -38,8 +38,26 @@ export function BlogPostsSection() {
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div
               key={item}
-              className="h-[360px] animate-pulse rounded-[20px] border border-white/8 bg-[#06101a]"
-            />
+              className="flex flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#06101a]"
+            >
+              <div className="h-[220px] w-full animate-pulse border-b border-white/10 bg-white/5" />
+              <div className="flex flex-1 flex-col gap-3 p-[22px]">
+                <div className="h-3 w-24 animate-pulse rounded bg-white/10" />
+                <div className="h-5 w-4/5 animate-pulse rounded bg-white/10" />
+                <div className="space-y-1.5">
+                  <div className="h-3.5 w-full animate-pulse rounded bg-white/5" />
+                  <div className="h-3.5 w-full animate-pulse rounded bg-white/5" />
+                  <div className="h-3.5 w-2/3 animate-pulse rounded bg-white/5" />
+                </div>
+                <div className="mt-auto flex items-center justify-between pt-2">
+                  <div className="flex items-center gap-2">
+                    <div className="h-7 w-7 animate-pulse rounded-full bg-white/10" />
+                    <div className="h-3.5 w-24 animate-pulse rounded bg-white/10" />
+                  </div>
+                  <div className="h-3.5 w-16 animate-pulse rounded bg-white/10" />
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       ) : posts.length === 0 ? (
@@ -62,55 +80,12 @@ export function BlogPostsSection() {
             ))}
           </div>
 
-          {totalPages > 1 ? (
-            <nav
-              aria-label="Pagination"
-              className="mt-12 flex items-center justify-center gap-2"
-            >
-              <button
-                type="button"
-                onClick={() => goToPage(safePage - 1)}
-                disabled={safePage <= 1}
-                aria-label="Previous page"
-                className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/10 bg-[#06101a] px-3 font-mo text-xs text-tx transition-colors hover:border-cy hover:text-cy disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-              >
-                <ChevronLeft size={14} />
-                <span>Prev</span>
-              </button>
-
-              <div className="flex items-center gap-1.5">
-                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
-                  (page) => (
-                    <button
-                      key={page}
-                      type="button"
-                      onClick={() => goToPage(page)}
-                      aria-current={page === safePage ? "page" : undefined}
-                      className={cn(
-                        "grid h-9 w-9 place-items-center rounded-xl border font-mo text-xs font-medium transition-colors cursor-pointer",
-                        page === safePage
-                          ? "border-cy/60 bg-cy/15 text-cy"
-                          : "border-white/10 bg-[#06101a] text-mut hover:border-white/25 hover:text-tx",
-                      )}
-                    >
-                      {page}
-                    </button>
-                  ),
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => goToPage(safePage + 1)}
-                disabled={safePage >= totalPages}
-                aria-label="Next page"
-                className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/10 bg-[#06101a] px-3 font-mo text-xs text-tx transition-colors hover:border-cy hover:text-cy disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-              >
-                <span>Next</span>
-                <ChevronRight size={14} />
-              </button>
-            </nav>
-          ) : null}
+          <PaginationBar
+            currentPage={safePage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+            className="mt-12"
+          />
         </>
       )}
     </section>

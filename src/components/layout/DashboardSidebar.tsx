@@ -1,18 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Award,
   Briefcase,
+  ChevronDown,
   Clock,
   FileText,
   Folder,
   Home,
+  KeyRound,
+  Laptop,
   LayoutGrid,
   LogOut,
   Menu,
+  Settings,
+  ShieldCheck,
   Star,
   User,
   UserPlus,
@@ -29,14 +35,24 @@ import type {
 } from "@/types/dashboard.types";
 import { cn } from "@/utils/cn";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
+import {
+  useAllAchievements,
+  useMyAchievements,
+} from "@/hooks/queries/useAchievements";
 import { useAllPosts } from "@/hooks/queries/usePosts";
+import {
+  useAllTeamProjects,
+  useMyTeamProjects,
+} from "@/hooks/queries/useTeamProjects";
 
 const GROUP_ORDER: SidebarGroup[] = [
   "Overview",
   "My workspace",
   "Content",
+  "Pending Approvals",
   "Teams",
   "Members",
+  "Settings",
 ];
 
 function SidebarIcon({ name }: { name: SidebarIconName }) {
@@ -63,6 +79,8 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
       return <Star {...props} />;
     case "invite":
       return <UserPlus {...props} />;
+    case "settings":
+      return <Settings {...props} />;
   }
 }
 
@@ -70,6 +88,9 @@ export function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(
+    pathname.startsWith("/dashboard/settings"),
+  );
   const [loggingOut, setLoggingOut] = useState(false);
 
   const handleLogout = async () => {
@@ -91,8 +112,28 @@ export function DashboardSidebar() {
   const roleLabel = ROLE_LABELS[userRole];
   const isAdmin = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
   const { data: allPosts = [] } = useAllPosts(isAdmin);
-  const pendingApprovalCount = allPosts.filter(
+  const { data: allAchievements = [] } = useAllAchievements(isAdmin);
+  const { data: allTeamProjects = [] } = useAllTeamProjects(isAdmin);
+  const { data: myAchievements = [] } = useMyAchievements(
+    !isAdmin ? currentUser?.id : undefined,
+  );
+  const { data: myTeamProjects = [] } = useMyTeamProjects(
+    !isAdmin ? currentUser?.id : undefined,
+  );
+  const pendingPostCount = allPosts.filter(
     (post) => post.status === "PENDING",
+  ).length;
+  const pendingAchievementCount = allAchievements.filter(
+    (item) => item.status === "PENDING",
+  ).length;
+  const pendingProjectCount = allTeamProjects.filter(
+    (item) => item.status === "PENDING",
+  ).length;
+  const myAchievementAlertCount = myAchievements.filter(
+    (item) => item.status === "PENDING" || item.status === "REJECTED",
+  ).length;
+  const myProjectAlertCount = myTeamProjects.filter(
+    (item) => item.status === "PENDING" || item.status === "REJECTED",
   ).length;
 
   const visibleItems = DASHBOARD_NAV_ITEMS.filter((item) =>
@@ -126,20 +167,13 @@ export function DashboardSidebar() {
       >
         {/* Brand */}
         <div className="flex items-center gap-[11px] px-[22px] pt-[22px] pb-[18px]">
-          <svg
-            viewBox="0 0 32 32"
-            fill="none"
-            stroke="var(--cy)"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            className="h-[26px] w-[26px] flex-none"
-            aria-hidden="true"
-          >
-            <path d="M16 2.5 28 9.5v13L16 29.5 4 22.5v-13z" />
-            <path d="M20.5 11.5h-9v9h9M11.5 16h6" />
-            <circle cx="20.5" cy="16" r="1.5" fill="var(--cy)" stroke="none" />
-          </svg>
+          <Image
+            src="/images/logo.png"
+            alt="EWU Innovators"
+            width={44}
+            height={44}
+            className="h-11 w-11 flex-none object-contain"
+          />
           <div>
             <b className="block font-d text-[0.86rem] font-extrabold tracking-[-0.01em] text-tx">
               EWU Innovators
@@ -191,6 +225,87 @@ export function DashboardSidebar() {
               );
               if (groupItems.length === 0) return null;
 
+              if (group === "Settings") {
+                return (
+                  <div key={group} className="mt-5 first:mt-1">
+                    <span className="block px-[10px] pb-2 font-mo text-[0.68rem] font-semibold tracking-[0.07em] text-mut opacity-75">
+                      {group}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setSettingsOpen((prev) => !prev)}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-[10px] py-[10px] text-[0.87rem] font-medium text-mut transition-colors duration-250 hover:bg-white/4 hover:text-tx"
+                    >
+                      <span className="flex items-center gap-[11px]">
+                        <ShieldCheck size={18} strokeWidth={1.7} />
+                        <span>Privacy</span>
+                      </span>
+                      <ChevronDown
+                        size={15}
+                        className={cn(
+                          "transition-transform duration-300",
+                          settingsOpen && "rotate-180",
+                        )}
+                      />
+                    </button>
+
+                    <div
+                      className={cn(
+                        "grid transition-all duration-300 ease-out",
+                        settingsOpen
+                          ? "mt-1 grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0",
+                      )}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="ml-4 space-y-1 border-l border-white/10 pl-3">
+                          <Link
+                            href="/dashboard/settings/account"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors",
+                              pathname === "/dashboard/settings/account"
+                                ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                                : "text-mut hover:bg-white/4 hover:text-tx",
+                            )}
+                          >
+                            <User size={15} strokeWidth={1.7} />
+                            <span>Account Information</span>
+                          </Link>
+                          <Link
+                            href="/dashboard/settings/change-password"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors",
+                              pathname === "/dashboard/settings/change-password"
+                                ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                                : "text-mut hover:bg-white/4 hover:text-tx",
+                            )}
+                          >
+                            <KeyRound size={15} strokeWidth={1.7} />
+                            <span>Change Password</span>
+                          </Link>
+                          <Link
+                            href="/dashboard/settings/sessions"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors",
+                              pathname === "/dashboard/settings/sessions"
+                                ? "bg-[rgba(var(--cy-rgb),0.11)] text-cy"
+                                : "text-mut hover:bg-white/4 hover:text-tx",
+                            )}
+                          >
+                            <Laptop size={15} strokeWidth={1.7} />
+                            <span>Where I am logged in</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <div key={group} className="mt-5 first:mt-1">
                   <span className="block px-[10px] pb-2 font-mo text-[0.68rem] font-semibold tracking-[0.07em] text-mut opacity-75">
@@ -227,12 +342,26 @@ export function DashboardSidebar() {
                         <SidebarIcon name={item.icon} />
                       </span>
                       <span>{item.label}</span>
-                      {item.href === "/dashboard/posts/pending" &&
-                      pendingApprovalCount > 0 ? (
-                        <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
-                          {pendingApprovalCount}
-                        </span>
-                      ) : null}
+                      {(() => {
+                        const badgeCount =
+                          item.href === "/dashboard/posts/pending"
+                            ? pendingPostCount
+                            : item.href === "/dashboard/achievements/pending"
+                              ? pendingAchievementCount
+                              : item.href === "/dashboard/projects/pending"
+                                ? pendingProjectCount
+                                : item.href === "/dashboard/my-achievements"
+                                  ? myAchievementAlertCount
+                                  : item.href === "/dashboard/my-team-projects"
+                                    ? myProjectAlertCount
+                                    : 0;
+
+                        return badgeCount > 0 ? (
+                          <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-cy px-1.5 font-mo text-[11px] font-bold leading-none text-[#040a12]">
+                            {badgeCount}
+                          </span>
+                        ) : null;
+                      })()}
                     </Link>
                   );
                 })}

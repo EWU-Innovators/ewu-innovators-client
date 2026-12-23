@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/utils/cn";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 export interface PublicPostCardItem {
   id: string;
@@ -89,14 +90,16 @@ export function PublicPostCard({
           <span>{formatPostDate(post.createdAt)}</span>
         </div>
         <Link href={postHref}>
-          <h4 className="font-d text-[1.05rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
+          <h4 className="font-d text-[1.2rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
             {post.title ?? "Untitled Post"}
           </h4>
         </Link>
         {post.content ? (
-          <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
-            {post.content}
-          </p>
+          <Link href={postHref}>
+            <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
+              {stripMarkdown(post.content)}
+            </p>
+          </Link>
         ) : null}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">

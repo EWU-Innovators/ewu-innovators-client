@@ -1,9 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { AchievementCard } from "@/app/(public)/sections/components/AchievementCard";
-import { ACHIEVEMENT_ITEMS } from "@/data/home.data";
+import { usePublishedAchievements } from "@/hooks/queries/useAchievements";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 import {
   animateSplitHeading,
   gsap,
@@ -14,6 +17,7 @@ import {
 
 export function AchievementsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { data: achievements = [] } = usePublishedAchievements();
 
   useGSAP(
     () => {
@@ -21,6 +25,16 @@ export function AchievementsSection() {
       if (!section || prefersReducedMotion()) return;
 
       animateSplitHeading(section);
+    },
+    { scope: sectionRef },
+  );
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section || prefersReducedMotion() || achievements.length === 0) {
+        return;
+      }
 
       gsap.set(".ach-card", { opacity: 0, y: 50 });
       ScrollTrigger.batch(".ach-card", {
@@ -36,21 +50,44 @@ export function AchievementsSection() {
           }),
       });
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [achievements.length] },
   );
 
   return (
     <section id="wins" ref={sectionRef}>
-      <SectionTitle
-        title="Proof, not promises."
-        highlight="Proof"
-        subtitle="Contests, finals and open-source work from our members. Sample entries shown here."
-      />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionTitle
+          title="Achievements."
+          highlight="Achievements"
+          subtitle="Contests, finals, and milestones from EWU Innovators."
+        />
+        <Link
+          href="/achievements"
+          className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
+        >
+          <span>View All achievements</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
       <div className="ach-grid">
-        {ACHIEVEMENT_ITEMS.map((item, index) => (
+        {achievements.map((item, index) => (
           <AchievementCard
-            key={`${item.year}-${item.title}`}
-            item={item}
+            key={item.id}
+            href={`/achievements/${item.id}`}
+            item={{
+              year: String(
+                item.date
+                  ? new Date(item.date).getFullYear()
+                  : new Date(item.createdAt).getFullYear(),
+              ),
+              track: item.eventName || "Achievement",
+              title: item.title,
+              description: item.description
+                ? stripMarkdown(item.description)
+                : "",
+              image: item.coverImage || "/images/placeholder.png",
+              imageAlt: item.title,
+            }}
             featured={(index + 1) % 3 === 0}
           />
         ))}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { TeamProjectPreviewModal } from "@/components/shared/TeamProjectPreviewModal";
+import type { TeamProjectItem } from "@/types/team-project.types";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -74,6 +76,8 @@ export function ProfileTab({
   username,
 }: ProfileTabsSectionProps) {
   const [activeTab, setActiveTab] = useState<ProfileTabId>("projects");
+  const [selectedProject, setSelectedProject] =
+    useState<TeamProjectItem | null>(null);
 
   const tabs: Array<{ id: ProfileTabId; label: string; count: number }> = [
     { id: "projects", label: "Projects", count: projects.length },
@@ -135,7 +139,25 @@ export function ProfileTab({
               {projects.map((project) => (
                 <article
                   key={project.id}
-                  className="group flex flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#06101a] transition-all duration-500 hover:-translate-y-1 hover:border-cl hover:shadow-[0_28px_60px_-34px_rgba(var(--cy-rgb),0.42)]"
+                  onClick={() =>
+                    setSelectedProject({
+                      id: project.id,
+                      title: project.title ?? project.name ?? "Untitled Project",
+                      slug: project.id,
+                      description: project.description,
+                      coverImage: project.coverImage,
+                      liveUrl: project.liveUrl,
+                      githubClientUrl: project.githubClientUrl,
+                      githubServerUrl: project.githubServerUrl,
+                      tags: project.tags ?? [],
+                      participantIds: [],
+                      status: "PUBLISHED",
+                      createdById: "",
+                      createdAt: "",
+                      updatedAt: "",
+                    })
+                  }
+                  className="group flex cursor-pointer flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#06101a] transition-all duration-500 hover:-translate-y-1 hover:border-cl hover:shadow-[0_28px_60px_-34px_rgba(var(--cy-rgb),0.42)]"
                 >
                   <div className="relative h-44 w-full overflow-hidden bg-[#040c14]">
                     {project.coverImage ? (
@@ -165,7 +187,7 @@ export function ProfileTab({
                     ) : null}
                     {project.tags && project.tags.length > 0 ? (
                       <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
+                        {project.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
                             className="rounded-full border border-cl px-2 py-0.5 font-mo text-[0.68rem] text-cy"
@@ -173,6 +195,11 @@ export function ProfileTab({
                             {tag}
                           </span>
                         ))}
+                        {project.tags.length > 3 ? (
+                          <span className="rounded-full border border-cy/35 bg-cy/10 px-2 py-0.5 font-mo text-[0.68rem] font-semibold text-cy">
+                            +{project.tags.length - 3}
+                          </span>
+                        ) : null}
                       </div>
                     ) : null}
                     {project.liveUrl ||
@@ -306,6 +333,11 @@ export function ProfileTab({
           )
         ) : null}
       </div>
+
+      <TeamProjectPreviewModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 }

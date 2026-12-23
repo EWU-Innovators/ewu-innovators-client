@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
@@ -104,18 +105,13 @@ export function Navbar() {
           }}
         >
           <span className="logo-icon-wrap">
-            <svg
-              viewBox="0 0 32 32"
-              fill="none"
-              stroke="var(--cy)"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            >
-              <path d="M16 2.5 28 9.5v13L16 29.5 4 22.5v-13z" />
-              <path d="M20.5 11.5h-9v9h9M11.5 16h6" />
-              <circle cx="20.5" cy="16" r="1.5" fill="var(--cy)" stroke="none" />
-            </svg>
+            <Image
+              src="/images/logo.png"
+              alt="EWU Innovators"
+              width={44}
+              height={44}
+              className="h-11 w-11 object-contain"
+            />
           </span>
           <span
             id="navname"
@@ -135,7 +131,7 @@ export function Navbar() {
         </a>
 
         <nav
-          className="links"
+          className="links !ml-auto !mr-0"
           id="links"
           aria-label="Main"
           ref={linksContainerRef}
@@ -163,16 +159,6 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
-
-        <Button
-          variant="primary"
-          size="sm"
-          className="join"
-          href="#contact"
-          onClick={() => setSheetOpen(false)}
-        >
-          Contact
-        </Button>
 
         <button
           type="button"

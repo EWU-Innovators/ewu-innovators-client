@@ -17,6 +17,7 @@ export interface CurrentUser {
     id: string;
     name: UserRole;
   } | null;
+  createdAt: string;
 }
 
 export function useAcceptInvitation(onSuccessRedirect: () => void) {
@@ -98,7 +99,9 @@ export function useChangeUserRole() {
 
       queryClient.setQueryData<MemberUser[]>(ALL_USERS_QUERY_KEY, (old) =>
         old?.map((user) =>
-          user.id === id ? { ...user, role: { ...user.role, name: role } } : user,
+          user.id === id
+            ? { ...user, role: { ...user.role, name: role } }
+            : user,
         ),
       );
 

@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { ProjectCard } from "@/app/(public)/sections/components/ProjectCard";
-import { PROJECT_ITEMS } from "@/data/home.data";
+import { usePublishedTeamProjects } from "@/hooks/queries/useTeamProjects";
 import {
   animateSplitHeading,
   gsap,
@@ -13,6 +15,7 @@ import {
 
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { data: projects = [] } = usePublishedTeamProjects();
 
   useGSAP(
     () => {
@@ -20,6 +23,14 @@ export function ProjectsSection() {
       if (!section || prefersReducedMotion()) return;
 
       animateSplitHeading(section);
+    },
+    { scope: sectionRef },
+  );
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section || prefersReducedMotion() || projects.length === 0) return;
 
       const cards = section.querySelectorAll<HTMLElement>(".pc");
       cards.forEach((card) => {
@@ -53,15 +64,38 @@ export function ProjectsSection() {
         }
       });
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [projects.length] },
   );
 
   return (
     <section id="projects" ref={sectionRef}>
-      <SectionTitle title="Projects that shipped." />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionTitle title="Projects that shipped." />
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
+        >
+          <span>View All projects</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
       <div className="pg">
-        {PROJECT_ITEMS.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+        {projects.slice(0, 4).map((project) => (
+          <ProjectCard
+            key={project.id}
+            href={`/projects/${project.id}`}
+            project={{
+              title: project.title,
+              description: project.description || "",
+              tags: project.tags || [],
+              coverImage: project.coverImage,
+              liveUrl: project.liveUrl,
+              githubClientUrl: project.githubClientUrl,
+              githubServerUrl: project.githubServerUrl,
+              x: "30%",
+              y: "40%",
+            }}
+          />
         ))}
       </div>
     </section>

@@ -10,14 +10,17 @@ export type SidebarIconName =
   | "folder"
   | "users"
   | "star"
-  | "invite";
+  | "invite"
+  | "settings";
 
 export type SidebarGroup =
   | "Overview"
   | "My workspace"
   | "Content"
+  | "Pending Approvals"
   | "Teams"
-  | "Members";
+  | "Members"
+  | "Settings";
 
 export interface SidebarNavItem {
   label: string;

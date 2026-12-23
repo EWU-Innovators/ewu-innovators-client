@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { gsap, prefersReducedMotion, useGSAP } from "@/utils/gsapAnimations";
 
@@ -157,32 +158,16 @@ export function CinematicIntro() {
       <div className="intro-door intro-door-right" />
       <div className="intro-seam" />
       <div className="intro-emblem">
-        <svg
-          className="intro-logo"
-          viewBox="0 0 32 32"
-          fill="none"
-          stroke="var(--cy)"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        >
-          <path
-            className="intro-draw"
-            d="M16 2.5 28 9.5v13L16 29.5 4 22.5v-13z"
-          />
-          <path className="intro-draw" d="M20.5 11.5h-9v9h9M11.5 16h6" />
-          <circle
-            className="intro-dot"
-            cx="20.5"
-            cy="16"
-            r="1.5"
-            fill="var(--cy)"
-            stroke="none"
-          />
-        </svg>
-        <div className="intro-wordmark">
-          <span>EWU</span>{" "}
-          <span className="intro-wordmark-accent">INNOVATORS</span>
+        <Image
+          src="/images/logo.png"
+          alt="EWU Innovators"
+          width={180}
+          height={180}
+          priority
+          className="intro-logo !h-44 !w-44 object-contain"
+        />
+        <div className="intro-wordmark !text-white">
+          <span>EWU INNOVATORS</span>
         </div>
       </div>
     </div>

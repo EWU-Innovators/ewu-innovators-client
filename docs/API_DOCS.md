@@ -60,14 +60,15 @@ Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /a
 | Method | Endpoint | Auth / Role | Request / Response Fields |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/teams` | Public | Returns all teams (`id`, `name`, `slug`, `description`, `coverImage`, `isActive`, `createdAt`, `updatedAt`) |
+| `GET` | `/teams/me` | Authenticated | Returns teams the current user belongs to (`id`, `name`, `memberships { id, userId, position, joinedAt, user { name, email, image, profile { username }, role { id, name } } }`) |
 | `GET` | `/teams/:slug` | Public | Returns team by `slug` |
-| `GET` | `/teams/:teamId/members` | Public | Returns team members (`id`, `position`, `userId`, `teamId`, `user`) |
-| `GET` | `/teams/:teamId/members/:userId` | Public | Returns single team member |
+| `GET` | `/teams/:teamId/members` | Public | Returns team members (`id`, `position`, `userId`, `teamId`, `user { id, name, image, email, profile { username } }`) |
+| `GET` | `/teams/:teamId/members/:userId` | Public | Returns single team member + `user { ..., profile { username } }` |
 | `POST` | `/teams` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "name", "description", "coverImage"? }` |
 | `PATCH` | `/teams/:teamId` | Team Lead or Admin | Body (partial): `{ "name"?, "description"?, "coverImage"?, "isActive"? }` |
 | `DELETE` | `/teams/:teamId` | Team Lead or Admin | Deletes team by ID |
 | `POST` | `/teams/:teamId/members` | Team Lead or Admin | Body: `{ "userId": "uuid", "position"?: "LEAD" \| "MEMBER" }` |
-| `PATCH` | `/teams/:teamId/members/:userId` | Team Lead or Admin | Body: `{ "position": "LEAD" \| "MEMBER" }` |
+| `PATCH` | `/teams/:teamId/members/:userId` | Team Lead or Admin | Body: `{ "position": "LEAD" \| "MEMBER" }` *(Non-admin `LEAD` cannot change their own position)* |
 | `DELETE` | `/teams/:teamId/members/:userId` | Team Lead or Admin | Removes member from team |
 
 ---
@@ -107,12 +108,10 @@ All `GET` endpoints include `author { id, name, image, email, profile { username
 ---
 
 ## 9. Achievements (`/achievements`)
-Supports optional query param `?type=ACHIEVEMENT|PROJECT` on list endpoints.
-
 | Method | Endpoint | Auth / Role | Request / Response Fields |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/achievements` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "type"?: "ACHIEVEMENT" \| "PROJECT", "title", "description"?, "eventName"?, "date"?, "coverImage"?, "participantIds": uuid[], "teamId"?, "status"?: "PENDING" \| "PUBLISHED" \| "REJECTED" }` |
-| `GET` | `/achievements` | `ADMIN`, `SUPER_ADMIN` | Returns all achievements (`id`, `type`, `title`, `description`, `eventName`, `date`, `coverImage`, `status`, `reasonForRejection`, `teamId`, `createdById`, `createdAt`, `updatedAt`) |
+| `POST` | `/achievements` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "description"?, "eventName"?, "date"?, "coverImage"?, "participantIds": uuid[], "teamId"?, "status"?: "PENDING" \| "PUBLISHED" \| "REJECTED" }` |
+| `GET` | `/achievements` | `ADMIN`, `SUPER_ADMIN` | Returns all achievements (`id`, `title`, `slug`, `description`, `eventName`, `date`, `coverImage`, `status`, `reasonForRejection`, `participantIds`, `teamId`, `createdById`, `createdAt`, `updatedAt`) |
 | `GET` | `/achievements/published` | Public | Returns all published achievements |
 | `GET` | `/achievements/published/:id` | Public | Returns published achievement by ID |
 | `GET` | `/achievements/pending` | Authenticated | Returns user's pending achievements |
@@ -120,12 +119,29 @@ Supports optional query param `?type=ACHIEVEMENT|PROJECT` on list endpoints.
 | `GET` | `/achievements/:id` | `ADMIN`, `SUPER_ADMIN` | Returns any achievement by ID |
 | `PATCH` | `/achievements/:id/approve` | `ADMIN`, `SUPER_ADMIN` | Approves achievement |
 | `PATCH` | `/achievements/:id/reject` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "reasonForRejection": "string (max 200)" }` |
-| `PATCH` | `/achievements/:id` | Authenticated (Creator) | Body (partial, no `status`): `{ "type"?, "title"?, "description"?, "eventName"?, "date"?, "coverImage"?, "participantIds"?, "teamId"? }` |
+| `PATCH` | `/achievements/:id` | Authenticated (Creator) | Body (partial, no `status`): `{ "title"?, "description"?, "eventName"?, "date"?, "coverImage"?, "participantIds"?, "teamId"? }` |
 | `DELETE` | `/achievements/:id` | Authenticated (Creator) | Deletes achievement by ID |
 
 ---
 
-## 10. File Uploads (`/upload`)
+## 10. Team Projects (`/team-projects`)
+| Method | Endpoint | Auth / Role | Request / Response Fields |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/team-projects` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "description"?, "coverImage"?, "liveUrl"?, "githubClientUrl"?, "githubServerUrl"?, "tags"?: string[], "participantIds": uuid[], "teamId"?, "status"?: "PENDING" \| "PUBLISHED" \| "REJECTED" }` |
+| `GET` | `/team-projects` | `ADMIN`, `SUPER_ADMIN` | Returns all team projects (`id`, `title`, `slug`, `description`, `coverImage`, `liveUrl`, `githubClientUrl`, `githubServerUrl`, `tags`, `participantIds`, `status`, `reasonForRejection`, `teamId`, `createdById`, `createdAt`, `updatedAt`) |
+| `GET` | `/team-projects/published` | Public | Returns all published team projects |
+| `GET` | `/team-projects/published/:id` | Public | Returns published team project by ID |
+| `GET` | `/team-projects/pending` | Authenticated | Returns user's pending team projects |
+| `GET` | `/team-projects/rejected` | Authenticated | Returns user's rejected team projects |
+| `GET` | `/team-projects/:id` | `ADMIN`, `SUPER_ADMIN` | Returns any team project by ID |
+| `PATCH` | `/team-projects/:id/approve` | `ADMIN`, `SUPER_ADMIN` | Approves team project |
+| `PATCH` | `/team-projects/:id/reject` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "reasonForRejection": "string (max 200)" }` |
+| `PATCH` | `/team-projects/:id` | Authenticated (Creator) | Body (partial, no `status`): `{ "title"?, "description"?, "coverImage"?, "liveUrl"?, "githubClientUrl"?, "githubServerUrl"?, "tags"?, "participantIds"?, "teamId"? }` |
+| `DELETE` | `/team-projects/:id` | Authenticated (Creator) | Deletes team project by ID |
+
+---
+
+## 11. File Uploads (`/upload`)
 All upload endpoints expect `multipart/form-data` with field name **`file`**.
 
 | Method | Endpoint | Auth / Role | Description |

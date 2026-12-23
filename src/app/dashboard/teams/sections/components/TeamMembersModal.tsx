@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Loader2, Trash2, UserPlus, Users, X } from "lucide-react";
-import { useAllUsers } from "@/hooks/queries/useAuth";
+import { Check, Loader2, Trash2, UserPlus, Users, X } from "lucide-react";
+import { useAllUsers, useCurrentUser } from "@/hooks/queries/useAuth";
 import {
   useAddTeamMember,
   useRemoveTeamMember,
@@ -20,7 +20,9 @@ interface TeamMembersModalProps {
 export function TeamMembersModal({ team, onClose }: TeamMembersModalProps) {
   if (!team) return null;
 
-  return <TeamMembersModalContent key={team.id} team={team} onClose={onClose} />;
+  return (
+    <TeamMembersModalContent key={team.id} team={team} onClose={onClose} />
+  );
 }
 
 function TeamMembersModalContent({
@@ -30,6 +32,7 @@ function TeamMembersModalContent({
   team: TeamItem;
   onClose: () => void;
 }) {
+  const { data: currentUser } = useCurrentUser();
   const { data: members = [], isLoading } = useTeamMembers(team.id);
   const { data: allUsers = [] } = useAllUsers();
   const addMemberMutation = useAddTeamMember(team.id);
@@ -39,6 +42,9 @@ function TeamMembersModalContent({
   const [selectedUserId, setSelectedUserId] = useState("");
   const [selectedPosition, setSelectedPosition] =
     useState<TeamPosition>("MEMBER");
+  const [pendingPositions, setPendingPositions] = useState<
+    Record<string, TeamPosition>
+  >({});
 
   const existingUserIds = new Set(members.map((m) => m.userId));
   const availableUsers = allUsers.filter((u) => !existingUserIds.has(u.id));
@@ -142,7 +148,14 @@ function TeamMembersModalContent({
             </div>
           ) : (
             <div className="divide-y divide-white/8 overflow-hidden rounded-2xl border border-white/10 bg-[#040a12]/80">
-              {members.map((member) => (
+              {members.map((member) => {
+                const isSelf = member.userId === currentUser?.id;
+                const isAdmin =
+                  currentUser?.role?.name === "SUPER_ADMIN" ||
+                  currentUser?.role?.name === "ADMIN";
+                const canModify = !isSelf || isAdmin;
+
+                return (
                 <div
                   key={member.id}
                   className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
@@ -157,31 +170,89 @@ function TeamMembersModalContent({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <select
-                      value={member.position}
-                      onChange={(e) =>
-                        updatePositionMutation.mutate({
-                          userId: member.userId,
-                          position: e.target.value as TeamPosition,
-                        })
-                      }
-                      className="rounded-lg border border-white/10 bg-[#06101a] px-2.5 py-1 text-xs font-medium text-tx focus:border-cy focus:outline-none cursor-pointer"
-                    >
-                      <option value="MEMBER">Member</option>
-                      <option value="LEAD">Lead</option>
-                    </select>
+                    {canModify ? (
+                      <>
+                        <select
+                          value={
+                            pendingPositions[member.userId] ?? member.position
+                          }
+                          onChange={(e) => {
+                            const nextPos = e.target.value as TeamPosition;
+                            setPendingPositions((prev) => ({
+                              ...prev,
+                              [member.userId]: nextPos,
+                            }));
+                          }}
+                          className="rounded-lg border border-white/10 bg-[#06101a] px-2.5 py-1 text-xs font-medium text-tx focus:border-cy focus:outline-none cursor-pointer"
+                        >
+                          <option value="MEMBER">Member</option>
+                          <option value="LEAD">Lead</option>
+                        </select>
 
-                    <button
-                      type="button"
-                      onClick={() => removeMemberMutation.mutate(member.userId)}
-                      aria-label={`Remove ${member.user.name}`}
-                      className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-red-500/60 hover:text-red-400 cursor-pointer"
-                    >
-                      <Trash2 size={13} />
-                    </button>
+                        {pendingPositions[member.userId] &&
+                        pendingPositions[member.userId] !== member.position ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextPos = pendingPositions[member.userId];
+                                if (!nextPos) return;
+                                updatePositionMutation.mutate(
+                                  { userId: member.userId, position: nextPos },
+                                  {
+                                    onSuccess: () => {
+                                      setPendingPositions((prev) => {
+                                        const copy = { ...prev };
+                                        delete copy[member.userId];
+                                        return copy;
+                                      });
+                                    },
+                                  },
+                                );
+                              }}
+                              disabled={updatePositionMutation.isPending}
+                              aria-label="Confirm position change"
+                              className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 transition-colors hover:bg-emerald-500/25 disabled:opacity-50"
+                            >
+                              <Check size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPendingPositions((prev) => {
+                                  const copy = { ...prev };
+                                  delete copy[member.userId];
+                                  return copy;
+                                })
+                              }
+                              aria-label="Cancel position change"
+                              className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-red-500/40 bg-red-500/15 text-red-400 transition-colors hover:bg-red-500/25"
+                            >
+                              <X size={13} />
+                            </button>
+                          </>
+                        ) : null}
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            removeMemberMutation.mutate(member.userId)
+                          }
+                          aria-label={`Remove ${member.user.name}`}
+                          className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mut transition-colors hover:border-red-500/60 hover:text-red-400 cursor-pointer"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </>
+                    ) : (
+                      <span className="rounded-full border border-cy/35 bg-cy/10 px-2.5 py-0.5 font-mo text-[10px] font-semibold uppercase text-cy">
+                        {member.position} (You)
+                      </span>
+                    )}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

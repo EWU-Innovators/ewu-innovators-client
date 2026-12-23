@@ -46,8 +46,17 @@ export function CoreTeamSection() {
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="aspect-[3/4] animate-pulse rounded-[20px] border border-white/8 bg-[#06101a]"
-              />
+                className="relative aspect-[3/4] animate-pulse overflow-hidden rounded-[20px] border border-white/8 bg-[#06101a]"
+              >
+                <div className="absolute inset-x-5 bottom-5 space-y-2.5">
+                  <div className="h-5 w-2/3 rounded bg-white/10" />
+                  <div className="h-3.5 w-1/2 rounded bg-white/5" />
+                  <div className="flex gap-2 pt-1">
+                    <div className="h-5 w-16 rounded-full bg-white/10" />
+                    <div className="h-5 w-20 rounded-full bg-white/10" />
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         }

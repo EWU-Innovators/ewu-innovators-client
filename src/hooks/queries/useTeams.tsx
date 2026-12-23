@@ -23,15 +23,57 @@ export function useTeams() {
   });
 }
 
+export interface MyTeamMembership {
+  id: string;
+  userId: string;
+  position: "LEAD" | "MEMBER";
+  joinedAt: string;
+  user: {
+    name: string;
+    email: string;
+    image?: string | null;
+    profile?: { username?: string | null } | null;
+    role?: { id: string; name: string } | null;
+  };
+}
+
+export interface MyTeamItem {
+  id: string;
+  name: string;
+  description?: string | null;
+  coverImage?: string | null;
+  memberships: MyTeamMembership[];
+}
+
+export function useMyTeams() {
+  const axiosSecure = useAxiosSecure();
+
+  return useQuery({
+    queryKey: ["teams", "me"],
+    queryFn: async () => {
+      const response = await axiosSecure.get<{ data: MyTeamItem[] }>(
+        "/teams/me",
+      );
+      return response.data.data ?? [];
+    },
+  });
+}
+
 export function useTeamMembers(teamId: string | null) {
   return useQuery({
     queryKey: teamMembersQueryKey(teamId ?? ""),
     enabled: Boolean(teamId),
     queryFn: async () => {
-      const response = await axiosPublic.get<{ data: TeamMemberItem[] }>(
-        `/teams/${teamId}/members`,
-      );
-      return response.data.data;
+      const response = await axiosPublic.get<{
+        data?: TeamMemberItem[] | Record<string, unknown>;
+      }>(`/teams/${teamId}/members`);
+      const raw = response.data?.data ?? response.data;
+      if (Array.isArray(raw)) return raw;
+      if (raw && typeof raw === "object") {
+        const arr = Object.values(raw).find((val) => Array.isArray(val));
+        if (Array.isArray(arr)) return arr as TeamMemberItem[];
+      }
+      return [];
     },
   });
 }

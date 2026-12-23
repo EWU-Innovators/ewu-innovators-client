@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Eye, FileText, Trash2 } from "lucide-react";
+import { PaginationBar } from "@/components/shared/PaginationBar";
 import { PostPreviewModal } from "@/components/shared/PostPreviewModal";
 import { useDeletePost, usePublishedPosts } from "@/hooks/queries/usePosts";
 import type { PostItem, PostStatus } from "@/types/post.types";
 import { cn } from "@/utils/cn";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 const STATUS_BADGE: Record<PostStatus, string> = {
   PUBLISHED: "border-emerald-500/35 bg-emerald-500/10 text-emerald-400",
@@ -19,6 +21,20 @@ export function AllPostsSection() {
   const deleteMutation = useDeletePost();
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [previewPost, setPreviewPost] = useState<PostItem | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const postsPerPage = 6;
+  const totalPages = Math.max(1, Math.ceil(posts.length / postsPerPage));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedPosts = posts.slice(
+    (safePage - 1) * postsPerPage,
+    safePage * postsPerPage,
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div className="space-y-6">
@@ -62,7 +78,7 @@ export function AllPostsSection() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+          {paginatedPosts.map((post) => (
             <article
               key={post.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#081320] to-[#050d16] transition-all duration-300 hover:border-cy/40 hover:shadow-[0_12px_36px_-12px_rgba(var(--cy-rgb),0.18)]"
@@ -88,15 +104,6 @@ export function AllPostsSection() {
                     <FileText size={28} />
                   </div>
                 )}
-
-                <span
-                  className={cn(
-                    "absolute top-3 right-3 rounded-full border px-2.5 py-0.5 font-mo text-[10px] font-semibold backdrop-blur-md",
-                    STATUS_BADGE[post.status],
-                  )}
-                >
-                  {post.status}
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-5">
@@ -104,7 +111,7 @@ export function AllPostsSection() {
                   {post.title}
                 </h3>
                 <p className="mt-1.5 line-clamp-2 text-sm text-[#9cb3cb]">
-                  {post.content}
+                  {stripMarkdown(post.content)}
                 </p>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
@@ -170,6 +177,14 @@ export function AllPostsSection() {
           ))}
         </div>
       )}
+
+      {!isLoading && posts.length > 0 ? (
+        <PaginationBar
+          currentPage={safePage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
+      ) : null}
 
       <PostPreviewModal
         post={previewPost}
