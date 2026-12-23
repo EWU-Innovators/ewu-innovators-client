@@ -28,10 +28,16 @@ export function useTeamMembers(teamId: string | null) {
     queryKey: teamMembersQueryKey(teamId ?? ""),
     enabled: Boolean(teamId),
     queryFn: async () => {
-      const response = await axiosPublic.get<{ data: TeamMemberItem[] }>(
-        `/teams/${teamId}/members`,
-      );
-      return response.data.data;
+      const response = await axiosPublic.get<{
+        data?: TeamMemberItem[] | Record<string, unknown>;
+      }>(`/teams/${teamId}/members`);
+      const raw = response.data?.data ?? response.data;
+      if (Array.isArray(raw)) return raw;
+      if (raw && typeof raw === "object") {
+        const arr = Object.values(raw).find((val) => Array.isArray(val));
+        if (Array.isArray(arr)) return arr as TeamMemberItem[];
+      }
+      return [];
     },
   });
 }

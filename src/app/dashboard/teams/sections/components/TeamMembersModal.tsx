@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Loader2, Trash2, UserPlus, Users, X } from "lucide-react";
+import { Check, Loader2, Trash2, UserPlus, Users, X } from "lucide-react";
 import { useAllUsers } from "@/hooks/queries/useAuth";
 import {
   useAddTeamMember,
@@ -20,7 +20,9 @@ interface TeamMembersModalProps {
 export function TeamMembersModal({ team, onClose }: TeamMembersModalProps) {
   if (!team) return null;
 
-  return <TeamMembersModalContent key={team.id} team={team} onClose={onClose} />;
+  return (
+    <TeamMembersModalContent key={team.id} team={team} onClose={onClose} />
+  );
 }
 
 function TeamMembersModalContent({
@@ -39,6 +41,9 @@ function TeamMembersModalContent({
   const [selectedUserId, setSelectedUserId] = useState("");
   const [selectedPosition, setSelectedPosition] =
     useState<TeamPosition>("MEMBER");
+  const [pendingPositions, setPendingPositions] = useState<
+    Record<string, TeamPosition>
+  >({});
 
   const existingUserIds = new Set(members.map((m) => m.userId));
   const availableUsers = allUsers.filter((u) => !existingUserIds.has(u.id));
@@ -158,18 +163,63 @@ function TeamMembersModalContent({
 
                   <div className="flex items-center gap-2">
                     <select
-                      value={member.position}
-                      onChange={(e) =>
-                        updatePositionMutation.mutate({
-                          userId: member.userId,
-                          position: e.target.value as TeamPosition,
-                        })
-                      }
+                      value={pendingPositions[member.userId] ?? member.position}
+                      onChange={(e) => {
+                        const nextPos = e.target.value as TeamPosition;
+                        setPendingPositions((prev) => ({
+                          ...prev,
+                          [member.userId]: nextPos,
+                        }));
+                      }}
                       className="rounded-lg border border-white/10 bg-[#06101a] px-2.5 py-1 text-xs font-medium text-tx focus:border-cy focus:outline-none cursor-pointer"
                     >
                       <option value="MEMBER">Member</option>
                       <option value="LEAD">Lead</option>
                     </select>
+
+                    {pendingPositions[member.userId] &&
+                    pendingPositions[member.userId] !== member.position ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextPos = pendingPositions[member.userId];
+                            if (!nextPos) return;
+                            updatePositionMutation.mutate(
+                              { userId: member.userId, position: nextPos },
+                              {
+                                onSuccess: () => {
+                                  setPendingPositions((prev) => {
+                                    const copy = { ...prev };
+                                    delete copy[member.userId];
+                                    return copy;
+                                  });
+                                },
+                              },
+                            );
+                          }}
+                          disabled={updatePositionMutation.isPending}
+                          aria-label="Confirm position change"
+                          className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 transition-colors hover:bg-emerald-500/25 disabled:opacity-50"
+                        >
+                          <Check size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPendingPositions((prev) => {
+                              const copy = { ...prev };
+                              delete copy[member.userId];
+                              return copy;
+                            })
+                          }
+                          aria-label="Cancel position change"
+                          className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-red-500/40 bg-red-500/15 text-red-400 transition-colors hover:bg-red-500/25"
+                        >
+                          <X size={13} />
+                        </button>
+                      </>
+                    ) : null}
 
                     <button
                       type="button"
