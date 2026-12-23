@@ -7,7 +7,8 @@ import { Calendar, Layers, Pencil, Users } from "lucide-react";
 import { TeamFormModal } from "@/app/dashboard/teams/sections/components/TeamFormModal";
 import { TeamMembersModal } from "@/app/dashboard/teams/sections/components/TeamMembersModal";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
-import { useMyTeams, type TeamItem } from "@/hooks/queries/useTeams";
+import { useMyTeams } from "@/hooks/queries/useTeams";
+import type { TeamItem } from "@/types/team.types";
 import { cn } from "@/utils/cn";
 
 export function MyTeamsSection() {

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function ProjectDetailPage({
+async function ProjectDetailContent({
   params,
 }: ProjectDetailPageProps) {
   const { id } = await params;
@@ -118,5 +119,17 @@ export default async function ProjectDetailPage({
         </div>
       </div>
     </article>
+  );
+}
+
+export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px]" />
+      }
+    >
+      <ProjectDetailContent params={params} />
+    </Suspense>
   );
 }

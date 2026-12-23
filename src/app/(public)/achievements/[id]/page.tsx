@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +10,7 @@ interface AchievementDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function AchievementDetailPage({
+async function AchievementDetailContent({
   params,
 }: AchievementDetailPageProps) {
   const { id } = await params;
@@ -91,5 +92,19 @@ export default async function AchievementDetailPage({
         </div>
       </div>
     </article>
+  );
+}
+
+export default function AchievementDetailPage({
+  params,
+}: AchievementDetailPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px]" />
+      }
+    >
+      <AchievementDetailContent params={params} />
+    </Suspense>
   );
 }

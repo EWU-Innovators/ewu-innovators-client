@@ -3,10 +3,12 @@
 import { usePathname } from "next/navigation";
 import {
   createContext,
+  Suspense,
   useContext,
   useEffect,
   useRef,
   type ReactNode,
+  type RefObject,
 } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/utils/gsapAnimations";
@@ -34,8 +36,11 @@ interface LenisProviderProps {
   children: ReactNode;
 }
 
-export function LenisProvider({ children }: LenisProviderProps) {
-  const lenisRef = useRef<Lenis | null>(null);
+function LenisScrollToTop({
+  lenisRef,
+}: {
+  lenisRef: RefObject<Lenis | null>;
+}) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -43,7 +48,13 @@ export function LenisProvider({ children }: LenisProviderProps) {
       lenisRef.current.scrollTo(0, { immediate: true });
     }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, lenisRef]);
+
+  return null;
+}
+
+export function LenisProvider({ children }: LenisProviderProps) {
+  const lenisRef = useRef<Lenis | null>(null);
   const pausedRef = useRef(false);
 
   useEffect(() => {
@@ -140,6 +151,9 @@ export function LenisProvider({ children }: LenisProviderProps) {
 
   return (
     <LenisContext.Provider value={{ scrollTo, stop, start }}>
+      <Suspense fallback={null}>
+        <LenisScrollToTop lenisRef={lenisRef} />
+      </Suspense>
       {children}
     </LenisContext.Provider>
   );
