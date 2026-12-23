@@ -46,7 +46,7 @@ export function ProjectsSection() {
         });
 
         const visual = card.querySelector<HTMLElement>(".pv");
-        if (visual) {
+        if (visual && window.innerWidth >= 768) {
           gsap.fromTo(
             visual,
             { yPercent: -9 },

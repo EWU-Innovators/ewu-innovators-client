@@ -82,7 +82,7 @@ export function AllAchievementsSection() {
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="relative h-[360px] animate-pulse overflow-hidden rounded-[22px] border border-white/10 bg-[#06101a]"
+              className="relative h-[260px] animate-pulse overflow-hidden rounded-[22px] border border-white/10 bg-[#06101a] sm:h-[360px]"
             >
               <div className="flex items-center justify-between p-5">
                 <div className="h-6 w-14 rounded-lg bg-white/10" />
