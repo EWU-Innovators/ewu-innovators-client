@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Users } from "lucide-react";
 import { TeamMemberCard } from "@/app/(public)/sections/components/TeamMemberCard";
+import { TeamCardsScrollActive } from "@/app/(public)/team/sections/components/TeamCardsScrollActive";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { getTeamShowcase } from "@/services/team.server";
 
@@ -24,11 +25,13 @@ async function TeamGridLoader() {
   }
 
   return (
-    <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {members.map((member, index) => (
-        <TeamMemberCard key={member.id} member={member} index={index} />
-      ))}
-    </div>
+    <TeamCardsScrollActive>
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {members.map((member, index) => (
+          <TeamMemberCard key={member.id} member={member} index={index} />
+        ))}
+      </div>
+    </TeamCardsScrollActive>
   );
 }
 

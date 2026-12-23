@@ -78,7 +78,7 @@ export function PublicAchievementsSection() {
               <AchievementCard
                 key={item.id}
                 href={`/achievements/${item.id}`}
-                className="!col-span-1 !h-[360px]"
+                className="!col-span-1 !h-[260px] sm:!h-[360px]"
                 item={{
                   year: String(
                     item.date

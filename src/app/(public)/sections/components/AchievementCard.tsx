@@ -32,11 +32,13 @@ export function AchievementCard({
       <div className="ach-card-scrim" aria-hidden="true" />
       <div className="ach-card-badges">
         <span className="ach-card-year">{item.year}</span>
-        <span className="ach-card-track">{item.track}</span>
+        <span className="ach-card-track !border-cy/40 !bg-[#06101a]">
+          {item.track}
+        </span>
       </div>
       <div className="ach-card-overlay">
-        <h4>{item.title}</h4>
-        <p className="line-clamp-2">{item.description}</p>
+        <h4 className="!text-[0.95rem] sm:!text-[1.15rem]">{item.title}</h4>
+        <p className="line-clamp-2 !text-xs sm:!text-sm">{item.description}</p>
       </div>
     </>
   );

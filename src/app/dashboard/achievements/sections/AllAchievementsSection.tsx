@@ -110,7 +110,10 @@ export function AllAchievementsSection() {
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {paginatedItems.map((item) => (
-            <article key={item.id} className="ach-card group !col-span-1 !h-[360px]">
+            <article
+              key={item.id}
+              className="ach-card group !col-span-1 !h-[260px] sm:!h-[360px]"
+            >
               {item.coverImage ? (
                 <Image
                   src={item.coverImage}
@@ -135,7 +138,7 @@ export function AllAchievementsSection() {
                     : new Date(item.createdAt).getFullYear()}
                 </span>
                 {item.eventName ? (
-                  <span className="ach-card-track max-w-[180px] truncate">
+                  <span className="ach-card-track max-w-[180px] truncate !border-cy/40 !bg-[#06101a]">
                     {item.eventName}
                   </span>
                 ) : null}

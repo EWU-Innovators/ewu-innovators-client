@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { Button } from "@/components/shared/Button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
@@ -13,6 +13,7 @@ import { prefersReducedMotion, useGSAP } from "@/utils/gsapAnimations";
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { scrollTo } = useLenisScroll();
   const headerRef = useRef<HTMLElement>(null);
   const linksContainerRef = useRef<HTMLElement>(null);
@@ -38,9 +39,12 @@ export function Navbar() {
 
   const navigateTo = (href: string) => {
     setSheetOpen(false);
-    const target = document.querySelector(href);
-    if (!target) return;
-    scrollTo(href);
+    if (href.startsWith("#")) {
+      const target = document.querySelector(href);
+      if (target) scrollTo(href);
+      return;
+    }
+    router.push(href);
   };
 
   useEffect(() => {

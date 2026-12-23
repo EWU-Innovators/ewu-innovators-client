@@ -27,15 +27,6 @@ export function MobileNavSheet({
           {item.label}
         </a>
       ))}
-      <a
-        href="#contact"
-        onClick={(event) => {
-          event.preventDefault();
-          onNavigate("#contact");
-        }}
-      >
-        Contact
-      </a>
     </div>
   );
 }
