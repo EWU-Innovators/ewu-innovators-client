@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, Loader2, LogIn } from "lucide-react";
@@ -65,20 +66,13 @@ export function LoginFormSection() {
 
       <div className="rounded-3xl border border-white/10 bg-[#06101a]/95 p-7 shadow-[0_30px_90px_-35px_rgba(var(--cy-rgb),0.35)] sm:p-9">
         <div className="mb-7 flex items-center gap-3">
-          <svg
-            viewBox="0 0 32 32"
-            fill="none"
-            stroke="var(--cy)"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            className="h-8 w-8 flex-none"
-            aria-hidden="true"
-          >
-            <path d="M16 2.5 28 9.5v13L16 29.5 4 22.5v-13z" />
-            <path d="M20.5 11.5h-9v9h9M11.5 16h6" />
-            <circle cx="20.5" cy="16" r="1.5" fill="var(--cy)" stroke="none" />
-          </svg>
+          <Image
+            src="/images/logo.png"
+            alt="EWU Innovators"
+            width={48}
+            height={48}
+            className="h-12 w-12 flex-none object-contain"
+          />
           <div>
             <h1 className="font-d text-xl font-bold tracking-tight text-tx">
               Member Portal

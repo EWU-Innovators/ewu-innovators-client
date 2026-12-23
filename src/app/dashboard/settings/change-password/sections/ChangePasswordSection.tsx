@@ -7,13 +7,12 @@ import { Eye, EyeOff, KeyRound, LogOut, Shield, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 import { useAxiosSecure } from "@/hooks/axios/useAxios";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
-import { authClient } from "@/lib/auth-client";
+import { authClient, signOut } from "@/lib/auth-client";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import { changePasswordSchema } from "@/validation/auth.validation";
 
 export function ChangePasswordSection() {
   const router = useRouter();
-  const axiosSecure = useAxiosSecure();
   const { data: currentUser, isLoading } = useCurrentUser();
 
   const [currentPassword, setCurrentPassword] = useState("");
@@ -24,6 +23,8 @@ export function ChangePasswordSection() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [revokeOtherSessions, setRevokeOtherSessions] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [isSigningOutAll, setIsSigningOutAll] = useState(false);
 
   const handleChangePassword = async (e: FormEvent) => {
     e.preventDefault();
@@ -40,15 +41,16 @@ export function ChangePasswordSection() {
 
     setIsSubmitting(true);
     try {
-      const apiBase =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
-      const authBase = apiBase.replace(/\/api\/v1\/?$/, "");
-
-      await axiosSecure.post(`${authBase}/api/auth/change-password`, {
+      const { error } = await authClient.changePassword({
         currentPassword,
         newPassword,
         revokeOtherSessions,
       });
+
+      if (error) {
+        toast.error(error.message ?? "Failed to update password");
+        return;
+      }
 
       toast.success("Password updated successfully");
       setCurrentPassword("");
@@ -62,24 +64,28 @@ export function ChangePasswordSection() {
   };
 
   const handleSignOut = async () => {
+    setIsSigningOut(true);
     try {
-      const apiBase =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
-      const authBase = apiBase.replace(/\/api\/v1\/?$/, "");
-      await axiosSecure.post(`${authBase}/api/auth/sign-out`);
+      await signOut();
+      toast.success("Logged out successfully");
       router.push("/login");
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to sign out"));
+    } catch {
+      toast.error("Failed to log out");
+    } finally {
+      setIsSigningOut(false);
     }
   };
 
   const handleSignOutAll = async () => {
+    setIsSigningOutAll(true);
     try {
       await authClient.revokeSessions();
       toast.success("Signed out from all devices");
       router.push("/login");
     } catch (err) {
       toast.error(getErrorMessage(err, "Failed to sign out from all devices"));
+    } finally {
+      setIsSigningOutAll(false);
     }
   };
 
@@ -261,18 +267,22 @@ export function ChangePasswordSection() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-2.5 font-mo text-xs font-medium text-red-400 transition-colors hover:bg-red-500/20"
+              disabled={isSigningOut || isSigningOutAll}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-2.5 font-mo text-xs font-medium text-red-400 transition-colors hover:bg-red-500/20 disabled:opacity-50"
             >
               <LogOut size={14} />
-              <span>Sign Out</span>
+              <span>{isSigningOut ? "Signing out..." : "Sign Out"}</span>
             </button>
             <button
               type="button"
               onClick={handleSignOutAll}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-red-500/50 bg-red-500/15 px-4 py-2.5 font-mo text-xs font-medium text-red-300 transition-colors hover:bg-red-500/25"
+              disabled={isSigningOut || isSigningOutAll}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-red-500/50 bg-red-500/15 px-4 py-2.5 font-mo text-xs font-medium text-red-300 transition-colors hover:bg-red-500/25 disabled:opacity-50"
             >
               <LogOut size={14} />
-              <span>Sign Out All Devices</span>
+              <span>
+                {isSigningOutAll ? "Signing out..." : "Sign Out All Devices"}
+              </span>
             </button>
           </div>
         </div>

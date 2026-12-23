@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -17,6 +18,7 @@ import {
   LogOut,
   Menu,
   Settings,
+  ShieldCheck,
   Star,
   User,
   UserPlus,
@@ -165,20 +167,13 @@ export function DashboardSidebar() {
       >
         {/* Brand */}
         <div className="flex items-center gap-[11px] px-[22px] pt-[22px] pb-[18px]">
-          <svg
-            viewBox="0 0 32 32"
-            fill="none"
-            stroke="var(--cy)"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            className="h-[26px] w-[26px] flex-none"
-            aria-hidden="true"
-          >
-            <path d="M16 2.5 28 9.5v13L16 29.5 4 22.5v-13z" />
-            <path d="M20.5 11.5h-9v9h9M11.5 16h6" />
-            <circle cx="20.5" cy="16" r="1.5" fill="var(--cy)" stroke="none" />
-          </svg>
+          <Image
+            src="/images/logo.png"
+            alt="EWU Innovators"
+            width={44}
+            height={44}
+            className="h-11 w-11 flex-none object-contain"
+          />
           <div>
             <b className="block font-d text-[0.86rem] font-extrabold tracking-[-0.01em] text-tx">
               EWU Innovators
@@ -243,7 +238,7 @@ export function DashboardSidebar() {
                       className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-[10px] py-[10px] text-[0.87rem] font-medium text-mut transition-colors duration-250 hover:bg-white/4 hover:text-tx"
                     >
                       <span className="flex items-center gap-[11px]">
-                        <Settings size={18} strokeWidth={1.7} />
+                        <ShieldCheck size={18} strokeWidth={1.7} />
                         <span>Privacy</span>
                       </span>
                       <ChevronDown
