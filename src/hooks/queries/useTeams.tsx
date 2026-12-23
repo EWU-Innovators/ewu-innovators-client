@@ -23,6 +23,42 @@ export function useTeams() {
   });
 }
 
+export interface MyTeamMembership {
+  id: string;
+  userId: string;
+  position: "LEAD" | "MEMBER";
+  joinedAt: string;
+  user: {
+    name: string;
+    email: string;
+    image?: string | null;
+    profile?: { username?: string | null } | null;
+    role?: { id: string; name: string } | null;
+  };
+}
+
+export interface MyTeamItem {
+  id: string;
+  name: string;
+  description?: string | null;
+  coverImage?: string | null;
+  memberships: MyTeamMembership[];
+}
+
+export function useMyTeams() {
+  const axiosSecure = useAxiosSecure();
+
+  return useQuery({
+    queryKey: ["teams", "me"],
+    queryFn: async () => {
+      const response = await axiosSecure.get<{ data: MyTeamItem[] }>(
+        "/teams/me",
+      );
+      return response.data.data ?? [];
+    },
+  });
+}
+
 export function useTeamMembers(teamId: string | null) {
   return useQuery({
     queryKey: teamMembersQueryKey(teamId ?? ""),
