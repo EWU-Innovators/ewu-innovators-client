@@ -168,21 +168,26 @@ export function Navbar() {
           type="button"
           className="burger"
           id="burger"
-          aria-label="Open menu"
+          aria-label={sheetOpen ? "Close menu" : "Open menu"}
           aria-expanded={sheetOpen}
           onClick={() => setSheetOpen((prev) => !prev)}
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          >
-            <path d="M2 5h12M2 11h12" />
-          </svg>
+          <span className="relative flex h-4 w-4 flex-col items-center justify-center">
+            <span
+              className={`block h-[1.8px] w-4 rounded-full bg-current transition-transform duration-300 ease-out ${
+                sheetOpen
+                  ? "translate-y-[0.9px] rotate-45"
+                  : "-translate-y-[3px]"
+              }`}
+            />
+            <span
+              className={`block h-[1.8px] w-4 rounded-full bg-current transition-transform duration-300 ease-out ${
+                sheetOpen
+                  ? "-translate-y-[0.9px] -rotate-45"
+                  : "translate-y-[3px]"
+              }`}
+            />
+          </span>
         </button>
       </header>
 
