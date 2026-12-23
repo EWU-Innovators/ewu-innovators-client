@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TechStackCanvas } from "@/app/(public)/sections/components/TechStackCanvas";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { STACK_TRACKS } from "@/data/home.data";
@@ -15,9 +15,26 @@ import {
 
 export function TechStackSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeTrack, setActiveTrack] = useState<StackTrackId>(
-    STACK_TRACKS[0].id,
-  );
+  const [activeTrack, setActiveTrack] = useState<StackTrackId | "all">("all");
+  const [shouldMountCanvas, setShouldMountCanvas] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldMountCanvas(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -65,6 +82,16 @@ export function TechStackSection() {
             role="group"
             aria-label="Filter campus tech stack tracks"
           >
+            <button
+              type="button"
+              className={cn(
+                "stack-tab-btn",
+                activeTrack === "all" && "active",
+              )}
+              onClick={() => setActiveTrack("all")}
+            >
+              All
+            </button>
             {STACK_TRACKS.map((track) => (
               <button
                 key={track.id}
@@ -81,7 +108,11 @@ export function TechStackSection() {
           </div>
         </div>
 
-        <TechStackCanvas tracks={STACK_TRACKS} activeTrack={activeTrack} />
+        {shouldMountCanvas ? (
+          <TechStackCanvas tracks={STACK_TRACKS} activeTrack={activeTrack} />
+        ) : (
+          <div className="stack-stage" />
+        )}
       </div>
     </section>
   );

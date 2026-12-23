@@ -229,7 +229,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Our collective brings together 50+ active student builders, researchers, designers, and track leads collaborating across multiple squads.",
   },
   {
-    question: "What kind of projects and competitions does the team participate in?",
+    question:
+      "What kind of projects and competitions does the team participate in?",
     answer:
       "Our squads ship full-stack campus platforms, AI/ML tools, IoT & robotics builds, and regularly compete in hackathons, ICPC-style programming contests, and Capture The Flag (CTF) cybersecurity events.",
   },
@@ -247,20 +248,13 @@ export const STACK_TRACKS: StackTrackItem[] = [
     summary:
       "Full-stack campus platforms, dashboards and interactive 3D interfaces shipped by student squads.",
     tools: [
-      "Next.js",
       "TypeScript",
+      "Next.js",
       "React",
       "Node.js",
       "Nest.js",
       "Express",
-      "Prisma",
-      "Mongoose",
-      "Better Auth",
-      "Firebase",
-      "Zod",
       "PHP",
-      "Laravel",
-      "Three.js",
     ],
   },
   {
