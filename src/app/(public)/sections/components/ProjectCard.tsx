@@ -19,7 +19,7 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
   return (
     <article className={`pc group ${className ?? ""}`}>
       {href ? (
-        <Link href={href} className="pw relative block !h-[210px] shrink-0">
+        <Link href={href} className="pw relative block shrink-0">
           {project.coverImage ? (
             <Image
               src={project.coverImage}
@@ -37,7 +37,7 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
           )}
         </Link>
       ) : (
-        <div className="pw relative !h-[210px] shrink-0">
+        <div className="pw relative shrink-0">
           {project.coverImage ? (
             <Image
               src={project.coverImage}
