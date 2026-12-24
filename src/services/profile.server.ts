@@ -1,7 +1,7 @@
 import type { PublicProfile } from "@/types/profile.types";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
 
 export async function getPublicProfileByUsername(
   username: string,

@@ -1,6 +1,6 @@
 # EWU Innovators Server — Complete API & Service Fields Docs
 
-**Base URL:** `/api/v1` (e.g., `http://localhost:5000/api/v1`)  
+**Base URL:** `/v1` (e.g., `http://localhost:5000/v1`)  
 **Authentication:** BetterAuth session cookies (`credentials: 'include'` required on all requests).  
 **Global Response Format:** All responses are wrapped by `ResponseInterceptor`.
 

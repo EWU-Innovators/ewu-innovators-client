@@ -39,7 +39,7 @@ export function SettingsSection() {
     setIsSubmitting(true);
     try {
       const apiBase =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
       const authBase = apiBase.replace(/\/api\/v1\/?$/, "");
 
       await axiosSecure.post(`${authBase}/api/auth/change-password`, {
@@ -62,7 +62,7 @@ export function SettingsSection() {
   const handleSignOut = async () => {
     try {
       const apiBase =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
       const authBase = apiBase.replace(/\/api\/v1\/?$/, "");
       await axiosSecure.post(`${authBase}/api/auth/sign-out`);
       router.push("/login");
