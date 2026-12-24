@@ -14,7 +14,7 @@
 ---
 
 ## 2. Authentication (BetterAuth)
-Handled by BetterAuth at `/api/auth/*` (`POST /api/auth/sign-in/email`, `POST /api/auth/sign-out`, `GET /api/auth/get-session`).  
+Handled by BetterAuth at `/v1/auth/*` (`POST /v1/auth/sign-in/email`, `POST /v1/auth/sign-out`, `GET /v1/auth/get-session`).  
 > **Note:** Public sign-up is disabled. New members are invited via `POST /users/send-invitation` and onboard via `POST /users/accept-invitation`.
 
 ---
@@ -95,7 +95,7 @@ All `GET` endpoints include `author { id, name, image, email, profile { username
 | `POST` | `/posts` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "content", "coverImage"?, "status"?: "PENDING" \| "PUBLISHED" }` |
 | `GET` | `/posts` | `ADMIN`, `SUPER_ADMIN` | Returns all posts (`id`, `title`, `slug`, `content`, `coverImage`, `status`, `reasonForRejection`, `authorId`, `createdAt`, `updatedAt`) |
 | `GET` | `/posts/published` | Public | Returns all published posts |
-| `GET` | `/posts/published/:id` | Public | Returns published post by ID |
+| `GET` | `/posts/published/:slug` | Public | Returns published post by ID |
 | `GET` | `/posts/slug/:slug` | Public | Returns published post by `slug` |
 | `GET` | `/posts/pending` | Authenticated | Returns user's pending posts |
 | `GET` | `/posts/rejected` | Authenticated | Returns user's rejected posts |
@@ -113,7 +113,7 @@ All `GET` endpoints include `author { id, name, image, email, profile { username
 | `POST` | `/achievements` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "description"?, "eventName"?, "date"?, "coverImage"?, "participantIds": uuid[], "teamId"?, "status"?: "PENDING" \| "PUBLISHED" \| "REJECTED" }` |
 | `GET` | `/achievements` | `ADMIN`, `SUPER_ADMIN` | Returns all achievements (`id`, `title`, `slug`, `description`, `eventName`, `date`, `coverImage`, `status`, `reasonForRejection`, `participantIds`, `teamId`, `createdById`, `createdAt`, `updatedAt`) |
 | `GET` | `/achievements/published` | Public | Returns all published achievements |
-| `GET` | `/achievements/published/:id` | Public | Returns published achievement by ID |
+| `GET` | `/achievements/published/:slug` | Public | Returns published achievement by ID |
 | `GET` | `/achievements/pending` | Authenticated | Returns user's pending achievements |
 | `GET` | `/achievements/rejected` | Authenticated | Returns user's rejected achievements |
 | `GET` | `/achievements/:id` | `ADMIN`, `SUPER_ADMIN` | Returns any achievement by ID |
@@ -130,7 +130,7 @@ All `GET` endpoints include `author { id, name, image, email, profile { username
 | `POST` | `/team-projects` | `ADMIN`, `SUPER_ADMIN` | Body: `{ "title", "description"?, "coverImage"?, "liveUrl"?, "githubClientUrl"?, "githubServerUrl"?, "tags"?: string[], "participantIds": uuid[], "teamId"?, "status"?: "PENDING" \| "PUBLISHED" \| "REJECTED" }` |
 | `GET` | `/team-projects` | `ADMIN`, `SUPER_ADMIN` | Returns all team projects (`id`, `title`, `slug`, `description`, `coverImage`, `liveUrl`, `githubClientUrl`, `githubServerUrl`, `tags`, `participantIds`, `status`, `reasonForRejection`, `teamId`, `createdById`, `createdAt`, `updatedAt`) |
 | `GET` | `/team-projects/published` | Public | Returns all published team projects |
-| `GET` | `/team-projects/published/:id` | Public | Returns published team project by ID |
+| `GET` | `/team-projects/published/:slug` | Public | Returns published team project by ID |
 | `GET` | `/team-projects/pending` | Authenticated | Returns user's pending team projects |
 | `GET` | `/team-projects/rejected` | Authenticated | Returns user's rejected team projects |
 | `GET` | `/team-projects/:id` | `ADMIN`, `SUPER_ADMIN` | Returns any team project by ID |
