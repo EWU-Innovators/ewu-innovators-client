@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
-import { Button } from "@/components/shared/Button";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
 import { SplitText } from "@/components/shared/SplitText";
 import { NAV_LINKS } from "@/data/nav.data";
@@ -99,15 +98,7 @@ export function Navbar() {
   return (
     <>
       <header className="nav" id="nav" ref={headerRef}>
-        <a
-          className="logo"
-          href="#top"
-          aria-label="EWU Innovators"
-          onClick={(event) => {
-            event.preventDefault();
-            navigateTo("#top");
-          }}
-        >
+        <Link className="logo" href={"/"} aria-label="EWU Innovators">
           <span className="logo-icon-wrap">
             <Image
               src="/images/logo.png"
@@ -132,7 +123,7 @@ export function Navbar() {
               </span>
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav
           className="links !ml-auto !mr-0"
@@ -150,9 +141,11 @@ export function Navbar() {
                 linkRefs.current[index] = el;
               }}
               className={
-                (item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href))
+                (
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href)
+                )
                   ? "on"
                   : undefined
               }

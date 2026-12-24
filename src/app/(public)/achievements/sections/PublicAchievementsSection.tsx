@@ -77,7 +77,7 @@ export function PublicAchievementsSection() {
             {paginatedItems.map((item, index) => (
               <AchievementCard
                 key={item.id}
-                href={`/achievements/${item.id}`}
+                href={`/achievements/${item.slug}`}
                 className="!col-span-1 !h-[260px] sm:!h-[360px]"
                 item={{
                   year: String(

@@ -73,7 +73,7 @@ export function AchievementsSection() {
         {achievements.map((item, index) => (
           <AchievementCard
             key={item.id}
-            href={`/achievements/${item.id}`}
+            href={`/achievements/${item.slug}`}
             item={{
               year: String(
                 item.date

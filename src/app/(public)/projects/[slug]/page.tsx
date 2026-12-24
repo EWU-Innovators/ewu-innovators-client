@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FolderGit2, GitBranch } from "lucide-react";
-import { getPublishedTeamProjectById } from "@/services/team-project.server";
+import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
+import { getPublishedTeamProjectBySlug } from "@/services/team-project.server";
 
 interface ProjectDetailPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }
 
 async function ProjectDetailContent({
   params,
 }: ProjectDetailPageProps) {
-  const { id } = await params;
-  const project = await getPublishedTeamProjectById(id);
+  const { slug } = await params;
+  const project = await getPublishedTeamProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -110,9 +111,7 @@ async function ProjectDetailContent({
 
         <div className="mt-10 rounded-3xl border border-white/8 bg-[#06101a]/60 p-6 sm:p-10">
           {project.description ? (
-            <p className="whitespace-pre-line text-base leading-relaxed text-tx/90 sm:text-lg">
-              {project.description}
-            </p>
+            <MarkdownRenderer content={project.description} />
           ) : (
             <p className="text-sm italic text-mut">No description provided.</p>
           )}
@@ -122,13 +121,38 @@ async function ProjectDetailContent({
   );
 }
 
+function ProjectDetailSkeleton() {
+  return (
+    <div className="min-h-screen bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px] px-[var(--pad)] pt-28 pb-20">
+      <div className="mx-auto max-w-4xl animate-pulse">
+        <div className="h-4 w-32 rounded bg-white/10" />
+        <div className="mt-8 space-y-5">
+          <div className="h-10 w-3/4 rounded-xl bg-white/10 sm:h-12" />
+          <div className="flex flex-wrap gap-2">
+            <div className="h-6 w-16 rounded-lg bg-white/10" />
+            <div className="h-6 w-20 rounded-lg bg-white/10" />
+            <div className="h-6 w-14 rounded-lg bg-white/10" />
+          </div>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <div className="h-9 w-28 rounded-xl bg-white/10" />
+            <div className="h-9 w-28 rounded-xl bg-white/10" />
+            <div className="h-9 w-28 rounded-xl bg-white/10" />
+          </div>
+        </div>
+        <div className="mt-8 aspect-[16/9] w-full rounded-3xl border border-white/10 bg-white/5" />
+        <div className="mt-10 space-y-3 rounded-3xl border border-white/8 bg-[#06101a]/60 p-6 sm:p-10">
+          <div className="h-4 w-full rounded bg-white/10" />
+          <div className="h-4 w-5/6 rounded bg-white/10" />
+          <div className="h-4 w-3/4 rounded bg-white/5" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px]" />
-      }
-    >
+    <Suspense fallback={<ProjectDetailSkeleton />}>
       <ProjectDetailContent params={params} />
     </Suspense>
   );

@@ -1,8 +1,11 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Loader2, Trash2, Upload, X } from "lucide-react";
+
+const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 import { toast } from "sonner";
 import {
   useCreateTeamProject,
@@ -147,13 +150,17 @@ export function TeamProjectFormModal({
             <label className="mb-1.5 block font-mo text-xs text-mut">
               Description
             </label>
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Brief overview of the project..."
-              className="w-full rounded-xl border border-white/10 bg-[#040a12] px-3.5 py-2.5 text-sm text-tx outline-none focus:border-cy/60"
-            />
+            <div
+              data-color-mode="dark"
+              className="overflow-hidden rounded-xl border border-white/10"
+            >
+              <MDEditor
+                value={description}
+                onChange={(val) => setDescription(val ?? "")}
+                height={200}
+                preview="edit"
+              />
+            </div>
           </div>
 
           <div>

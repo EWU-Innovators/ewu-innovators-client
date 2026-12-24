@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PostItem } from "@/types/post.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 interface PostCardProps {
   post: PostItem;
@@ -27,7 +28,7 @@ export function PostCard({ post }: PostCardProps) {
   return (
     <article className="pcd">
       <Link
-        href={`/posts/${post.slug}`}
+        href={`/blogs/${post.slug}`}
         className="cov relative block overflow-hidden"
       >
         {post.coverImage ? (
@@ -47,10 +48,10 @@ export function PostCard({ post }: PostCardProps) {
         <div className="mt">
           <span>{formattedDate}</span>
         </div>
-        <Link href={`/posts/${post.slug}`}>
+        <Link href={`/blogs/${post.slug}`}>
           <h4 className="transition-colors hover:text-cy">{post.title}</h4>
         </Link>
-        <p className="line-clamp-3">{post.content}</p>
+        <p className="line-clamp-3">{stripMarkdown(post.content)}</p>
         <div className="pft">
           {authorUsername ? (
             <Link
@@ -92,7 +93,7 @@ export function PostCard({ post }: PostCardProps) {
               <span>{authorName}</span>
             </span>
           )}
-          <Link href={`/posts/${post.slug}`} className="rd hover:underline">
+          <Link href={`/blogs/${post.slug}`} className="rd hover:underline">
             Read post
           </Link>
         </div>

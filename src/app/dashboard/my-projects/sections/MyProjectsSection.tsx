@@ -18,6 +18,7 @@ import {
   useToggleProjectFeature,
 } from "@/hooks/queries/useMemberProjects";
 import type { MemberProject } from "@/types/project.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 import { cn } from "@/utils/cn";
 
 export function MyProjectsSection() {
@@ -168,7 +169,7 @@ export function MyProjectsSection() {
                 </h3>
                 {project.description ? (
                   <p className="mt-1.5 line-clamp-2 text-sm text-[#9cb3cb]">
-                    {project.description}
+                    {stripMarkdown(project.description)}
                   </p>
                 ) : null}
 

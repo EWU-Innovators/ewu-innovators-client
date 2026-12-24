@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { TeamProjectPreviewModal } from "@/components/shared/TeamProjectPreviewModal";
 import type { TeamProjectItem } from "@/types/team-project.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -142,7 +143,8 @@ export function ProfileTab({
                   onClick={() =>
                     setSelectedProject({
                       id: project.id,
-                      title: project.title ?? project.name ?? "Untitled Project",
+                      title:
+                        project.title ?? project.name ?? "Untitled Project",
                       slug: project.id,
                       description: project.description,
                       coverImage: project.coverImage,
@@ -182,7 +184,7 @@ export function ProfileTab({
                     </h3>
                     {project.description ? (
                       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#9cb3cb]">
-                        {project.description}
+                        {stripMarkdown(project.description)}
                       </p>
                     ) : null}
                     {project.tags && project.tags.length > 0 ? (
@@ -286,14 +288,14 @@ export function ProfileTab({
                     <div className="font-mo text-[0.72rem] text-mut">
                       <span>{formatPostDate(post.createdAt)}</span>
                     </div>
-                    <Link href={post.slug ? `/posts/${post.slug}` : "#"}>
+                    <Link href={post.slug ? `/blogs/${post.slug}` : "#"}>
                       <h4 className="font-d text-[1.05rem] leading-[1.35] font-bold tracking-[-0.02em] text-tx transition-colors group-hover:text-cy">
                         {post.title ?? "Untitled Post"}
                       </h4>
                     </Link>
                     {post.content ? (
                       <p className="line-clamp-3 text-[0.9rem] leading-[1.6] text-mut">
-                        {post.content}
+                        {stripMarkdown(post.content)}
                       </p>
                     ) : null}
                     <div className="mt-auto flex items-center justify-between gap-3 pt-2">

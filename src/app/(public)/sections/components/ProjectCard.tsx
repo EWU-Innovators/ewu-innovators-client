@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, GitBranch } from "lucide-react";
 import type { CssVars, ProjectItem } from "@/types/home.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 interface ProjectCardProps {
   project: ProjectItem & {
@@ -69,12 +70,12 @@ export function ProjectCard({ project, href, className }: ProjectCardProps) {
         {href ? (
           <Link href={href}>
             <p className="line-clamp-3 !text-[0.9rem] !leading-[1.6] text-mut">
-              {project.description}
+              {stripMarkdown(project.description)}
             </p>
           </Link>
         ) : (
           <p className="line-clamp-3 !text-[0.9rem] !leading-[1.6] text-mut">
-            {project.description}
+            {stripMarkdown(project.description)}
           </p>
         )}
         <div className="tags mt-3 flex flex-wrap gap-1.5">

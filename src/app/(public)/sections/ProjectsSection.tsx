@@ -83,7 +83,7 @@ export function ProjectsSection() {
         {projects.slice(0, 4).map((project) => (
           <ProjectCard
             key={project.id}
-            href={`/projects/${project.id}`}
+            href={`/projects/${project.slug}`}
             project={{
               title: project.title,
               description: project.description || "",

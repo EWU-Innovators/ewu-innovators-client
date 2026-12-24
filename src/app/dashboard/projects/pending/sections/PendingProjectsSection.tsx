@@ -11,6 +11,7 @@ import {
   useApproveTeamProject,
 } from "@/hooks/queries/useTeamProjects";
 import type { TeamProjectItem } from "@/types/team-project.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -124,7 +125,7 @@ export function PendingProjectsSection() {
                 </h3>
                 {item.description ? (
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-mut">
-                    {item.description}
+                    {stripMarkdown(item.description)}
                   </p>
                 ) : null}
 

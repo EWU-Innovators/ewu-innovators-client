@@ -16,6 +16,7 @@ import {
 import { TeamProjectFormModal } from "@/app/dashboard/my-team-projects/sections/components/TeamProjectFormModal";
 import { PaginationBar } from "@/components/shared/PaginationBar";
 import { TeamProjectPreviewModal } from "@/components/shared/TeamProjectPreviewModal";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
 import {
   useDeleteTeamProject,
@@ -180,7 +181,7 @@ export function MyTeamProjectsSection() {
                 </h3>
                 {item.description ? (
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-mut">
-                    {item.description}
+                    {stripMarkdown(item.description)}
                   </p>
                 ) : null}
 

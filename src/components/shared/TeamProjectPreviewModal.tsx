@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ExternalLink, FolderGit2, GitBranch, X } from "lucide-react";
+import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
 import type { TeamProjectItem } from "@/types/team-project.types";
 
 interface TeamProjectPreviewModalProps {
@@ -57,9 +58,7 @@ export function TeamProjectPreviewModal({
           <h2 className="font-d text-xl font-bold text-tx">{project.title}</h2>
 
           {project.description ? (
-            <p className="whitespace-pre-line text-sm leading-relaxed text-mut">
-              {project.description}
-            </p>
+            <MarkdownRenderer content={project.description} />
           ) : (
             <p className="text-sm italic text-mut/70">
               No description provided.

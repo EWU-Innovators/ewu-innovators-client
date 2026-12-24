@@ -2,7 +2,10 @@
 
 import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
+
+const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 import { ImagePlus, Loader2, Trash2, X } from "lucide-react";
 import { SkillsTagInput } from "@/app/dashboard/profile/sections/components/SkillsTagInput";
 import {
@@ -251,21 +254,23 @@ function ProjectFormModalContent({
               <label className="mb-1.5 block font-mo text-xs text-mut">
                 Description *
               </label>
-              <textarea
-                rows={3}
-                value={form.description}
-                onChange={(e) => {
-                  setForm((prev) => ({ ...prev, description: e.target.value }));
-                  clearFieldError("description");
-                }}
-                placeholder="Briefly describe what this project does and your role..."
+              <div
+                data-color-mode="dark"
                 className={cn(
-                  "w-full rounded-xl border bg-[#040a12] px-3.5 py-2.5 text-sm text-tx placeholder:text-mut focus:outline-none",
-                  errors.description
-                    ? "border-red-500"
-                    : "border-white/10 focus:border-cy",
+                  "overflow-hidden rounded-xl border",
+                  errors.description ? "border-red-500" : "border-white/10",
                 )}
-              />
+              >
+                <MDEditor
+                  value={form.description}
+                  onChange={(val) => {
+                    setForm((prev) => ({ ...prev, description: val ?? "" }));
+                    clearFieldError("description");
+                  }}
+                  height={200}
+                  preview="edit"
+                />
+              </div>
               {errors.description ? (
                 <p className="mt-1.5 font-mo text-xs text-red-500">
                   {errors.description}

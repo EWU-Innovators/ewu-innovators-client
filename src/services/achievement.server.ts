@@ -3,11 +3,11 @@ import type { AchievementItem } from "@/types/achievement.types";
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
 
-export async function getPublishedAchievementById(
-  id: string,
+export async function getPublishedAchievementBySlug(
+  slug: string,
 ): Promise<AchievementItem | null> {
   try {
-    const res = await fetch(`${API_BASE_URL}/achievements/published/${id}`, {
+    const res = await fetch(`${API_BASE_URL}/achievements/published/${slug}`, {
       cache: "no-store",
     });
     if (!res.ok) return null;

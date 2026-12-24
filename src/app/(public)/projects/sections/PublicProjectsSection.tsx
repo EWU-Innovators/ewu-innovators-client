@@ -81,7 +81,7 @@ export function PublicProjectsSection() {
             {paginatedItems.map((project) => (
               <ProjectCard
                 key={project.id}
-                href={`/projects/${project.id}`}
+                href={`/projects/${project.slug}`}
                 className="!col-span-1 !flex !flex-col"
                 project={{
                   title: project.title,
