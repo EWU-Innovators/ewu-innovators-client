@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import { signIn } from "@/lib/auth-client";
 import type { UserRole } from "@/types/dashboard.types";
 import type { LoginInput } from "@/validation/auth.validation";
@@ -39,9 +40,7 @@ export function useAcceptInvitation(onSuccessRedirect: () => void) {
       onSuccessRedirect();
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to accept invitation",
-      );
+      toast.error(getErrorMessage(error, "Failed to accept invitation"));
     },
   });
 }
@@ -115,9 +114,7 @@ export function useChangeUserRole() {
       if (context?.previous) {
         queryClient.setQueryData(ALL_USERS_QUERY_KEY, context.previous);
       }
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update role",
-      );
+      toast.error(getErrorMessage(error, "Failed to update role"));
     },
   });
 }
@@ -162,9 +159,7 @@ export function useChangeUserStatus() {
       if (context?.previous) {
         queryClient.setQueryData(ALL_USERS_QUERY_KEY, context.previous);
       }
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update status",
-      );
+      toast.error(getErrorMessage(error, "Failed to update status"));
     },
   });
 }
@@ -197,9 +192,7 @@ export function useDeleteUser() {
       if (context?.previous) {
         queryClient.setQueryData(ALL_USERS_QUERY_KEY, context.previous);
       }
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete member",
-      );
+      toast.error(getErrorMessage(error, "Failed to delete member"));
     },
   });
 }
@@ -247,9 +240,7 @@ export function useSendInvitation() {
       toast.success("Invitation sent successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to send invitation",
-      );
+      toast.error(getErrorMessage(error, "Failed to send invitation"));
     },
   });
 }
@@ -270,9 +261,7 @@ export function useDeleteInvitation() {
       toast.success("Invitation deleted");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete invitation",
-      );
+      toast.error(getErrorMessage(error, "Failed to delete invitation"));
     },
   });
 }
@@ -310,7 +299,7 @@ export function useLogin(onSuccessRedirect: () => void) {
       onSuccessRedirect();
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : "Failed to sign in");
+      toast.error(getErrorMessage(error, "Failed to sign in"));
     },
   });
 }

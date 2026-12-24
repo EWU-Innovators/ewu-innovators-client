@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, Save, X } from "lucide-react";
 import { ProfileMediaHeader } from "@/app/dashboard/profile/sections/components/ProfileMediaHeader";
 import {
   useMyProfile,
+  useUpdateMyProfile,
   useUploadCoverImage,
   useUploadProfileImage,
 } from "@/hooks/queries/useProfile";
@@ -13,11 +14,16 @@ export function ProfileMediaSection() {
   const { data: profile, isLoading } = useMyProfile();
   const uploadAvatarMutation = useUploadProfileImage();
   const uploadCoverMutation = useUploadCoverImage();
+  const updateProfileMutation = useUpdateMyProfile({ showToast: false });
 
-  const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
-  const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(null);
   const [pendingCoverFile, setPendingCoverFile] = useState<File | null>(null);
   const [coverPreviewUrl, setCoverPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
+    };
+  }, [coverPreviewUrl]);
 
   if (isLoading || !profile) {
     return (
@@ -31,47 +37,55 @@ export function ProfileMediaSection() {
   }
 
   const handleAvatarSelect = async (file: File) => {
-    if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
-    setPendingAvatarFile(file);
-    setAvatarPreviewUrl(URL.createObjectURL(file));
+    try {
+      const imageUrl = await uploadAvatarMutation.mutateAsync(file);
+      if (imageUrl) {
+        await updateProfileMutation.mutateAsync({ image: imageUrl });
+      }
+    } catch {
+      // Errors are handled by mutation onError toasts
+    }
   };
 
-  const handleCoverSelect = async (file: File) => {
+  const handleCoverSelect = (file: File) => {
     if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
     setPendingCoverFile(file);
     setCoverPreviewUrl(URL.createObjectURL(file));
   };
 
-  const handleDiscard = () => {
-    if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
+  const clearCoverPending = () => {
     if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
-    setPendingAvatarFile(null);
-    setAvatarPreviewUrl(null);
     setPendingCoverFile(null);
     setCoverPreviewUrl(null);
   };
 
-  const handleSaveMedia = async () => {
-    const tasks: Promise<unknown>[] = [];
-    if (pendingAvatarFile) {
-      tasks.push(uploadAvatarMutation.mutateAsync(pendingAvatarFile));
-    }
-    if (pendingCoverFile) {
-      tasks.push(uploadCoverMutation.mutateAsync(pendingCoverFile));
-    }
-    await Promise.all(tasks);
-    handleDiscard();
+  const handleDiscard = () => {
+    clearCoverPending();
   };
 
-  const hasPendingChanges = Boolean(pendingAvatarFile || pendingCoverFile);
+  const handleSaveMedia = async () => {
+    if (!pendingCoverFile) return;
+
+    try {
+      const coverUrl = await uploadCoverMutation.mutateAsync(pendingCoverFile);
+      if (coverUrl) {
+        await updateProfileMutation.mutateAsync({ coverImage: coverUrl });
+      }
+      clearCoverPending();
+    } catch {
+      // Errors are handled by mutation onError toasts
+    }
+  };
+
+  const hasPendingChanges = Boolean(pendingCoverFile);
   const isSaving =
-    uploadAvatarMutation.isPending || uploadCoverMutation.isPending;
+    uploadCoverMutation.isPending || updateProfileMutation.isPending;
 
   return (
     <div className="space-y-3">
       <ProfileMediaHeader
         fullName={profile.fullName ?? ""}
-        image={avatarPreviewUrl ?? profile.user?.image ?? ""}
+        image={profile.user?.image ?? ""}
         coverImage={coverPreviewUrl ?? profile.coverImage ?? ""}
         uploadingAvatar={uploadAvatarMutation.isPending}
         uploadingCover={uploadCoverMutation.isPending}

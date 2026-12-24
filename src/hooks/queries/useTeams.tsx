@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import type {
   TeamItem,
   TeamMemberItem,
@@ -99,9 +100,7 @@ export function useCreateTeam() {
       toast.success("Team created successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to create team",
-      );
+      toast.error(getErrorMessage(error, "Failed to create team"));
     },
   });
 }
@@ -134,9 +133,7 @@ export function useUpdateTeam() {
       toast.success("Team updated successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update team",
-      );
+      toast.error(getErrorMessage(error, "Failed to update team"));
     },
   });
 }
@@ -166,9 +163,7 @@ export function useDeleteTeam() {
       if (context?.previous) {
         queryClient.setQueryData(TEAMS_QUERY_KEY, context.previous);
       }
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete team",
-      );
+      toast.error(getErrorMessage(error, "Failed to delete team"));
     },
   });
 }
@@ -193,9 +188,7 @@ export function useAddTeamMember(teamId: string) {
       toast.success("Member added to team");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to add member",
-      );
+      toast.error(getErrorMessage(error, "Failed to add member"));
     },
   });
 }
@@ -235,9 +228,7 @@ export function useUpdateTeamMemberPosition(teamId: string) {
       if (context?.previous) {
         queryClient.setQueryData(teamMembersQueryKey(teamId), context.previous);
       }
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update position",
-      );
+      toast.error(getErrorMessage(error, "Failed to update position"));
     },
   });
 }
@@ -268,9 +259,7 @@ export function useRemoveTeamMember(teamId: string) {
       if (context?.previous) {
         queryClient.setQueryData(teamMembersQueryKey(teamId), context.previous);
       }
-      toast.error(
-        error instanceof Error ? error.message : "Failed to remove member",
-      );
+      toast.error(getErrorMessage(error, "Failed to remove member"));
     },
   });
 }
@@ -289,9 +278,7 @@ export function useUploadTeamCoverImage() {
       return response.data.data.url;
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to upload cover image",
-      );
+      toast.error(getErrorMessage(error, "Failed to upload cover image"));
     },
   });
 }

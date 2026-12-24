@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { Loader2, Save } from "lucide-react";
 import { SkillsTagInput } from "@/app/dashboard/profile/sections/components/SkillsTagInput";
@@ -28,7 +28,7 @@ function toFormState(profile: PublicProfile): ProfileFormState {
     username: profile.username ?? "",
     studentId: profile.studentId ?? "",
     bio: profile.bio ?? "",
-    image: profile.user.image ?? "",
+    image: profile.user?.image ?? "",
     coverImage: profile.coverImage ?? "",
     skills: profile.skills ?? [],
     github: profile.socialLinks?.github ?? "",
@@ -58,7 +58,7 @@ function isFormEqual(a: ProfileFormState, b: ProfileFormState): boolean {
 }
 
 function ProfileFormContent({ profile }: { profile: PublicProfile }) {
-  const initial = toFormState(profile);
+  const initial = useMemo(() => toFormState(profile), [profile]);
   const [form, setForm] = useState<ProfileFormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -79,13 +79,11 @@ function ProfileFormContent({ profile }: { profile: PublicProfile }) {
     event.preventDefault();
     if (!isDirty) return;
 
-    const payload = {
+    const payload: Record<string, unknown> = {
       fullName: form.fullName,
       username: form.username,
       studentId: form.studentId || undefined,
       bio: form.bio || undefined,
-      image: form.image || undefined,
-      coverImage: form.coverImage || undefined,
       skills: form.skills,
       socialLinks: {
         github: form.github || undefined,
@@ -93,6 +91,13 @@ function ProfileFormContent({ profile }: { profile: PublicProfile }) {
         portfolio: form.portfolio || undefined,
       },
     };
+
+    if (form.image !== initial.image) {
+      payload.image = form.image || undefined;
+    }
+    if (form.coverImage !== initial.coverImage) {
+      payload.coverImage = form.coverImage || undefined;
+    }
 
     const parsed = updateProfileSchema.safeParse(payload);
     if (!parsed.success) {
@@ -108,8 +113,13 @@ function ProfileFormContent({ profile }: { profile: PublicProfile }) {
     }
 
     setErrors({});
-    updateMutation.mutate(parsed.data);
+    updateMutation.mutate(
+      parsed.data as Parameters<typeof updateMutation.mutate>[0],
+    );
   };
+
+  const portfolioError =
+    errors["socialLinks.portfolio"] ?? errors.portfolioUrl ?? "";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -297,18 +307,19 @@ function ProfileFormContent({ profile }: { profile: PublicProfile }) {
               onChange={(e) => {
                 setForm((prev) => ({ ...prev, portfolio: e.target.value }));
                 clearFieldError("socialLinks.portfolio");
+                clearFieldError("portfolioUrl");
               }}
               placeholder="https://yourportfolio.com"
               className={cn(
                 "w-full rounded-xl border bg-[#040a12] px-3.5 py-2.5 text-sm text-tx placeholder:text-mut focus:outline-none",
-                errors["socialLinks.portfolio"]
+                portfolioError
                   ? "border-red-500"
                   : "border-white/10 focus:border-cy",
               )}
             />
-            {errors["socialLinks.portfolio"] ? (
+            {portfolioError ? (
               <p className="mt-1.5 font-mo text-xs text-red-500">
-                {errors["socialLinks.portfolio"]}
+                {portfolioError}
               </p>
             ) : null}
           </div>
@@ -365,5 +376,8 @@ export function ProfileEditSection() {
     );
   }
 
-  return <ProfileFormContent key={profile.updatedAt} profile={profile} />;
+  const formKey =
+    profile.updatedAt ?? profile.id ?? profile.username ?? "profile";
+
+  return <ProfileFormContent key={formKey} profile={profile} />;
 }

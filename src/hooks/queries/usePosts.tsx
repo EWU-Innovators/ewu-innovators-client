@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import type { PostItem } from "@/types/post.types";
 import type {
   CreatePostInput,
@@ -95,9 +96,7 @@ export function useCreatePost() {
       toast.success("Post submitted successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to create post",
-      );
+      toast.error(getErrorMessage(error, "Failed to create post"));
     },
   });
 }
@@ -127,9 +126,7 @@ export function useUpdatePost() {
       toast.success("Post updated successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update post",
-      );
+      toast.error(getErrorMessage(error, "Failed to update post"));
     },
   });
 }
@@ -152,9 +149,7 @@ export function useDeletePost() {
       toast.success("Post deleted");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete post",
-      );
+      toast.error(getErrorMessage(error, "Failed to delete post"));
     },
   });
 }
@@ -172,13 +167,8 @@ export function useUploadPostImage() {
       );
       return response.data.data.url;
     },
-    onSuccess: () => {
-      toast.success("Post cover uploaded");
-    },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to upload cover image",
-      );
+      toast.error(getErrorMessage(error, "Failed to upload cover image"));
     },
   });
 }
@@ -227,9 +217,7 @@ export function useApprovePost() {
       toast.success("Post approved and published");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to approve post",
-      );
+      toast.error(getErrorMessage(error, "Failed to approve post"));
     },
   });
 }
@@ -261,9 +249,7 @@ export function useRejectPost() {
       toast.success("Post rejected");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to reject post",
-      );
+      toast.error(getErrorMessage(error, "Failed to reject post"));
     },
   });
 }
