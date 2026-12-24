@@ -10,7 +10,7 @@ async function getCurrentUserRole(
 ): Promise<UserRole | null> {
   try {
     const apiBase =
-      process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+      process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
     const res = await fetch(`${apiBase}/users/me`, {
       headers: {
         cookie: request.headers.get("cookie") ?? "",

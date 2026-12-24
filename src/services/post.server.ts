@@ -20,7 +20,7 @@ export interface PublishedPostDetail {
 }
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
 
 export async function getPublishedPostBySlug(
   slug: string,
@@ -35,9 +35,7 @@ export async function getPublishedPostBySlug(
     const json = (await res.json()) as
       | { data?: PublishedPostDetail }
       | PublishedPostDetail;
-    return "data" in json
-      ? (json.data ?? null)
-      : (json as PublishedPostDetail);
+    return "data" in json ? (json.data ?? null) : (json as PublishedPostDetail);
   } catch {
     return null;
   }
