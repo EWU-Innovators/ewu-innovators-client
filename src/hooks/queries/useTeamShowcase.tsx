@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import type {
   ProfileSelectOption,
   TeamShowcaseItem,
@@ -59,11 +60,7 @@ export function useCreateTeamShowcase() {
       toast.success("Member added to Team Showcase");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to add showcase member",
-      );
+      toast.error(getErrorMessage(error, "Failed to add showcase member"));
     },
   });
 }
@@ -95,11 +92,7 @@ export function useUpdateTeamShowcase() {
       toast.success("Showcase member updated");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to update showcase member",
-      );
+      toast.error(getErrorMessage(error, "Failed to update showcase member"));
     },
   });
 }
@@ -118,11 +111,7 @@ export function useDeleteTeamShowcase() {
       toast.success("Member removed from Team Showcase");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to remove showcase member",
-      );
+      toast.error(getErrorMessage(error, "Failed to remove showcase member"));
     },
   });
 }
@@ -141,11 +130,7 @@ export function useUploadTeamShowcaseImage() {
       return response.data.data.url;
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to upload showcase image",
-      );
+      toast.error(getErrorMessage(error, "Failed to upload showcase image"));
     },
   });
 }

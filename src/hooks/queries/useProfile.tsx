@@ -32,7 +32,7 @@ export function useMyProfile() {
   });
 }
 
-export function useUpdateMyProfile() {
+export function useUpdateMyProfile(options?: { showToast?: boolean }) {
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
 
@@ -46,7 +46,9 @@ export function useUpdateMyProfile() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PROFILE_QUERY_KEY });
-      toast.success("Profile updated successfully");
+      if (options?.showToast !== false) {
+        toast.success("Profile updated successfully");
+      }
     },
     onError: (error) => {
       toast.error(getErrorMessage(error, "Failed to update profile"));

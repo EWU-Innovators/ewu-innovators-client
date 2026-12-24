@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { axiosPublic, useAxiosSecure } from "@/hooks/axios/useAxios";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import type { MemberProject } from "@/types/project.types";
 import type {
   CreateProjectInput,
@@ -61,9 +62,7 @@ export function useCreateProject() {
       toast.success("Project added successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to add project",
-      );
+      toast.error(getErrorMessage(error, "Failed to add project"));
     },
   });
 }
@@ -91,9 +90,7 @@ export function useUpdateProject() {
       toast.success("Project updated successfully");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to update project",
-      );
+      toast.error(getErrorMessage(error, "Failed to update project"));
     },
   });
 }
@@ -139,9 +136,7 @@ export function useToggleProjectFeature() {
         queryClient.setQueryData(MY_PROJECTS_QUERY_KEY, context.previous);
       }
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to toggle featured status",
+        getErrorMessage(error, "Failed to toggle featured status"),
       );
     },
   });
@@ -161,9 +156,7 @@ export function useDeleteProject() {
       toast.success("Project deleted");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete project",
-      );
+      toast.error(getErrorMessage(error, "Failed to delete project"));
     },
   });
 }
@@ -185,9 +178,7 @@ export function useUploadProjectImage() {
       toast.success("Project cover uploaded");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to upload cover image",
-      );
+      toast.error(getErrorMessage(error, "Failed to upload cover image"));
     },
   });
 }
