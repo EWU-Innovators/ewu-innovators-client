@@ -1,5 +1,6 @@
 import { FileText } from "lucide-react";
 import type { ProfilePostItem } from "@/types/profile.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 interface ProfilePostsSectionProps {
   posts: ProfilePostItem[];
@@ -42,7 +43,7 @@ export function ProfilePostsSection({ posts }: ProfilePostsSectionProps) {
                 </h3>
                 {post.excerpt ? (
                   <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#9cb3cb]">
-                    {post.excerpt}
+                    {stripMarkdown(post.excerpt)}
                   </p>
                 ) : null}
               </article>

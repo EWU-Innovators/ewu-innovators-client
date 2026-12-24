@@ -3,6 +3,7 @@
 import { FolderGit2 } from "lucide-react";
 import { useFeaturedProjects } from "@/hooks/queries/useMemberProjects";
 import type { ProfileProjectItem } from "@/types/profile.types";
+import { stripMarkdown } from "@/utils/stripMarkdown";
 
 interface ProfileProjectsSectionProps {
   projects: ProfileProjectItem[];
@@ -58,7 +59,7 @@ export function ProfileProjectsSection({
                 </h3>
                 {project.description ? (
                   <p className="mt-2 text-sm leading-relaxed text-[#9cb3cb]">
-                    {project.description}
+                    {stripMarkdown(project.description)}
                   </p>
                 ) : null}
                 {project.tags && project.tags.length > 0 ? (

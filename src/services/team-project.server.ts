@@ -3,11 +3,11 @@ import type { TeamProjectItem } from "@/types/team-project.types";
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/v1";
 
-export async function getPublishedTeamProjectById(
-  id: string,
+export async function getPublishedTeamProjectBySlug(
+  slug: string,
 ): Promise<TeamProjectItem | null> {
   try {
-    const res = await fetch(`${API_BASE_URL}/team-projects/published/${id}`, {
+    const res = await fetch(`${API_BASE_URL}/team-projects/published/${slug}`, {
       cache: "no-store",
     });
     if (!res.ok) return null;
