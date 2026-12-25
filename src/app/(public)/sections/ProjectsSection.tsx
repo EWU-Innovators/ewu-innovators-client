@@ -70,12 +70,12 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={sectionRef}>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionTitle title="Projects that shipped." />
+        <SectionTitle title="Engineering Ideas Into Reality" />
         <Link
           href="/projects"
           className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
         >
-          <span>View All projects</span>
+          <span>Explore All Projects</span>
           <ArrowRight size={14} />
         </Link>
       </div>

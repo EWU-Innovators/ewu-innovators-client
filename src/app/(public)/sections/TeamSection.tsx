@@ -45,7 +45,7 @@ export function TeamSection({ members }: TeamSectionProps) {
       <SectionTitle
         title="Meet our team."
         highlight="team"
-        subtitle="Engineers, designers, and researchers driving EWU Innovators forward."
+        subtitle="A multidisciplinary team of students bringing together engineering, software development, cybersecurity, and research to turn ambitious ideas into reality."
       />
       <div className="mt-[52px] grid grid-cols-1 gap-[18px] sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {members.map((member, index) => (

@@ -61,8 +61,9 @@ export function HeroContent() {
   return (
     <div className="hm">
       <p className="hm-lead">
-        East West University’s student team for web apps, mobile apps, cyber
-        security and robotics.
+        A student-led technology and research community at East West University,
+        building intelligent systems, engineering practical solutions, and
+        exploring the frontiers of technology.
         <span className="type" id="type">
           {reducedMotion ? HERO_PHRASES.join(" ") : typedText}
         </span>

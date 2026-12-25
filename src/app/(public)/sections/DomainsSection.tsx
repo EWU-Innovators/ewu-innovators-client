@@ -78,7 +78,7 @@ export function DomainsSection() {
 
   return (
     <section className="hs" id="domains" ref={sectionRef}>
-      <div className="hcap">What we build</div>
+      <div className="hcap">Our Technical Domains</div>
       <div className="ht" id="ht" ref={trackRef}>
         {DOMAIN_ITEMS.map((domain) => (
           <DomainPanel key={domain.glyph} domain={domain} />

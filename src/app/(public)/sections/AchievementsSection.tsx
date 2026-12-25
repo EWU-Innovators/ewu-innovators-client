@@ -57,7 +57,7 @@ export function AchievementsSection() {
     <section id="wins" ref={sectionRef}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionTitle
-          title="Achievements."
+          title="Recognition & Achievements"
           highlight="Achievements"
           subtitle="Contests, finals, and milestones from EWU Innovators."
         />
@@ -65,7 +65,7 @@ export function AchievementsSection() {
           href="/achievements"
           className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
         >
-          <span>View All achievements</span>
+          <span>Explore All Achievements</span>
           <ArrowRight size={14} />
         </Link>
       </div>
