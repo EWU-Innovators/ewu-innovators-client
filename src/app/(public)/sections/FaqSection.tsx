@@ -53,7 +53,7 @@ export function FaqSection() {
   return (
     <section id="faq" ref={sectionRef}>
       <div className="two" style={{ alignItems: "start" }}>
-        <SectionTitle title="Questions, answered." />
+        <SectionTitle title="	Frequently Asked Questions." />
         <FaqAccordion items={faqItems} />
       </div>
     </section>

@@ -8,7 +8,10 @@ export async function getPublishedAchievementBySlug(
 ): Promise<AchievementItem | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/achievements/published/${slug}`, {
-      cache: "no-store",
+      next: {
+        revalidate: 3600,
+        tags: ["achievements", `achievement-${slug}`],
+      },
     });
     if (!res.ok) return null;
 

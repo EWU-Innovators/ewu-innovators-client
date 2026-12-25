@@ -49,6 +49,13 @@ const TRACK_ORBIT_PRESETS: Record<
     radius: 1.82,
     speed: -0.11,
   },
+  programming: {
+    rotX: 0.18,
+    rotY: -0.52,
+    rotZ: 0.42,
+    radius: 1.86,
+    speed: 0.13,
+  },
 };
 
 function createGlowDotTexture(): THREE.CanvasTexture {

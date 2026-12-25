@@ -73,8 +73,8 @@ export function TechStackSection() {
       <div className="two stack-layout">
         <div className="stack-copy">
           <SectionTitle
-            title="One campus, four stacks."
-            subtitle="Every build at EWU Innovators blends web, mobile apps, defensive security and embedded robotics — learned together in our campus workshops."
+            title="One Community. Multiple Engineering Disciplines."
+            subtitle="Our work spans software engineering, mobile development, cybersecurity, and robotics. We combine different technical disciplines to design, develop, test, and improve solutions to real-world challenges."
           />
 
           <div
@@ -84,10 +84,7 @@ export function TechStackSection() {
           >
             <button
               type="button"
-              className={cn(
-                "stack-tab-btn",
-                activeTrack === "all" && "active",
-              )}
+              className={cn("stack-tab-btn", activeTrack === "all" && "active")}
               onClick={() => setActiveTrack("all")}
             >
               All

@@ -2,7 +2,7 @@ export function ContactInfoGrid() {
   return (
     <div className="cg">
       <div>
-        <h5>Visit</h5>
+        <h5>Find Us</h5>
         <p>
           East West University
           <br />
@@ -10,7 +10,7 @@ export function ContactInfoGrid() {
         </p>
       </div>
       <div>
-        <h5>Follow</h5>
+        <h5>Connect With Us</h5>
         <p>
           <a
             href="https://www.facebook.com/ewuinnovators"
@@ -36,8 +36,8 @@ export function ContactInfoGrid() {
         </p>
       </div>
       <div>
-        <h5>Reply time</h5>
-        <p>We answer every message within a week.</p>
+        <h5> Response Time</h5>
+        <p>Our team typically responds to inquiries within seven days.</p>
       </div>
     </div>
   );

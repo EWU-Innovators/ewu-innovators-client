@@ -72,12 +72,11 @@ export interface FaqItem {
   answer: string;
 }
 
-export type StackTrackId = "web" | "mobile" | "cyber" | "robotics";
+export type StackTrackId = "web" | "mobile" | "cyber" | "robotics" | "programming";
 
 export interface StackTrackItem {
   id: StackTrackId;
   label: string;
-  summary: string;
   tools: string[];
 }
 

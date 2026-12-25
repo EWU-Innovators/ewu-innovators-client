@@ -56,12 +56,12 @@ export function PostsSection() {
   return (
     <section id="posts" ref={sectionRef}>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionTitle title="Latest posts." />
+        <SectionTitle title="Knowledge & Insights" />
         <Link
           href="/blogs"
           className="inline-flex items-center gap-1.5 pb-2 font-mo text-xs font-medium text-cy transition-colors hover:underline"
         >
-          <span>View All posts</span>
+          <span>Explore All Insights</span>
           <ArrowRight size={14} />
         </Link>
       </div>

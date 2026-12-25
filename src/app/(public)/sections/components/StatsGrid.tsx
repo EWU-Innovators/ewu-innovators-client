@@ -34,9 +34,13 @@ export function StatsGrid() {
   });
 
   const stats = [
-    { value: teamShowcase.length, label: "Active members", icon: Users },
-    { value: projects.length, label: "Projects shipped", icon: FolderGit2 },
-    { value: achievements.length, label: "Awards and finals", icon: Award },
+    { value: teamShowcase.length, label: "Team Members", icon: Users },
+    {
+      value: projects.length,
+      label: "	Projects & Prototypes",
+      icon: FolderGit2,
+    },
+    { value: achievements.length, label: "Awards & Recognitions", icon: Award },
   ];
 
   return (

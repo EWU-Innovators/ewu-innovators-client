@@ -8,7 +8,10 @@ export async function getPublishedTeamProjectBySlug(
 ): Promise<TeamProjectItem | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/team-projects/published/${slug}`, {
-      cache: "no-store",
+      next: {
+        revalidate: 3600,
+        tags: ["projects", `project-${slug}`],
+      },
     });
     if (!res.ok) return null;
 

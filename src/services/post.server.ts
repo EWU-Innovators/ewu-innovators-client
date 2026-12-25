@@ -28,7 +28,12 @@ export async function getPublishedPostBySlug(
   try {
     const res = await fetch(
       `${API_BASE_URL}/posts/slug/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
+      {
+        next: {
+          revalidate: 3600,
+          tags: ["posts", `post-${slug}`],
+        },
+      },
     );
     if (!res.ok) return null;
 
