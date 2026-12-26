@@ -112,9 +112,17 @@ export function LoginFormSection() {
           </div>
 
           <div>
-            <label className="mb-1.5 block font-mo text-xs text-mut">
-              Password
-            </label>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label className="block font-mo text-xs text-mut">
+                Password
+              </label>
+              <Link
+                href="/reset-password"
+                className="font-mo text-xs text-cy transition-opacity hover:opacity-80"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
