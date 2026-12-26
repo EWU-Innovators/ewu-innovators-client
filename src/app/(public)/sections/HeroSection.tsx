@@ -73,17 +73,20 @@ export function HeroSection() {
         };
       }
 
+      const isMobile = window.matchMedia("(max-width: 900px)").matches;
       const nav = document.getElementById("nav");
       const navName = document.getElementById("navname");
 
-      ft.style.position = "fixed";
-      ft.style.translate = "none";
-      gsap.set(ft, {
-        xPercent: -50,
-        yPercent: -50,
-        transformOrigin: "50% 50%",
-        force3D: true,
-      });
+      if (!isMobile) {
+        ft.style.position = "fixed";
+        ft.style.translate = "none";
+        gsap.set(ft, {
+          xPercent: -50,
+          yPercent: -50,
+          transformOrigin: "50% 50%",
+          force3D: true,
+        });
+      }
 
       const chars = ft.querySelectorAll<HTMLElement>(".sc");
       gsap.from(chars, {
@@ -105,7 +108,7 @@ export function HeroSection() {
         ease: "expo.out",
       });
 
-      if (nav && navName) {
+      if (nav && navName && !isMobile) {
         const navLogoSvg = nav.querySelector<SVGElement>(".logo svg");
         const navLogoWrap = nav.querySelector<HTMLElement>(".logo-icon-wrap");
         const navNameInner = nav.querySelector<HTMLElement>(".navname-inner");

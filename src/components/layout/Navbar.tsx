@@ -86,7 +86,8 @@ export function Navbar() {
       const navName = navNameRef.current;
       if (!header || !navName) return;
 
-      if (prefersReducedMotion() || pathname !== "/") {
+      const isMobile = window.matchMedia("(max-width: 900px)").matches;
+      if (prefersReducedMotion() || pathname !== "/" || isMobile) {
         header.style.opacity = "1";
         header.style.pointerEvents = "auto";
         navName.style.opacity = "1";
@@ -97,7 +98,11 @@ export function Navbar() {
 
   return (
     <>
-      <header className="nav" id="nav" ref={headerRef}>
+      <header
+        className="nav max-[900px]:!opacity-100 max-[900px]:!pointer-events-auto"
+        id="nav"
+        ref={headerRef}
+      >
         <Link className="logo" href={"/"} aria-label="EWU Innovators">
           <span className="logo-icon-wrap">
             <Image
@@ -110,7 +115,7 @@ export function Navbar() {
           </span>
           <span
             id="navname"
-            className="navname-mask"
+            className="navname-mask max-[900px]:!hidden"
             ref={navNameRef}
             aria-label="EWU INNOVATORS"
           >
