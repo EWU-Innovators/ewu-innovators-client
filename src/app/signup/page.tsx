@@ -5,7 +5,7 @@ import { SignUpFormSection } from "@/app/signup/sections/SignUpFormSection";
 
 export default function SignUpPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-bg px-4 py-12 text-tx">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-bg bg-[radial-gradient(rgba(var(--cy-rgb),0.12)_1px,transparent_1px)] bg-size-[24px_24px] px-4 py-12 text-tx">
       <div className="mb-4 w-full max-w-md">
         <Link
           href="/"

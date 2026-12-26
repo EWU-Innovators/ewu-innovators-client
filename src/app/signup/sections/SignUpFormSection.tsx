@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2, ShieldAlert } from "lucide-react";
+import { EmailVerificationForm } from "@/components/shared/EmailVerificationForm";
 import { useAcceptInvitation } from "@/hooks/queries/useAuth";
 import { cn } from "@/utils/cn";
 import { signUpSchema } from "@/validation/auth.validation";
@@ -22,9 +23,12 @@ export function SignUpFormSection() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [pendingVerificationEmail, setPendingVerificationEmail] = useState<
+    string | null
+  >(null);
 
   const acceptMutation = useAcceptInvitation(() => {
-    router.push("/login");
+    setPendingVerificationEmail(email.trim());
   });
 
   const clearFieldError = (field: string) => {
@@ -87,6 +91,28 @@ export function SignUpFormSection() {
       token,
     });
   };
+
+  if (pendingVerificationEmail) {
+    return (
+      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#06101a]/95 p-6 shadow-2xl sm:p-8">
+        <EmailVerificationForm
+          email={pendingVerificationEmail}
+          inline
+          onVerified={() => {
+            setTimeout(() => router.push("/login"), 1000);
+          }}
+        />
+        <div className="mt-5 border-t border-white/10 pt-4 text-center">
+          <Link
+            href="/login"
+            className="font-mo text-xs text-mut transition-colors hover:text-cy"
+          >
+            Continue to Sign In →
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#06101a]/95 p-6 shadow-2xl sm:p-8">

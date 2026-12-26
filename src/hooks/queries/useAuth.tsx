@@ -36,7 +36,6 @@ export function useAcceptInvitation(onSuccessRedirect: () => void) {
       return response.data;
     },
     onSuccess: () => {
-      toast.success("Account created! Please sign in.");
       onSuccessRedirect();
     },
     onError: (error) => {

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, KeyRound, LogOut, Shield, UserCheck } from "lucide-react";
+import { ResetPasswordModal } from "@/components/shared/ResetPasswordModal";
 import { toast } from "sonner";
 import { useAxiosSecure } from "@/hooks/axios/useAxios";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
@@ -25,6 +26,7 @@ export function ChangePasswordSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [isSigningOutAll, setIsSigningOutAll] = useState(false);
+  const [forgotOpen, setForgotOpen] = useState(false);
 
   const handleChangePassword = async (e: FormEvent) => {
     e.preventDefault();
@@ -189,13 +191,21 @@ export function ChangePasswordSection() {
             <span>Sign out from all other active devices</span>
           </label>
 
-          <div className="pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button
               type="submit"
               disabled={isSubmitting}
               className="cursor-pointer rounded-xl bg-cy px-5 py-2.5 font-mo text-xs font-semibold text-[#040a12] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {isSubmitting ? "Updating..." : "Update Password"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setForgotOpen(true)}
+              className="cursor-pointer font-mo text-xs text-cy transition-opacity hover:opacity-80"
+            >
+              Forgot password?
             </button>
           </div>
         </form>
@@ -287,6 +297,12 @@ export function ChangePasswordSection() {
           </div>
         </div>
       </div>
+
+      <ResetPasswordModal
+        open={forgotOpen}
+        onClose={() => setForgotOpen(false)}
+        defaultEmail={currentUser?.email ?? ""}
+      />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Check, Copy, ShieldCheck, User } from "lucide-react";
+import { EmailVerificationForm } from "@/components/shared/EmailVerificationForm";
 import { useCurrentUser } from "@/hooks/queries/useAuth";
 import { useSession } from "@/lib/auth-client";
 
@@ -70,7 +71,23 @@ export function AccountInfoSection() {
   const sessionId = sessionData?.session?.id ?? "—";
 
   return (
-    <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+    <div className="space-y-6">
+      {!isLoading &&
+      sessionData?.user?.email &&
+      !sessionData.user.emailVerified ? (
+        <div className="rounded-3xl border border-cy/30 bg-gradient-to-b from-[#081320] to-[#050d16] p-6">
+          <EmailVerificationForm
+            email={sessionData.user.email}
+            title="Email Verification Required"
+            subtitle={`Your email (${sessionData.user.email}) is not verified yet. Send an OTP to verify your account.`}
+            onVerified={() => {
+              window.location.reload();
+            }}
+          />
+        </div>
+      ) : null}
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
       {/* User Details */}
       <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#081320] to-[#050d16] p-6">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -216,6 +233,7 @@ export function AccountInfoSection() {
             </div>
           </div>
         )}
+      </div>
       </div>
     </div>
   );
