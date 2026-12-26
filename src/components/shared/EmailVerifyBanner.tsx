@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MailWarning, X } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 
 export function EmailVerifyBanner() {
+  const pathname = usePathname();
   const { data: sessionData, isPending } = useSession();
   const [dismissed, setDismissed] = useState(false);
 
   if (
+    pathname === "/dashboard/settings/account" ||
     isPending ||
     dismissed ||
     !sessionData?.user ||
