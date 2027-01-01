@@ -1,5 +1,5 @@
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  let currentYear = new Date().getFullYear();
   
   return (
     <footer className="site-footer">
