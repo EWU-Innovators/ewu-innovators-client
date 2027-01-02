@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     "East West University software showcase",
   ],
   icons: {
-    icon: "/images/logo.png",
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: "/images/logo-blue.png",
+    shortcut: "/images/logo-blue.png",
+    apple: "/images/logo-blue.png",
   },
 };
 
