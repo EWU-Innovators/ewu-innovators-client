@@ -5,7 +5,6 @@ import { Award } from "lucide-react";
 import { AchievementCard } from "@/app/(public)/sections/components/AchievementCard";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { PaginationBar } from "@/components/shared/PaginationBar";
-import { SectionTitle } from "@/components/shared/SectionTitle";
 import { usePublishedAchievements } from "@/hooks/queries/useAchievements";
 import { stripMarkdown } from "@/utils/stripMarkdown";
 
@@ -33,13 +32,7 @@ export function PublicAchievementsSection() {
   };
 
   return (
-    <section className="px-[var(--pad)] pt-28 pb-20">
-      <SectionTitle
-        title="Achievements."
-        highlight="Achievements"
-        subtitle="Contests, finals, and milestones from EWU Innovators."
-      />
-
+    <>
       {isLoading ? (
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {[1, 2, 3, 4].map((item) => (
@@ -106,6 +99,6 @@ export function PublicAchievementsSection() {
           />
         </>
       )}
-    </section>
+    </>
   );
 }

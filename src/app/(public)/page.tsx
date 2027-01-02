@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AchievementsSection } from "@/app/(public)/sections/AchievementsSection";
 import { CinematicIntro } from "@/app/(public)/sections/CinematicIntro";
+import { GameZonePromoModal } from "@/app/(public)/sections/components/GameZonePromoModal";
 import { ContactSection } from "@/app/(public)/sections/ContactSection";
 import { DomainsSection } from "@/app/(public)/sections/DomainsSection";
 import { FaqSection } from "@/app/(public)/sections/FaqSection";
@@ -26,6 +27,7 @@ export default function HomePage() {
     <>
       <ScrollFocusObserver />
       <CinematicIntro />
+      <GameZonePromoModal />
       <HeroSection />
       <MarqueeSection />
       <ManifestoStatsSection />

@@ -1,4 +1,5 @@
 "use client";
+import { revalidateCache } from "@/utils/revalidate";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -91,6 +92,7 @@ export function useCreatePost() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["posts"]);
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
       toast.success("Post submitted successfully");
@@ -120,6 +122,7 @@ export function useUpdatePost() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["posts"]);
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_PENDING_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_REJECTED_POSTS_QUERY_KEY });
@@ -141,6 +144,7 @@ export function useDeletePost() {
       return id;
     },
     onSuccess: () => {
+      void revalidateCache(["posts"]);
       queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: PUBLISHED_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
@@ -210,6 +214,7 @@ export function useApprovePost() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["posts"]);
       queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: PUBLISHED_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });
@@ -241,6 +246,7 @@ export function useRejectPost() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["posts"]);
       queryClient.invalidateQueries({ queryKey: ALL_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: PUBLISHED_POSTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: MY_POSTS_QUERY_KEY });

@@ -150,16 +150,17 @@ async function PostDetailsContent({
 
         {/* Cover Image (Right on desktop, top on mobile) */}
         <div className="order-1 lg:order-2 lg:col-span-5 lg:top-28">
-          <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#06101a]">
+          <div className="relative w-full overflow-hidden border border-white/10 bg-[#06101a]">
             {post.coverImage ? (
               <Image
                 src={post.coverImage}
                 alt={post.title}
-                fill
+                width={0}
+                height={0}
                 unoptimized
                 priority
                 sizes="(max-width: 1024px) 100vw, 420px"
-                className="object-cover"
+                className="h-auto w-full"
               />
             ) : (
               <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_30%,rgba(var(--cy-rgb),0.2),transparent_65%)] text-mut">

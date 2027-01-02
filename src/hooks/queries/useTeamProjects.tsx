@@ -1,4 +1,5 @@
 "use client";
+import { revalidateCache } from "@/utils/revalidate";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -79,6 +80,7 @@ export function useCreateTeamProject() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["projects"]);
       toast.success("Team project created successfully");
       queryClient.invalidateQueries({ queryKey: TEAM_PROJECTS_QUERY_KEY });
     },
@@ -107,6 +109,7 @@ export function useUpdateTeamProject() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["projects"]);
       toast.success("Team project updated successfully");
       queryClient.invalidateQueries({ queryKey: TEAM_PROJECTS_QUERY_KEY });
     },
@@ -128,6 +131,7 @@ export function useApproveTeamProject() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["projects"]);
       toast.success("Team project approved");
       queryClient.invalidateQueries({ queryKey: TEAM_PROJECTS_QUERY_KEY });
     },
@@ -156,6 +160,7 @@ export function useRejectTeamProject() {
       return response.data.data;
     },
     onSuccess: () => {
+      void revalidateCache(["projects"]);
       toast.success("Team project rejected");
       queryClient.invalidateQueries({ queryKey: TEAM_PROJECTS_QUERY_KEY });
     },
@@ -174,6 +179,7 @@ export function useDeleteTeamProject() {
       await axiosSecure.delete(`/team-projects/${id}`);
     },
     onSuccess: () => {
+      void revalidateCache(["projects"]);
       toast.success("Team project deleted");
       queryClient.invalidateQueries({ queryKey: TEAM_PROJECTS_QUERY_KEY });
     },
