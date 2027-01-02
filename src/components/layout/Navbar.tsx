@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Gamepad2 } from "lucide-react";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { MobileNavSheet } from "@/components/layout/MobileNavSheet";
 import { SplitText } from "@/components/shared/SplitText";
@@ -160,6 +161,16 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/gamezone"
+            className="btn m relative ml-2 inline-flex items-center gap-1.5 !text-white"
+          >
+            <Gamepad2 size={14} />
+            <span>Game Zone</span>
+            <span className="absolute -top-2.5 -right-2 rounded-full bg-rose-500 px-2 py-0.5 font-mo text-[11px] leading-none font-bold uppercase text-white ring-2 ring-[#03070c]">
+              New
+            </span>
+          </Link>
         </nav>
 
         <button

@@ -53,12 +53,18 @@ export function SectionTitle({
   return (
     <div
       className={cn(
-        "sh-header",
-        align === "center" && "sh-header-center",
+        "flex flex-col",
+        align === "center" && "items-center text-center",
         className,
       )}
     >
-      <Tag className={cn("sh", titleClassName)} aria-label={trimmed}>
+      <Tag
+        className={cn(
+          "sh font-d text-[clamp(2rem,5.2vw,3.6rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-tx",
+          titleClassName,
+        )}
+        aria-label={trimmed}
+      >
         {words.map((word, index) => {
           const isHighlighted =
             target.length > 0 && normalizeWord(word) === target;
@@ -66,14 +72,14 @@ export function SectionTitle({
 
           return (
             <Fragment key={`${word}-${index}`}>
-              <span className="sw" aria-hidden="true">
+              <span className="sw inline-block" aria-hidden="true">
                 {isHighlighted ? (
                   <>
                     {leading}
-                    <span className="sh-hl">
+                    <span className="relative inline-block">
                       {core}
                       <svg
-                        className="sh-hl-svg"
+                        className="pointer-events-none absolute -bottom-1 left-0 h-3 w-full"
                         viewBox="0 0 200 12"
                         fill="none"
                         preserveAspectRatio="none"
@@ -100,7 +106,14 @@ export function SectionTitle({
         })}
       </Tag>
       {subtitle ? (
-        <p className={cn("lead", subtitleClassName)}>{subtitle}</p>
+        <p
+          className={cn(
+            "mt-3.5 max-w-[60ch] text-[clamp(0.95rem,1.2vw,1.08rem)] leading-[1.65] text-mut",
+            subtitleClassName,
+          )}
+        >
+          {subtitle}
+        </p>
       ) : null}
     </div>
   );

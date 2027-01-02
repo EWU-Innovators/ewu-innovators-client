@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { Gamepad2 } from "lucide-react";
 import type { NavLink } from "@/data/nav.data";
 
 interface MobileNavSheetProps {
@@ -50,6 +51,20 @@ export function MobileNavSheet({
             </a>
           );
         })}
+        <a
+          href="/gamezone"
+          onClick={(event) => {
+            event.preventDefault();
+            onNavigate("/gamezone");
+          }}
+          className="btn m relative mt-2 inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-full py-3 font-d text-base font-semibold !text-white"
+        >
+          <Gamepad2 size={18} />
+          <span>Game Zone</span>
+          <span className="absolute -top-2.5 right-3 rounded-full bg-rose-500 px-2.5 py-0.5 font-mo text-[11px] leading-none font-bold uppercase text-white ring-2 ring-[#03070c]">
+            New
+          </span>
+        </a>
       </nav>
     </div>
   );

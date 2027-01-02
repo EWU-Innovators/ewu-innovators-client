@@ -5,7 +5,6 @@ import { FileText } from "lucide-react";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { PaginationBar } from "@/components/shared/PaginationBar";
 import { PublicPostCard } from "@/components/shared/PublicPostCard";
-import { SectionTitle } from "@/components/shared/SectionTitle";
 import { usePublishedPosts } from "@/hooks/queries/usePosts";
 
 const POSTS_PER_PAGE = 6;
@@ -27,12 +26,7 @@ export function BlogPostsSection() {
   };
 
   return (
-    <section className="px-[var(--pad)] pt-28 pb-20">
-      <SectionTitle
-        title="Blog."
-        subtitle="Articles, tutorials, and stories from EWU Innovators."
-      />
-
+    <>
       {isLoading ? (
         <div className="mt-10 grid grid-cols-1 gap-[22px] md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
@@ -88,6 +82,6 @@ export function BlogPostsSection() {
           />
         </>
       )}
-    </section>
+    </>
   );
 }

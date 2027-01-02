@@ -34,6 +34,7 @@ export async function proxy(request: NextRequest) {
     request.headers.get("host") ??
     "";
 
+  // Protal -------------------
   const isPortal = host.toLowerCase().startsWith("portal.");
   const isAuthenticated = Boolean(getSessionCookie(request));
 
@@ -79,10 +80,6 @@ export async function proxy(request: NextRequest) {
         return NextResponse.redirect(new URL("/dashboard", request.url));
       }
     }
-
-    // return NextResponse.redirect(
-    //   new URL("http://portal.localhost:3000", request.url),
-    // );
   }
 
   return NextResponse.next();

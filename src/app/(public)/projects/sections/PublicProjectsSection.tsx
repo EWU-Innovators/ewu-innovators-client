@@ -5,7 +5,6 @@ import { FolderGit2 } from "lucide-react";
 import { ProjectCard } from "@/app/(public)/sections/components/ProjectCard";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { PaginationBar } from "@/components/shared/PaginationBar";
-import { SectionTitle } from "@/components/shared/SectionTitle";
 import { usePublishedTeamProjects } from "@/hooks/queries/useTeamProjects";
 
 const ITEMS_PER_PAGE = 6;
@@ -29,13 +28,7 @@ export function PublicProjectsSection() {
   };
 
   return (
-    <section className="px-[var(--pad)] pt-28 pb-20">
-      <SectionTitle
-        title="Projects."
-        highlight="Projects"
-        subtitle="Real-world software, hardware, and AI projects built by EWU Innovators."
-      />
-
+    <>
       {isLoading ? (
         <div className="mt-10 grid grid-cols-1 gap-[22px] md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
@@ -106,6 +99,6 @@ export function PublicProjectsSection() {
           />
         </>
       )}
-    </section>
+    </>
   );
 }

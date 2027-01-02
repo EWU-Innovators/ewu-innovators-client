@@ -239,3 +239,5 @@ Every single page across both `(public)` and `(dashboard)` routes MUST be built 
 - Always add `data-lenis-prevent` to modals/drawers and hide their visible scrollbar (`[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`).
 - Always close modals when clicking outside on the backdrop (`onClick={onClose}` on the backdrop and `onClick={(e) => e.stopPropagation()}` on the modal content).
 - Whenever a card's layout, height, or structure is changed, immediately update its loading skeleton in the same turn to match.
+
+- Keep page-level `<SectionTitle>` inside `page.tsx`, and keep only the cards/content inside `sections/*.tsx`.
