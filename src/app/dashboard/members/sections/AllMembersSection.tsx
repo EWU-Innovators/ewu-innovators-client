@@ -227,7 +227,16 @@ export function AllMembersSection() {
                           ) : null}
                         </div>
                       ) : (
-                        <span className="inline-block rounded-full border border-cy/30 bg-cy/10 px-3 py-1 text-xs font-semibold text-cy">
+                        <span
+                          className={cn(
+                            "inline-block rounded-full border px-3 py-1 text-xs font-semibold",
+                            member.role?.name === "SUPER_ADMIN"
+                              ? "border-amber-400/35 bg-amber-400/10 text-amber-300"
+                              : member.role?.name === "ADMIN"
+                                ? "border-cy/35 bg-cy/10 text-cy"
+                                : "border-white/15 bg-white/5 text-mut",
+                          )}
+                        >
                           {member.role?.name === "SUPER_ADMIN"
                             ? "Super Admin"
                             : member.role?.name === "ADMIN"
@@ -258,6 +267,10 @@ export function AllMembersSection() {
                     <td className="px-5 py-3.5 text-right">
                       {isSelf ? (
                         <span className="text-xs text-mut">You</span>
+                      ) : !isSuperAdmin &&
+                        (member.role?.name === "SUPER_ADMIN" ||
+                          member.role?.name === "ADMIN") ? (
+                        <span className="text-xs text-mut">—</span>
                       ) : (
                         <div className="inline-flex items-center gap-1.5">
                           <button
