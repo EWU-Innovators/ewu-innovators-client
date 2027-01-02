@@ -1,11 +1,11 @@
+"use server";
+
+import { revalidateTag } from "next/cache";
+
 export async function revalidateCache(tags: string[]): Promise<void> {
-  try {
-    await fetch("/api/revalidate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tags }),
-    });
-  } catch {
-    // Best-effort cache invalidation
+  for (const tag of tags) {
+    if (typeof tag === "string" && tag.trim()) {
+      revalidateTag(tag.trim(), "max");
+    }
   }
 }

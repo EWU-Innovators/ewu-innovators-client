@@ -10,9 +10,7 @@ interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function ProjectDetailContent({
-  params,
-}: ProjectDetailPageProps) {
+async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   const { slug } = await params;
   const project = await getPublishedTeamProjectBySlug(slug);
 

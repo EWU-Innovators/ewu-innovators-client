@@ -1,9 +1,13 @@
+"use client";
+
 export function Footer() {
-  let currentYear = new Date().getFullYear();
-  
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="site-footer">
-      <span>© {currentYear} EWU Innovators. Student-run at East West University.</span>
+      <span>
+        © {currentYear} EWU Innovators. Student-run at East West University.
+      </span>
     </footer>
   );
 }

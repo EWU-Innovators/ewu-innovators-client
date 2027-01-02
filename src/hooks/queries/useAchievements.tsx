@@ -1,4 +1,5 @@
 "use client";
+import { revalidateCache } from "@/utils/revalidate";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -54,7 +55,9 @@ export function useMyAchievements(userId?: string) {
         achievementService.getPending(axios),
         achievementService.getRejected(axios),
       ]);
-      const myPublished = published.filter((item) => item.createdById === userId);
+      const myPublished = published.filter(
+        (item) => item.createdById === userId,
+      );
       return [...myPublished, ...pending, ...rejected];
     },
   });
@@ -68,6 +71,7 @@ export function useCreateAchievement() {
     mutationFn: (payload: CreateAchievementPayload) =>
       achievementService.create(axios, payload),
     onSuccess: () => {
+      void revalidateCache(["achievements"]);
       toast.success("Achievement created successfully");
       queryClient.invalidateQueries({ queryKey: ACHIEVEMENTS_QUERY_KEY });
       queryClient.invalidateQueries({
@@ -96,6 +100,7 @@ export function useUpdateAchievement() {
       payload: UpdateAchievementPayload;
     }) => achievementService.update(axios, id, payload),
     onSuccess: () => {
+      void revalidateCache(["achievements"]);
       toast.success("Achievement updated successfully");
       queryClient.invalidateQueries({ queryKey: ACHIEVEMENTS_QUERY_KEY });
       queryClient.invalidateQueries({
@@ -118,6 +123,7 @@ export function useApproveAchievement() {
   return useMutation({
     mutationFn: (id: string) => achievementService.approve(axios, id),
     onSuccess: () => {
+      void revalidateCache(["achievements"]);
       toast.success("Achievement approved");
       queryClient.invalidateQueries({ queryKey: ACHIEVEMENTS_QUERY_KEY });
       queryClient.invalidateQueries({
@@ -146,6 +152,7 @@ export function useRejectAchievement() {
       reasonForRejection: string;
     }) => achievementService.reject(axios, id, reasonForRejection),
     onSuccess: () => {
+      void revalidateCache(["achievements"]);
       toast.success("Achievement rejected");
       queryClient.invalidateQueries({ queryKey: ACHIEVEMENTS_QUERY_KEY });
       queryClient.invalidateQueries({
@@ -168,6 +175,7 @@ export function useDeleteAchievement() {
   return useMutation({
     mutationFn: (id: string) => achievementService.delete(axios, id),
     onSuccess: () => {
+      void revalidateCache(["achievements"]);
       toast.success("Achievement deleted");
       queryClient.invalidateQueries({ queryKey: ACHIEVEMENTS_QUERY_KEY });
       queryClient.invalidateQueries({
