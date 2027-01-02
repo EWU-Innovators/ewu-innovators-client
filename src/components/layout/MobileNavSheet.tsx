@@ -57,11 +57,11 @@ export function MobileNavSheet({
             event.preventDefault();
             onNavigate("/gamezone");
           }}
-          className="btn m relative mt-2 inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-full py-3 font-d text-base font-semibold !text-white"
+          className="relative mt-2 inline-flex items-center justify-center gap-2 py-2 font-d text-base font-medium tracking-wide text-tx/80 transition-colors duration-200 hover:text-tx"
         >
-          <Gamepad2 size={18} />
+          <Gamepad2 size={20} />
           <span>Game Zone</span>
-          <span className="absolute -top-2.5 right-3 rounded-full bg-rose-500 px-2.5 py-0.5 font-mo text-[11px] leading-none font-bold uppercase text-white ring-2 ring-[#03070c]">
+          <span className="-mt-5 rounded-full bg-rose-500 px-2 py-0.5 font-mo text-[10px] leading-none font-bold uppercase text-white">
             New
           </span>
         </a>
